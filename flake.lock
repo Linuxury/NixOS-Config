@@ -541,6 +541,22 @@
         "type": "github"
       }
     },
+    "noctalia-community-templates": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795737183,
+        "narHash": "sha256-siL0STDD5dqsiRrfu6hGNxM5+5MbOBYuqqDTj/t2yEE=",
+        "owner": "noctalia-dev",
+        "repo": "community-templates",
+        "rev": "b42bfe5cbd61b7daa7447403e249f87902bb2589",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "community-templates",
+        "type": "github"
+      }
+    },
     "noctalia-greeter": {
       "inputs": {
         "nixpkgs": [
@@ -611,6 +627,7 @@
         "nixpkgs": "nixpkgs_7",
         "nixpkgs-goose": "nixpkgs-goose",
         "noctalia": "noctalia",
+        "noctalia-community-templates": "noctalia-community-templates",
         "noctalia-greeter": "noctalia-greeter",
         "umbriel": "umbriel",
         "upstream-skills": "upstream-skills",

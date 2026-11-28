@@ -172,10 +172,10 @@
   networking.hostName = "ThinkPad";
 
   # ==============================================================
-  # Themes — no Noctalia here (COSMIC). Helix follows the wallpaper
-  # via matugen (wallpaper-slideshow.nix); VS Code gets a fixed theme.
+  # Themes — no Noctalia here (COSMIC). Helix and VS Code follow the
+  # wallpaper via matugen (wallpaper-slideshow.nix). To pin VS Code
+  # instead: vscode.colorTheme = "Dark Modern";
   # ==============================================================
-  vscode.colorTheme = "Dark Modern";
 
   # Update timer (services.nixos-auto-update.schedule): 03:30 instead of the 03:00 default,
   # so this host does not update at the same time as the others.

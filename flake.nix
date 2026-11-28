@@ -227,6 +227,13 @@
       flake = false;
     };
 
+    # Noctalia's app templates (matugen syntax). vscode/vscode.json feeds the
+    # matugen VS Code theme on COSMIC hosts (modules/services/wallpaper-slideshow.nix).
+    noctalia-community-templates = {
+      url = "github:noctalia-dev/community-templates";
+      flake = false;
+    };
+
     # Per-app configs (hypr, nvim, kitty, ...). Not a flake. Build-time reads
     # come from this pin; live links use a clone at ~/dotfiles (cloned by
     # home.activation.dotfilesClone in the linuxury home config).

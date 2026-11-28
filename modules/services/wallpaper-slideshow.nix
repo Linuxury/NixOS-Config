@@ -18,6 +18,21 @@
 
 { pkgs, lib, inputs, ... }:
 
+let
+  # Noctalia's VS Code template with its Noctalia-only terminal_* colours
+  # mapped to matugen roles (same mapping as matugen's kitty template).
+  vscodeTemplate = pkgs.runCommand "vscode-noctalia-matugen.json" { } ''
+    sed -e 's/terminal_normal_black/surface/;      s/terminal_bright_black/surface_container_highest/' \
+        -e 's/terminal_normal_red/error/;          s/terminal_bright_red/on_error_container/' \
+        -e 's/terminal_normal_green/secondary_fixed_dim/; s/terminal_bright_green/secondary_fixed/' \
+        -e 's/terminal_normal_yellow/tertiary_fixed_dim/; s/terminal_bright_yellow/tertiary_fixed/' \
+        -e 's/terminal_normal_blue/on_primary_fixed_variant/;     s/terminal_bright_blue/primary/' \
+        -e 's/terminal_normal_magenta/on_secondary_fixed_variant/; s/terminal_bright_magenta/secondary/' \
+        -e 's/terminal_normal_cyan/on_tertiary_fixed_variant/;    s/terminal_bright_cyan/tertiary/' \
+        -e 's/terminal_normal_white/on_surface_variant/;          s/terminal_bright_white/on_surface/' \
+        ${inputs.noctalia-community-templates}/vscode/vscode.json > $out
+  '';
+in
 {
   # =========================================================================
   # Required packages
@@ -114,6 +129,14 @@
       input_path  = "~/.config/matugen/templates/templates/helix.toml"
       output_path = "~/.config/helix/themes/noctalia.toml"
       post_hook   = "pkill -USR1 -x hx || true"
+
+      # Same trick for VS Code: fill the Noctalia theme extension's colour
+      # file (any installed version). The extension marks it _watch, so VS Code
+      # picks up new colours live. No extension installed → nothing copied.
+      [templates.vscode]
+      input_path  = "${vscodeTemplate}"
+      output_path = "~/.cache/matugen/vscode-noctalia.json"
+      post_hook   = "for d in ~/.vscode/extensions/noctalia.noctaliatheme-*/themes; do [ -d $d ] && cp ~/.cache/matugen/vscode-noctalia.json $d/NoctaliaTheme-color-theme.json; done; true"
 
       # Repo-tracked (not the InioX clone above) — feeds pywalfox's color
       # source, merged with the wallpaper path into ~/.cache/wal/colors.json
