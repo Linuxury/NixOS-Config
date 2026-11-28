@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795879908,
-        "narHash": "sha256-8J4lFjfXIA9pZ9axWDEYAUhRaxJwjC3kSdpHgi8TNYg=",
+        "lastModified": 1795883173,
+        "narHash": "sha256-RyehadlHGnAz+wb33jSZSUOKUdD7pfpGAr+Pc3WT7nU=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "cc76760679cf6a683dcf81d26e5f2a95165c7430",
+        "rev": "d7692d6cc4cf25fde3d4a54e134cb325b5459356",
         "type": "github"
       },
       "original": {
@@ -659,11 +659,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1795828019,
-        "narHash": "sha256-35Dqm37Coxbgb0PITsLJGqC8R2eyuG7Lmvp0LujeCvo=",
+        "lastModified": 1795883864,
+        "narHash": "sha256-IGwd55WQF0lnxXeApDjovg7rEqIoikcpkFW2SfyfGTo=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "9300aa9d844087253e18c41ccbd883fc3d6ae61f",
+        "rev": "96e85467bda6cb9b5901aa72e6339f87e2149917",
         "type": "github"
       },
       "original": {
@@ -784,11 +784,11 @@
     "zsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1795818981,
-        "narHash": "sha256-VbWiP6FER1bwQufBgWfiWIdtlqJitFy2qrQmIdbuO/Q=",
+        "lastModified": 1795883954,
+        "narHash": "sha256-jG8/kCbW1gJzn3mlxtNhPMtODpDvsq+hbeUC43187PY=",
         "owner": "Linuxury",
         "repo": "ZSH",
-        "rev": "775345d4758b7e6175ab370de4a610c9ed4c19d9",
+        "rev": "e7ce4535255585a23391d1d12175498c3f764e23",
         "type": "github"
       },
       "original": {
