@@ -25,6 +25,8 @@
 #   ~/.claude/settings.json — the plugins and marketplaces in claudePlugins
 #                           (let block) are merged in via activation, so all
 #                           users have them without wiping their existing settings.
+#                           Where ~/.agents/Claude/hooks/session-start.sh exists,
+#                           hooks.SessionStart is set to its 12 entries too.
 #
 # The VSCodium extension setting claudeCode.claudeProcessWrapper (written by
 # editors/vscodium/vscodium-hm.nix) points at the bash wrapper so the extension
@@ -180,8 +182,21 @@ in
               .enabledPlugins = ((.enabledPlugins // {}) + $c.enabledPlugins)
             | .extraKnownMarketplaces = ((.extraKnownMarketplaces // {}) + $c.marketplaces)
             ' "$_cfg")
+          # SessionStart: one hook entry per part of session-start.sh (rules,
+          # state, 10 memory chunks), since a hook's output is capped at 10k
+          # chars. Only for users who have the script (linuxury's synced
+          # ~/.agents); reasserted every switch in case a sync reverts it.
+          _ss="$HOME/.agents/Claude/hooks/session-start.sh"
+          if [ -x "$_ss" ]; then
+            _tmp=$(printf '%s' "$_tmp" | ${lib.getExe pkgs.jq} --arg s '~/.agents/Claude/hooks/session-start.sh' '
+              .hooks.SessionStart =
+                [ {hooks: [{type: "command", command: "\($s) rules", statusMessage: "Loading AGENTS.md rules..."}]},
+                  {hooks: [{type: "command", command: "\($s) state", statusMessage: "Loading NOW / PENDING / intake..."}]} ]
+                + [range(0; 10) as $n | {hooks: [{type: "command", command: "\($s) mem \($n)"}]}]
+              ')
+          fi
           printf '%s\n' "$_tmp" > "$_cfg"
-          unset _cfg _tmp
+          unset _cfg _tmp _ss
         '';
 
     })
