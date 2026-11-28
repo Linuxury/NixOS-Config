@@ -14,17 +14,28 @@
 # Enable per host by importing this module (installs for the host, settings for
 # linuxury); remove the import to turn it off.
 # ===========================================================================
-{ pkgs, ... }:
+{ pkgs, lib, config, ... }:
 
+let
+  colorTheme = config.vscode.colorTheme;
+in
 {
-  environment.systemPackages = [ pkgs.vscode ];
+  # Per-host theme override, e.g. in ThinkPad.nix: vscode.colorTheme = "Dark Modern";
+  # null keeps the base file's theme (NoctaliaTheme, for Noctalia hosts).
+  options.vscode.colorTheme = lib.mkOption {
+    type = lib.types.nullOr lib.types.str;
+    default = null;
+    description = "workbench.colorTheme for this host; null = the dotfiles base value.";
+  };
 
-  environment.variables.VISUAL = "code --wait";
+  config.environment.systemPackages = [ pkgs.vscode ];
+
+  config.environment.variables.VISUAL = "code --wait";
 
   # sharedModules + home.username guard: importing this module on a
   # babylinux/alex host does not create a linuxury Home Manager profile.
   # lib here is Home Manager's (it carries lib.hm.dag).
-  home-manager.sharedModules = [ ({ config, lib, ... }: lib.mkIf (config.home.username == "linuxury") {
+  config.home-manager.sharedModules = [ ({ config, lib, ... }: lib.mkIf (config.home.username == "linuxury") {
     # Activation (after writeBoundary): replace a symlink at the target with a
     # real file, then merge the base settings with flow-icons.licenseKey (read
     # from /run/agenix/flow-icons-license when readable) into
@@ -48,6 +59,7 @@
   if os.access('$_license', os.R_OK):
       with open('$_license') as f:
           s['flow-icons.licenseKey'] = f.read().strip()
+  ${lib.optionalString (colorTheme != null) "s['workbench.colorTheme'] = '${colorTheme}'"}
   with open('$_target', 'w') as f:
       json.dump(s, f, indent=2)
       f.write('\n')

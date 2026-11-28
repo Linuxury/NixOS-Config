@@ -106,6 +106,15 @@
       input_path  = "~/.config/matugen/templates/templates/zed-colors.json"
       output_path = "~/.config/zed/themes/matugen.json"
 
+      # Named noctalia.toml on purpose: the shared Helix config (dotfiles
+      # helix/config.toml) sets theme = "noctalia", which Noctalia writes on
+      # Hyprland/Umbriel hosts; here matugen fills the same slot. USR1 makes
+      # running hx instances reload their config.
+      [templates.helix]
+      input_path  = "~/.config/matugen/templates/templates/helix.toml"
+      output_path = "~/.config/helix/themes/noctalia.toml"
+      post_hook   = "pkill -USR1 -x hx || true"
+
       # Repo-tracked (not the InioX clone above) — feeds pywalfox's color
       # source, merged with the wallpaper path into ~/.cache/wal/colors.json
       # by the jq step below. Reuses kitty's own color0-15 mapping.
