@@ -37,12 +37,12 @@ let
     lightcraft  = { version = "0.22.0"; hash = "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw="; description = "Photo library and raw developer"; };
     vectorcraft = { version = "0.24.1"; hash = "sha256-oJBRQlL94UVJWsb8Zdb/ExHWmJmOV7pDTV0IlsPR+/o="; description = "Vector illustration"; };
     filmcraft   = { version = "0.21.0"; hash = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050="; description = "Video editor"; };
-    effectcraft = { version = "0.25.1"; hash = "sha256-byn/fgNZkJ/h2/b9PP2EMKA2I0m2EsXrLPyP7nueJ2A="; description = "Motion graphics and VFX"; };
+    effectcraft = { version = "0.26.0"; hash = "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.22.0"; hash = "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y="; description = "Page layout and publishing"; };
     wordcraft   = { version = "0.19.1"; hash = "sha256-7I2MwrkgSsA9E4DOyRDe/fLohQ2T6bh9YYTq/vYZaLQ="; description = "Word processor"; };
     gridcraft   = { version = "0.20.0"; hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="; description = "Spreadsheet"; };
     deckcraft   = { version = "0.20.0"; hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="; description = "Presentations"; };
-    soundcraft  = { version = "0.20.1"; hash = "sha256-yu/PhcTxE4cX1ZLTHOW+B/L8phbsNtY/rGdgze++KKk="; description = "Digital audio workstation"; };
+    soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.21.0"; hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="; description = "CAD and drafting"; };
     figcraft    = { version = "0.18.1"; hash = "sha256-gnbSrFXG939686QRqbAEFdP+sLWWB6VFIzETQOZT/Bk="; description = "Interface design and prototyping"; };
     texturecraft = { version = "0.6.1"; hash = "sha256-4X0Uoeu59hHaRhcIwpiIdQ+YL91/DNEeFpDsSoQGhgA="; description = "Procedural texture designer"; };
