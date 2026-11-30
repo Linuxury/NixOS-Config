@@ -33,7 +33,7 @@
 let
   apps = {
     photocraft  = { version = "0.23.1"; hash = "sha256-Q4Ou9noHzDcK0lCm7WABUgXT5sRj+vP/Sw9nuBeMz8g="; description = "Image editor"; };
-    pdfcraft    = { version = "0.22.0"; hash = "sha256-qJk/nuluh6zOz5CvQib/YKhLnheHrp/Y+kj/4Tlrw14="; description = "PDF workbench"; };
+    pdfcraft    = { version = "0.23.0"; hash = "sha256-Tt49vJZct8elE5KoOM7wVR8XN7HYpLkY5tG72IN05Lw="; description = "PDF workbench"; };
     lightcraft  = { version = "0.22.0"; hash = "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw="; description = "Photo library and raw developer"; };
     vectorcraft = { version = "0.24.1"; hash = "sha256-oJBRQlL94UVJWsb8Zdb/ExHWmJmOV7pDTV0IlsPR+/o="; description = "Vector illustration"; };
     filmcraft   = { version = "0.21.0"; hash = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050="; description = "Video editor"; };
@@ -44,7 +44,7 @@ let
     deckcraft   = { version = "0.20.0"; hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="; description = "Presentations"; };
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.21.0"; hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="; description = "CAD and drafting"; };
-    figcraft    = { version = "0.18.1"; hash = "sha256-gnbSrFXG939686QRqbAEFdP+sLWWB6VFIzETQOZT/Bk="; description = "Interface design and prototyping"; };
+    figcraft    = { version = "0.19.0"; hash = "sha256-/WQOezr4GlqGYcgI81POTwkC0uBa8RH2Gvno1gNDO2A="; description = "Interface design and prototyping"; };
     texturecraft = { version = "0.6.1"; hash = "sha256-4X0Uoeu59hHaRhcIwpiIdQ+YL91/DNEeFpDsSoQGhgA="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.4.1"; hash = "sha256-QxFfjT4v7o+fKbwHsDyYTC6PbQTg4ZWUOdc+xc32gw4="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
