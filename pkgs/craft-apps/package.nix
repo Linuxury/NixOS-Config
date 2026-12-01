@@ -33,7 +33,7 @@
 let
   apps = {
     photocraft  = { version = "0.23.1"; hash = "sha256-Q4Ou9noHzDcK0lCm7WABUgXT5sRj+vP/Sw9nuBeMz8g="; description = "Image editor"; };
-    pdfcraft    = { version = "0.23.0"; hash = "sha256-Tt49vJZct8elE5KoOM7wVR8XN7HYpLkY5tG72IN05Lw="; description = "PDF workbench"; };
+    pdfcraft    = { version = "0.23.1"; hash = "sha256-y6K59CU47YCL0H46T1JtfrvXOj9pWwtdSSMu78jNlDU="; description = "PDF workbench"; };
     lightcraft  = { version = "0.22.0"; hash = "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw="; description = "Photo library and raw developer"; };
     vectorcraft = { version = "0.25.1"; hash = "sha256-y2SHE4Kak7ogUhEGA9npbx9hBBw54hxVXjwYtg7+LfQ="; description = "Vector illustration"; };
     filmcraft   = { version = "0.21.0"; hash = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050="; description = "Video editor"; };

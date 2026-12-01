@@ -140,7 +140,7 @@ in
     (final: prev:
     let
       protonCachyosTag = "cachyos-11.0-20261015-slr"; # proton-cachyos-nru
-      protonGeTag = "GE-Proton11-15"; # proton-ge-nru
+      protonGeTag = "GE-Proton11-16"; # proton-ge-nru
       protonWinelandTag = "wineland-11.0-20261127"; # proton-wineland-nru
     in
     {
@@ -148,7 +148,7 @@ in
         tag = protonGeTag;
         proton-ge-src = pkgs.fetchzip {
           url  = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${protonGeTag}/${protonGeTag}-x86_64.tar.gz"; # proton-ge-url
-          hash = "sha256-JB9T6eHdrsDPg91IoAdQ9OHpRzGLRj/rSwBkUOF5miw="; # proton-ge-hash
+          hash = "sha256-AIv3wdmorDzC0usW8A2slIDKfGvUGHWm1w0TmFEudWo="; # proton-ge-hash
         };
       };
 
