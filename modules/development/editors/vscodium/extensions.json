@@ -14,9 +14,9 @@
   },
   "opencode": {
     "publisher": "sst-dev",
-    "version": "1.0.0",
-    "sha256": "1i702pikqhlvgldv4b60k8yl92k8jrwjksp1a6rq3954p5d83v6x",
-    "url": "https://open-vsx.org/api/sst-dev/opencode/1.0.0/file/sst-dev.opencode-1.0.0.vsix"
+    "version": "1.0.1",
+    "sha256": "1inyf85cg8a6sxf2dvbjwng71mbv2dldnvzz2xxqy3g06xj6f81p",
+    "url": "https://open-vsx.org/api/sst-dev/opencode/1.0.1/file/sst-dev.opencode-1.0.1.vsix"
   },
   "jetbrains-file-icon-theme": {
     "publisher": "fogio",
