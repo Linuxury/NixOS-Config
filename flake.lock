@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796246529,
-        "narHash": "sha256-f8NZuyVMm0MYrbfSZPGpD/m2xR2AUeyyoS7+rdfaSEE=",
+        "lastModified": 1796251038,
+        "narHash": "sha256-yPUE/soqmXvLJ2ZUiZTsJ6O9Z0HBsX3HY9LAOnyNhOI=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "7ddbd5d1eb21fa8fd0479f60ca494554b3c141d2",
+        "rev": "1c327a7e3ef24d31740e941aea35e0623901225b",
         "type": "github"
       },
       "original": {
@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796235722,
-        "narHash": "sha256-PBuPriCqW9yJuVDArSZozBZMG6BB4bYwKaae+rQdsTA=",
+        "lastModified": 1796251640,
+        "narHash": "sha256-Rgs0cT7KKySQIgHOQdkCfMcuHotHJX64B5vUiUjawwI=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "aadff3072e7e63262ce91ee3b6fd47d19c6f616d",
+        "rev": "b87994dc7ad5ce348caa58d270defc939e66db50",
         "type": "github"
       },
       "original": {
@@ -528,11 +528,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796246779,
-        "narHash": "sha256-UWblSAy1lxKBOvjYUBu0kdS/UVnjPL+6HjuW92YnHK4=",
+        "lastModified": 1796251508,
+        "narHash": "sha256-yw0am8FzZADZIeng2YbZjTMTGRlWPS9VujbDQBsHEFw=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "9c0d842d5b8d58ef693170be10b6b810f24e370b",
+        "rev": "58c4cb1ccd21eb2b6a45be148c2b2eb01cdb9918",
         "type": "github"
       },
       "original": {
