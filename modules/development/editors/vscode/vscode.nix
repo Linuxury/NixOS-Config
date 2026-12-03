@@ -12,9 +12,9 @@
 # from core.nix). --wait keeps the calling tool waiting until the tab closes.
 #
 # Enable per host by importing this module (installs for the host, settings for
-# linuxury); remove the import to turn it off.
+# every Home Manager user on it); remove the import to turn it off.
 # ===========================================================================
-{ pkgs, lib, config, ... }:
+{ pkgs, lib, config, inputs, ... }:
 
 let
   colorTheme = config.vscode.colorTheme;
@@ -32,23 +32,21 @@ in
 
   config.environment.variables.VISUAL = "code --wait";
 
-  # sharedModules + home.username guard: importing this module on a
-  # babylinux/alex host does not create a linuxury Home Manager profile.
-  # lib here is Home Manager's (it carries lib.hm.dag).
-  config.home-manager.sharedModules = [ ({ config, lib, ... }: lib.mkIf (config.home.username == "linuxury") {
+  # sharedModules: applies to every HM user on the host (linuxury, babylinux,
+  # alex). lib here is Home Manager's (it carries lib.hm.dag).
+  config.home-manager.sharedModules = [ ({ lib, ... }: {
     # Activation (after writeBoundary): replace a symlink at the target with a
     # real file, then merge the base settings with flow-icons.licenseKey (read
     # from /run/agenix/flow-icons-license when readable) into
-    # ~/.config/Code/User/settings.json. Skipped when the base file is missing.
+    # ~/.config/Code/User/settings.json. Base = the live ~/dotfiles clone when
+    # present (linuxury), else the pinned dotfiles flake input.
     home.activation.vscodeSettings =
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         _base="$HOME/dotfiles/vscodium/settings.json"
+        [ -f "$_base" ] || _base="${inputs.dotfiles}/vscodium/settings.json"
         _target="$HOME/.config/Code/User/settings.json"
         _license="/run/agenix/flow-icons-license"
 
-        # Hosts where linuxury has no ~/dotfiles clone (e.g. Alex-Desktop):
-        # skip instead of failing the whole activation.
-        if [ -f "$_base" ]; then
         [ -L "$_target" ] && rm "$_target"
         mkdir -p "$(dirname "$_target")"
 
@@ -64,7 +62,6 @@ in
       json.dump(s, f, indent=2)
       f.write('\n')
   "
-        fi
       '';
   }) ];
 }

@@ -390,4 +390,7 @@
       initContent = import "${inputs.zsh}/init.nix" { inherit lib; };
     };
   };
+
+  # VS Code theme: no Noctalia extension for this host's users, so pin a built-in one
+  vscode.colorTheme = "Dark Modern";
 }

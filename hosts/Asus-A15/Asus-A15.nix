@@ -398,4 +398,7 @@
   services.displayManager.hiddenUsers = [ "linuxury" ];
 
   programs.zsh.enable = true;
+
+  # VS Code theme: no Noctalia extension for this host's users, so pin a built-in one
+  vscode.colorTheme = "Dark Modern";
 }
