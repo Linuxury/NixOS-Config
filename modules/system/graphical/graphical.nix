@@ -316,6 +316,7 @@ in
     # -----------------------------------------------------------------------
     showtime    # GNOME video player — clean GTK4 GUI for casual viewing
     gapless     # Music player — GTK4, gapless playback, fast and lightweight
+    mpv         # CLI media player; audio backend for the YouTube Music app
     loupe       # GNOME image viewer — thumbnails, zoom, EXIF
 
     # -----------------------------------------------------------------------
