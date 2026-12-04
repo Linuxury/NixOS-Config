@@ -108,6 +108,10 @@ in
             };
           };
 
+          # Noctalia no longer follows the GTK font size (12 here, stock 11),
+          # so scale its text up to match.
+          accessibility.font_scale = 1.1;
+
           # ── Idle ───────────────────────────────────────────────────────────
           # Noctalia is the only idle manager (hypridle is not started, so
           # Noctalia owns org.freedesktop.ScreenSaver and honours app
