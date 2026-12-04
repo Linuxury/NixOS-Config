@@ -39,7 +39,7 @@ let
     filmcraft   = { version = "0.21.0"; hash = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050="; description = "Video editor"; };
     effectcraft = { version = "0.26.0"; hash = "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.22.0"; hash = "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y="; description = "Page layout and publishing"; };
-    wordcraft   = { version = "0.19.1"; hash = "sha256-7I2MwrkgSsA9E4DOyRDe/fLohQ2T6bh9YYTq/vYZaLQ="; description = "Word processor"; };
+    wordcraft   = { version = "0.20.0"; hash = "sha256-9gh+e0rjsezU75/p4y2xB8ojcXzs4aEbe2FA1B6nFq8="; description = "Word processor"; };
     gridcraft   = { version = "0.20.0"; hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="; description = "Spreadsheet"; };
     deckcraft   = { version = "0.20.0"; hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="; description = "Presentations"; };
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };

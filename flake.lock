@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1795817869,
-        "narHash": "sha256-WlZt+w4T2Y1AK18j7SoUDpb9QpNwqck4ec37Wt6Rbng=",
+        "lastModified": 1796391165,
+        "narHash": "sha256-7hY2zm9g1oiwd1IBiEd8HLp75jQpx7z1uqHyb0z+M8c=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "18ca9553e1548b22c24f23e14f7e6ef74895260b",
+        "rev": "4d8f721ca880587ca5cae8361757903ed7b62cba",
         "type": "github"
       },
       "original": {
@@ -692,11 +692,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796210414,
-        "narHash": "sha256-FXgrrxkccxore9wgY4mJgaDfLRv0dQ9N6VD1zzKE28U=",
+        "lastModified": 1796373766,
+        "narHash": "sha256-gp1YycCPQSLz47wDKlRzqwWdmLaY6SKu9Vv7iUf/Urg=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "00a4cf931d73804619de50f776cf406a85a77844",
+        "rev": "9e05ce648f142a2231fa2f616bb0928f535e0fd7",
         "type": "github"
       },
       "original": {
@@ -785,11 +785,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796272708,
-        "narHash": "sha256-FBoohwWijCJxc6tnkBSs6j0jBmDaKogwC/FJ8mLe5ME=",
+        "lastModified": 1796363145,
+        "narHash": "sha256-rYZ4KHkH0lZ2DwjIs4u0PXpBbghWrs7CzouBMz5zQ/Q=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "bcbb543bca0470d9da9125d5626d7a67be4a928a",
+        "rev": "14997099cea2696c3b2e7a986e48f562739cf07a",
         "type": "github"
       },
       "original": {
