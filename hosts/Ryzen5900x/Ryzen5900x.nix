@@ -171,10 +171,9 @@
   networking.hostName = "Ryzen5900x";
 
   # Luciole (modules/system/graphical/luciole.nix) is the default file manager: it opens folders and
-  # handles Open/Save dialogs. The Umbriel portal has no FileChooser, so dialogs go to Luciole's
-  # portal backend ("luciole"), with GTK as fallback if it is missing.
+  # handles Open/Save dialogs. Umbriel's packaged umbriel-portals.conf already routes FileChooser to
+  # "luciole" (GTK as fallback); the backend only needs registering here.
   xdg.portal.extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
-  xdg.portal.config.umbriel."org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
   # Home Manager (every user on this host): folders open in Luciole. mkForce overrides the
   # mkDefault Nautilus entry set in graphical.nix.
   home-manager.sharedModules = [{
