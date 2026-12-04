@@ -341,6 +341,7 @@
     nmap         # Network scanner (finds hosts on the network)
     dig          # DNS lookup tool
     rsync        # Fast file sync — local copies, remote backups, deploy scripts
+    yt-dlp       # Media downloader; also pulls YouTube Music cookies from browsers
 
     # Text editors — Helix is $EDITOR on every host (set below); nano stays
     # as a simple fallback for emergency access.
