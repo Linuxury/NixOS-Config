@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796400842,
-        "narHash": "sha256-SWQ+1pEmZ7jqM90tpmEmUAJqOyJ2vJgWedf6VJEkpVo=",
+        "lastModified": 1796412880,
+        "narHash": "sha256-QXi5YrjsVuREObih2tQp/aAH91gVTnQEcxG3WbmydWk=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "150bd1753f44f6b4805e4437815e74edfe52836b",
+        "rev": "160d91b474822861cdc0613f3d5d65738c2d97ac",
         "type": "github"
       },
       "original": {
@@ -676,11 +676,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796397622,
-        "narHash": "sha256-s6xrghO5QdhXWoAi71TNTSm/0J/fIhvBqXUIkd8B3E0=",
+        "lastModified": 1796416739,
+        "narHash": "sha256-XcPMku6pzrgRFn1/5xLSfCzBSUuMxgJa0bcJLMMWWy4=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "298228bc332bb4cb38cb18b66b9ed15b9ee42195",
+        "rev": "653d790ff77b29d56dc2a75a733cdd75f347d1dd",
         "type": "github"
       },
       "original": {
