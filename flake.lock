@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796412880,
-        "narHash": "sha256-QXi5YrjsVuREObih2tQp/aAH91gVTnQEcxG3WbmydWk=",
+        "lastModified": 1796436903,
+        "narHash": "sha256-5WK7hCbvl3iwxQpQhLzzfoRtjkJmSp/Wy4GLR2fN8BQ=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "160d91b474822861cdc0613f3d5d65738c2d97ac",
+        "rev": "fd00b34ef636a3b69b82e500b18370664dc9274e",
         "type": "github"
       },
       "original": {
@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796393438,
-        "narHash": "sha256-FMj2asLRYZrfiwIvfs8rzbzq3gYwVNJGXQOADwxMkMk=",
+        "lastModified": 1796418350,
+        "narHash": "sha256-8fSCDJ+CJO0WDLL2DWJpmgWo3XXNoGXAjuxj1AZY77g=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "be890a1fcc136f55942b5d1858969f525a1ad00d",
+        "rev": "793ec86fee62f35a057785e106a3e7b38516ff5d",
         "type": "github"
       },
       "original": {
@@ -544,11 +544,11 @@
     "noctalia-community-templates": {
       "flake": false,
       "locked": {
-        "lastModified": 1796346335,
-        "narHash": "sha256-0Jh/N2FvAkVXilN5PaETqmEDos5J+lxoJZ/7c2tWmxk=",
+        "lastModified": 1796436794,
+        "narHash": "sha256-paqopGLiYESmgYTRBVwrUYI25Hl6f4kNOuB8nHpAL4E=",
         "owner": "noctalia-dev",
         "repo": "community-templates",
-        "rev": "9fecd7152a14460d9318f6bd0b1eb1e413584b6b",
+        "rev": "db1ae4b1fcab96dbe4d54949ea3948a365c75dd5",
         "type": "github"
       },
       "original": {
@@ -676,11 +676,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796416739,
-        "narHash": "sha256-XcPMku6pzrgRFn1/5xLSfCzBSUuMxgJa0bcJLMMWWy4=",
+        "lastModified": 1796435533,
+        "narHash": "sha256-8YDMVtcHlm5/52bwo1UzLj+6pxZswQGKnvXWWJM4bFM=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "653d790ff77b29d56dc2a75a733cdd75f347d1dd",
+        "rev": "2149d49103ab0b41f3b3ae8a11afa3e5704b41ca",
         "type": "github"
       },
       "original": {
