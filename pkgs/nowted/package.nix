@@ -3,10 +3,10 @@
 # public and versioned, so bump with scripts/nowted-bump (reads nowted.com/changelog).
 let
   pname = "nowted";
-  version = "0.2.4";
+  version = "0.2.7";
   src = fetchurl {
     url = "https://updates.nowted.com/releases/${version}/Nowted_${version}_amd64.AppImage";
-    hash = "sha256-XyFsDLI79hRoUvtRKVxTSxZQ5O9HS6y1/Iyj+1BcdPY=";
+    hash = "sha256-74r+QGLXqsvyaJm/1hXOlV8yFpKLyi3kToWEtIERF5c=";
   };
   contents = appimageTools.extract { inherit pname version src; };
 in
