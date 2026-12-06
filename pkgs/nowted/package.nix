@@ -8,10 +8,17 @@ let
     url = "https://updates.nowted.com/releases/${version}/Nowted_${version}_amd64.AppImage";
     hash = "sha256-74r+QGLXqsvyaJm/1hXOlV8yFpKLyi3kToWEtIERF5c=";
   };
-  contents = appimageTools.extract { inherit pname version src; };
+  # The bundled libwayland-client is older than the host Mesa expects: WebKit
+  # then fails with "Could not create default EGL display" and the window
+  # stays blank. Drop it so the FHS env's copy is used.
+  contents = appimageTools.extract {
+    inherit pname version src;
+    postExtract = "rm -f $out/usr/lib/libwayland-client.so.0";
+  };
 in
-appimageTools.wrapType2 {
-  inherit pname version src;
+appimageTools.wrapAppImage {
+  inherit pname version;
+  src = contents;
 
   # The bundled .desktop already has Exec=nowted and Icon=nowted.
   extraInstallCommands = ''
