@@ -32,11 +32,11 @@
 # Drop an app from here once it lands in nixpkgs.
 let
   apps = {
-    photocraft  = { version = "0.24.2"; hash = "sha256-7E3Q1Rq76Jkhzupa935tFPF5nsusCB3zDQ60NnChJ2s="; description = "Image editor"; };
+    photocraft  = { version = "0.24.3"; hash = "sha256-uDRL18e5j9s841iulzs5q9Mdp+lECJRqYi5ynDsqblc="; description = "Image editor"; };
     pdfcraft    = { version = "0.23.2"; hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="; description = "PDF workbench"; };
     lightcraft  = { version = "0.22.0"; hash = "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw="; description = "Photo library and raw developer"; };
-    vectorcraft = { version = "0.25.2"; hash = "sha256-QdYHl5vb4BL4zWAeojdiEjAmpNsO1EcarugtEUYzEDc="; description = "Vector illustration"; };
-    filmcraft   = { version = "0.21.0"; hash = "sha256-QCP4yGTuK/m2YxnNW25xnmbF9JuJJyCueL9iJTr4050="; description = "Video editor"; };
+    vectorcraft = { version = "0.25.3"; hash = "sha256-58MxsmYnN5KEMUS7vaWJrZXNvLecIQ/zPV4Q/zU5lfE="; description = "Vector illustration"; };
+    filmcraft   = { version = "0.21.1"; hash = "sha256-iZ6ILgsJ7Lt/OQOzurxh53T7nFFwdOPwxHr7G5G5oXI="; description = "Video editor"; };
     effectcraft = { version = "0.26.0"; hash = "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.22.0"; hash = "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y="; description = "Page layout and publishing"; };
     wordcraft   = { version = "0.20.2"; hash = "sha256-kAUsM7GL7fu7HHZ7GiqWIb4hCu+hOATyyliVkbZZM5o="; description = "Word processor"; };
@@ -45,8 +45,8 @@ let
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.21.0"; hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="; description = "CAD and drafting"; };
     figcraft    = { version = "0.20.0"; hash = "sha256-+UrJTUQV7VPYgHIH2cxFBhYv7H3VeAnEoZkERX8q+CY="; description = "Interface design and prototyping"; };
-    texturecraft = { version = "0.7.0"; hash = "sha256-5AB+HTFRNrBBPGKhLql4Jdslz08ZK4b5fCl376Ghfzs="; description = "Procedural texture designer"; };
-    materialcraft = { version = "0.4.1"; hash = "sha256-QxFfjT4v7o+fKbwHsDyYTC6PbQTg4ZWUOdc+xc32gw4="; description = "Material and shader authoring"; };
+    texturecraft = { version = "0.7.1"; hash = "sha256-R3xp63/IWbMBrSmY0+1O8L8u5mFEanJHYT4ns3HTnsE="; description = "Procedural texture designer"; };
+    materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
     artcraft    = { version = "0.41.1"; hash = "sha256-FJ+XSOozVTF3wCHhreR6GV+tJbiBEp1BeP5b2SKpTrQ="; tagPrefix = "artcraft-"; tauri = true; description = "AI art and film studio"; };
