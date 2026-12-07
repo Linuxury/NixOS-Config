@@ -20,8 +20,8 @@
   },
   "jetbrains-file-icon-theme": {
     "publisher": "fogio",
-    "version": "1.10.0",
-    "sha256": "04pir8l9w6vp83w9n4chmm6mpbx903cb1j0q2ga0qbakqhhgmghc",
-    "url": "https://open-vsx.org/api/fogio/jetbrains-file-icon-theme/1.10.0/file/fogio.jetbrains-file-icon-theme-1.10.0.vsix"
+    "version": "1.11.0",
+    "sha256": "0bq2swbmn0l43a74j894fycd469gsp6fzanzr37fqycy4q6f43kj",
+    "url": "https://open-vsx.org/api/fogio/jetbrains-file-icon-theme/1.11.0/file/fogio.jetbrains-file-icon-theme-1.11.0.vsix"
   }
 }
