@@ -45,12 +45,12 @@ let
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.21.0"; hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="; description = "CAD and drafting"; };
     figcraft    = { version = "0.20.0"; hash = "sha256-+UrJTUQV7VPYgHIH2cxFBhYv7H3VeAnEoZkERX8q+CY="; description = "Interface design and prototyping"; };
-    texturecraft = { version = "0.7.1"; hash = "sha256-R3xp63/IWbMBrSmY0+1O8L8u5mFEanJHYT4ns3HTnsE="; description = "Procedural texture designer"; };
+    texturecraft = { version = "0.7.2"; hash = "sha256-nOLv7FRq3fOcwIn+5VY96WJpaQrmMhf9Gz+IMjXcfjQ="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
     artcraft    = { version = "0.41.1"; hash = "sha256-FJ+XSOozVTF3wCHhreR6GV+tJbiBEp1BeP5b2SKpTrQ="; tagPrefix = "artcraft-"; tauri = true; description = "AI art and film studio"; };
-    craft-anything = { version = "0.6.1"; hash = "sha256-g+wHMMkRfzmRIrMVxj7Uw6jTGsVb3ddMuLM80vdu9wQ="; description = "AI clean-room app re-creator (early alpha)"; };
+    craft-anything = { version = "0.7.0"; hash = "sha256-hB6ZZxZt+DQT8DZCw2dxb9Pw8BddWz3IYX1eeVArnfU="; description = "AI clean-room app re-creator (early alpha)"; };
   };
 
   mk = pname: app: stdenv.mkDerivation {
