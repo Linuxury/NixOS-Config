@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1796391456,
-        "narHash": "sha256-l6ipXvo3AdXPy5KnAf0AxDNLJSNMnjCFMW7BEuLJSJ0=",
+        "lastModified": 1796764238,
+        "narHash": "sha256-EeijyU54NWEYViiyB91fPAg4h8A+zm0Lj+CHzjJE8xc=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "e03965e350027a70ed1014496a8b5ff5788aaa19",
+        "rev": "b107df93e3e4c5be0616a3ca38d91085b1179de5",
         "type": "github"
       },
       "original": {
@@ -297,11 +297,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796748539,
-        "narHash": "sha256-H0DALPoz6L4poHiaal5Za0KfWXjPW/si3GZyvLy20sQ=",
+        "lastModified": 1796763304,
+        "narHash": "sha256-z1tm5VGjyannVtNf/gEKgBQoAMqrMm4m5qlHd2heBoo=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "9af3520632a175e490db8c12ebf1ec8e30d5ced4",
+        "rev": "ff27a2d0248b1b474791384b8a2d045b66bad8ac",
         "type": "github"
       },
       "original": {
@@ -528,11 +528,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796747096,
-        "narHash": "sha256-ZsaxwbXlgmHHqwkQmLY47IpyYrY42mimREG97Uh5/vI=",
+        "lastModified": 1796763623,
+        "narHash": "sha256-dQ75iyKGt+UJWJ3raTljJP9Kj4PAt8gslrGn2DnjuoQ=",
         "owner": "noctalia-dev",
         "repo": "noctalia",
-        "rev": "2ca58992f0f0442547351d38ea40ea6ed251cd2c",
+        "rev": "6465dad5b0eaf93e0c3f7150446a0994469ecdb8",
         "type": "github"
       },
       "original": {
