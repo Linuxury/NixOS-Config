@@ -39,7 +39,7 @@ let
     filmcraft   = { version = "0.21.1"; hash = "sha256-iZ6ILgsJ7Lt/OQOzurxh53T7nFFwdOPwxHr7G5G5oXI="; description = "Video editor"; };
     effectcraft = { version = "0.26.0"; hash = "sha256-0XYDXv1auwqLVeOHUEqpz3HQC0+9Vi0g9o+t9v7HN1c="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.22.0"; hash = "sha256-zvOVbLvU3xCHvIRSAOWeXEeGZqQLGCnUuWWS4Af9m6Y="; description = "Page layout and publishing"; };
-    wordcraft   = { version = "0.20.2"; hash = "sha256-kAUsM7GL7fu7HHZ7GiqWIb4hCu+hOATyyliVkbZZM5o="; description = "Word processor"; };
+    wordcraft   = { version = "0.21.0"; hash = "sha256-wlKKkqGO7Te9GUOTI8+G+2fQUIi1ye+SWlEFwum13ec="; description = "Word processor"; };
     gridcraft   = { version = "0.20.0"; hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="; description = "Spreadsheet"; };
     deckcraft   = { version = "0.20.0"; hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="; description = "Presentations"; };
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
