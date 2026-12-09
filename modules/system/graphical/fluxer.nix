@@ -5,12 +5,9 @@
 # servers), from nixpkgs. Turn it on per host by importing this file in
 # hosts/<name>/<name>.nix; remove the import to turn it off.
 #
-#   pkgs.fluxer-canary-bin  the only Fluxer package in nixpkgs: the canary
-#                           (pre-release) channel, updated with the flake
-#                           inputs. The stable channel exists only as the
-#                           Flathub app app.fluxer.Fluxer.
+#   pkgs.fluxer-bin  the stable channel, updated with the flake inputs.
 # ===========================================================================
 { pkgs, ... }:
 {
-  environment.systemPackages = [ pkgs.fluxer-canary-bin ];
+  environment.systemPackages = [ pkgs.fluxer-bin ];
 }

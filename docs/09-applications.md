@@ -51,7 +51,7 @@ The uBlock list in `dotfiles/chromium/policies.json` and the Firefox policy must
 
 ## Fluxer
 
-`fluxer.nix` installs `pkgs.fluxer-canary-bin` from nixpkgs, a self-hostable chat client. It is the canary (pre-release) channel, the only Fluxer package in nixpkgs, and it moves with the flake inputs. The stable channel exists only on Flathub as `app.fluxer.Fluxer`. Every desktop and laptop host imports it.
+`fluxer.nix` installs `pkgs.fluxer-bin` from nixpkgs, a self-hostable chat client. It is the stable channel and moves with the flake inputs. Every desktop and laptop host imports it.
 
 ## Hytale
 

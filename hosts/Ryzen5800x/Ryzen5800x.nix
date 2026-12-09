@@ -43,7 +43,7 @@
     #   helium      — secondary browser (Firefox-based)
     #   app-zennotes — ZenNotes notes app
     #   craft-apps  — creative apps
-    #   fluxer      — Fluxer chat client (canary, nixpkgs)
+    #   fluxer      — Fluxer chat client (stable, nixpkgs)
     #   kdeconnect  — phone integration
     #   zen-browser — privacy-focused Firefox fork
     # ==============================================================
