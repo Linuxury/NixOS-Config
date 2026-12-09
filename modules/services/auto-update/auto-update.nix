@@ -635,6 +635,9 @@ in
     compress  = true;
     missingok = true;
     notifempty = true;
+    # Recreate the log after rotating: the update script runs as primaryUser
+    # and can't create files in /var/log, and its log() fails under set -e.
+    create    = "0640 ${cfg.primaryUser} users";
   };
 
   }; # end config
