@@ -24,6 +24,13 @@ stdenvNoCC.mkDerivation {
     done
   '';
 
+  # Wallpaper paths are relative to the repo ("data/..."), which cosmic-bg
+  # cannot open. Point them at the system profile: stable across updates.
+  preInstall = ''
+    grep -rlF 'Path("data/' */*/config \
+      | xargs sed -i 's|Path("data/|Path("/run/current-system/sw/share/|g'
+  '';
+
   # Layout per bundle: <artist>/<slug>/{config,data,*.metainfo.xml}
   installPhase = ''
     runHook preInstall
