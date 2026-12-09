@@ -50,12 +50,13 @@
     # Graphical Apps — all optional, comment out to remove
     #   zen-browser  — primary browser (privacy-focused Firefox fork)
     #   thunderbird  — email client
+    #   mailcraft    — default mail/calendar client
     #   fluxer       — Fluxer chat client (stable, nixpkgs)
     #   kdeconnect   — phone integration
     #   zennotes     — keyboard-first Markdown notes (connects to Media-Server:7879)
     # ==============================================================
     #../../modules/system/graphical/zen-browser.nix
-    ../../modules/system/graphical/thunderbird.nix
+    #../../modules/system/graphical/thunderbird.nix
     ../../modules/system/graphical/app-zennotes.nix
     ../../modules/system/graphical/app-nowted.nix
     ../../modules/system/graphical/fluxer.nix
