@@ -79,6 +79,12 @@
   #   Tempest weather    → com.vintagetechie.CosmicExtAppletTempest
   environment.systemPackages = with pkgs; [
     cosmic-ext-applet-privacy-indicator  # Camera/mic/screen-share indicator in panel
+    system76-constellations              # Theme bundles (pkgs/system76-constellations)
+
+    # Extra icon and cursor themes, to pick in Settings > Appearance
+    tela-icon-theme
+    papirus-icon-theme
+    breezex-cursors
   ];
 
   # =========================================================================
@@ -92,7 +98,7 @@
   services.packagekit.enable = true;
 
   # =========================================================================
-  # Wallpaper slideshow + matugen theming + GTK theme — injected into every HM user
+  # Matugen app theming + COSMIC user settings — injected into every HM user
   #
   # home-manager.sharedModules adds these HM modules to all users on any host
   # that imports cosmic/cosmic.nix. No need to import them individually in

@@ -43,7 +43,6 @@ in
     findutils     # find command for wallpaper discovery
     coreutils     # shuf for random selection
     git           # needed by matugenTemplates activation below
-    python3       # needed by matugen's COSMIC post-hook (cosmic_postprocess.py)
     jq            # merges the pywalfox template output with the wallpaper path below
   ];
 
@@ -101,11 +100,6 @@ in
       [templates.gtk]
       input_path  = "~/.config/matugen/templates/templates/gtk-colors.css"
       output_path = "~/.config/gtk-4.0/colors.css"
-
-      [templates.cosmic]
-      input_path  = "~/.config/matugen/templates/templates/cosmic_theme.ron"
-      output_path = "~/.config/matugen/themes/matugen_cosmic.theme.ron"
-      post_hook   = "python3 ~/.config/matugen/templates/templates/cosmic_postprocess.py ~/.config/matugen/themes/matugen_cosmic.theme.ron && sed -i 's/alpha: 0\\.6,/alpha: 0.85,/' ~/.config/matugen/themes/matugen_cosmic.theme.ron && cosmic-settings appearance import ~/.config/matugen/themes/matugen_cosmic.theme.ron || true"
 
       [templates.kitty]
       input_path  = "~/.config/matugen/templates/templates/kitty-colors.conf"

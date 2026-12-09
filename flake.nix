@@ -327,6 +327,7 @@
                   # so they are only fetched on hosts that import the gaming module.
                   ant-dark-kde                  = prev.callPackage ./pkgs/ant-dark-kde/package.nix {};
                   breeze-chameleon-dark-icons   = prev.callPackage ./pkgs/breeze-chameleon-dark-icons/package.nix {};
+                  system76-constellations       = prev.callPackage ./pkgs/system76-constellations/package.nix {};
                   breezex-cursors               = prev.callPackage ./pkgs/breezex-cursors/package.nix {};
                 })
 

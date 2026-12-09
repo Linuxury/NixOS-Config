@@ -13,7 +13,6 @@
 # Importers add only their own config on top:
 #   compositors/hyprland/hyprland-themes.nix  → + gtk-decoration-layout
 #   compositors/umbriel/umbriel-themes.nix
-#   desktops/cosmic/cosmic-themes.nix         → + CosmicTk files + favorites
 #   desktops/gnome/gnome-themes.nix           → (base is enough for GNOME)
 #   greeters/greeter-noctalia.nix
 # ===========================================================================

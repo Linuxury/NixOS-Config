@@ -1,14 +1,10 @@
 # ===========================================================================
-# modules/desktops/cosmic/cosmic-themes.nix — COSMIC-specific theme
+# modules/desktops/cosmic/cosmic-themes.nix — COSMIC user settings
 #
-# Extends the shared GTK base (cursor + icons + dark mode) with:
-#   - gtk-decoration-layout for Firefox CSD window buttons
-#   - CosmicTk config files (icon/cursor/size) for COSMIC's own theming API
+# Theme, icons, fonts and cursor are left at COSMIC's defaults so Settings and
+# theme bundles own them. This module only adds:
 #   - Blueman desktop entry: hides from app launcher (COSMIC has built-in BT)
 #   - COSMIC Files sidebar favorites (network shares via RON format)
-#
-# For the cursor, icon theme, GTK dark mode, and dconf base, see:
-#   modules/themes/gtk.nix
 #
 # Home Manager module: cosmic.nix adds it to home-manager.sharedModules for
 # every user on a COSMIC host. Remove it from that list to turn it off.
@@ -17,29 +13,6 @@
 { ... }:
 
 {
-  imports = [ ../../themes/gtk.nix ];
-
-  # =========================================================================
-  # Window button layout — GTK CSD apps (Firefox, GTK4 apps)
-  # =========================================================================
-  gtk.gtk3.extraConfig.gtk-decoration-layout = ":minimize,maximize,close";
-  gtk.gtk4.extraConfig.gtk-decoration-layout = ":minimize,maximize,close";
-
-  # =========================================================================
-  # COSMIC appearance config
-  #
-  # COSMIC stores each setting as its own file under
-  # ~/.config/cosmic/com.system76.CosmicTk/v1/.
-  # Values are RON (Rusty Object Notation) — plain strings are quoted,
-  # integers are bare numbers.
-  #
-  # Writing these declaratively (force = true overwrites any existing file)
-  # means COSMIC always starts with this theme, whatever its UI last saved.
-  # =========================================================================
-  home.file.".config/cosmic/com.system76.CosmicTk/v1/icon_theme"   = { force = true; text = ''"Tela-dark"''; };
-  home.file.".config/cosmic/com.system76.CosmicTk/v1/cursor_theme" = { force = true; text = ''"BreezeX-Light"''; };
-  home.file.".config/cosmic/com.system76.CosmicTk/v1/cursor_size"  = { force = true; text = "24"; };
-
   # =========================================================================
   # Blueman — hide launcher entry on COSMIC
   #
