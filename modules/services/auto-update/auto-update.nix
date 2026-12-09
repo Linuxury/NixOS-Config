@@ -16,15 +16,16 @@
 #   └─────────────────────────────────────────────────────────────────────┘
 #   ┌─────────────────────────────────────────────────────────────────────┐
 #   │ NON-PRIMARY HOSTS (isPrimary = false, default)                      │
-#   │   Session start:                                                    │
-#   │     1. git ls-remote → compare GitHub HEAD to last-built rev        │
-#   │     2. Skip if same rev AND last build < 30 days ago                │
-#   │     3. nixos-rebuild switch --flake github:linuxury/nixos-config    │
-#   │     4. Record new rev to /etc/nixos-last-update-rev                 │
-#   │     5. Vault log + desktop toast + email on failure                 │
-#   │   Scheduled (system.autoUpgrade, schedule option, default daily     │
+#   │   40 min after a graphical login (user timer):                      │
+#   │     1. curl GitHub → compare HEAD to last-built rev                 │
+#   │     2. Skip silently if same rev AND last build < 30 days ago       │
+#   │     3. Toast "update in 5 min", wait 5 min (nru can take over)      │
+#   │     4. nixos-rebuild switch --flake github:linuxury/nixos-config    │
+#   │     5. Record new rev to /etc/nixos-last-update-rev                 │
+#   │     6. Vault log + desktop toast + email on failure                 │
+#   │   Weekly (system.autoUpgrade, schedule option, default Sunday       │
 #   │   03:00; hosts set their own time):                                 │
-#   │     → Rebuilds from GitHub as safety net for always-on machines     │
+#   │     → Rebuilds from GitHub; the only unattended path on servers     │
 #   └─────────────────────────────────────────────────────────────────────┘
 #
 # Per-host configuration:
@@ -97,13 +98,23 @@ in
 
     schedule = lib.mkOption {
       type        = lib.types.str;
-      default     = "*-*-* 03:00";
+      default     = "Sun 03:00";
       description = ''
         systemd OnCalendar expression for the system.autoUpgrade timer.
-        Defaults to daily at 3am. Override per-host if needed.
-        Examples: "daily", "Sat 03:00" (weekly), "*-*-* 03:00" (daily 3am).
-        Desktops also run on session start via a user service, so the timer
-        is mainly a catch-all for machines that haven't been logged into.
+        Defaults to weekly, Sunday 3am. Override per-host to stagger hosts.
+        Examples: "Sun 03:00" (weekly), "*-*-* 03:00" (daily 3am).
+        Graphical hosts also check 40 min after login, so on them the timer
+        is a catch-all for machines left on without anyone logged in.
+      '';
+    };
+
+    notifyBeforeUpdate = lib.mkOption {
+      type        = lib.types.bool;
+      default     = true;
+      description = ''
+        Show a desktop notification 5 minutes before the login-time update
+        starts, so the user can run nru themselves instead. The 5-minute wait
+        happens either way.
       '';
     };
 
@@ -166,8 +177,8 @@ in
   # =========================================================================
   # Scheduled weekly update — safety net for always-on machines
   #
-  # Rebuilds from GitHub every Saturday 3am, picking up whatever flake.lock
-  # the primary pushed that week. Non-primary hosts only — the primary never
+  # Rebuilds from GitHub once a week (cfg.schedule), picking up whatever
+  # flake.lock the primary pushed that week. Non-primary hosts only — the primary never
   # updates unattended; its user decides when, via the nixos-updates Noctalia
   # plugin or nru.
   #
@@ -238,9 +249,8 @@ in
   # immediately on boot, which can collide with an interactive nru run
   # right after login — both hit "Unit already loaded" on the same
   # transient unit. ExecCondition skips the auto-upgrade (CONDITION
-  # result, no failure email) if the machine booted <20min ago; the
-  # session-start service's 2-minute login delay already covers that
-  # window, so nothing is missed.
+  # result, no failure email) if the machine booted <20min ago. On graphical
+  # hosts the login check covers the skipped run; servers rarely reboot.
   systemd.services.nixos-upgrade.serviceConfig.ExecCondition = lib.mkIf (!cfg.isPrimary) (
     pkgs.writeShellScript "nixos-upgrade-boot-guard" ''
       uptime_secs=$(awk '{print int($1)}' /proc/uptime)
@@ -289,11 +299,14 @@ in
 
       # ── Arguments ────────────────────────────────────────────────────────
       FORCE=false
+      CHECK_ONLY=false
       case "''${1:-}" in
         --force|-f) FORCE=true ;;
+        --check)    CHECK_ONLY=true ;;
         --help|-h)
-          echo "Usage: nixos-auto-update [--force]"
+          echo "Usage: nixos-auto-update [--force | --check]"
           echo "  --force, -f   Bypass update check, run immediately"
+          echo "  --check       Only decide: exit 0 if an update is needed, 2 if not"
           exit 0
           ;;
       esac
@@ -379,6 +392,8 @@ in
           log "GitHub unreachable but ''${diff_days}d since last build — forcing rebuild"
         fi
       fi
+
+      [[ "$CHECK_ONLY" == "true" ]] && exit 0
 
       log "Starting NixOS system update..."
 
@@ -518,23 +533,48 @@ in
   ];
 
   # =========================================================================
-  # Systemd user service — runs on session start
+  # Login-time update — user timer + service (non-primary graphical hosts)
   #
-  # Starts after the graphical session is ready, waits 2 minutes for the
-  # desktop to settle, then calls nixos-auto-update.
-  #
-  # On isPrimary hosts: runs git pull + nix flake update + rebuild + push.
-  # On other hosts: checks GitHub rev and rebuilds only if something changed.
+  # The timer fires 40 min after the graphical session starts, giving the
+  # user time to run nru themselves. The service then:
+  #   ExecCondition  nixos-auto-update --check; no GitHub change = skipped
+  #                  quietly (a skip is not a failure, no notification)
+  #   ExecStartPre   optional "update in 5 min" toast, then a 5-min wait
+  #   ExecStart      the update itself
+  # nru reads the service's SubState (condition / start-pre / start) to
+  # cancel it before the rebuild starts, or follow its log once it has.
+  # Not wanted on the primary host: it updates only on demand.
   # =========================================================================
+  systemd.user.timers.nixos-auto-update = {
+    description = "NixOS update check 40 min after login";
+    wantedBy    = lib.optionals (cfg.enable && !cfg.isPrimary) [ "graphical-session.target" ];
+    # Stop with the session, so the next login re-arms the 40 min.
+    partOf      = [ "graphical-session.target" ];
+    # OnActiveSec counts from when the timer starts (the login), unlike
+    # OnStartupSec, which counts from the user manager's start and can
+    # already be in the past after an earlier SSH login.
+    timerConfig.OnActiveSec = "40min";
+  };
+
   systemd.user.services.nixos-auto-update = {
     description = "NixOS automatic update check";
     after    = [ "graphical-session.target" ];
-    # Not wanted on the primary host — it updates only on demand, so manual
-    # nru runs aren't shadowed by a background update on login.
-    wantedBy = lib.optionals (cfg.enable && !cfg.isPrimary) [ "graphical-session.target" ];
     serviceConfig = {
-      Type         = "oneshot";
-      ExecStartPre = "${pkgs.coreutils}/bin/sleep 120";
+      Type          = "oneshot";
+      # ExecCondition is not looked up in PATH: use the profile path.
+      ExecCondition = "/run/current-system/sw/bin/nixos-auto-update --check";
+      ExecStartPre  = "${pkgs.writeShellScript "nixos-auto-update-warn" ''
+        # nru stops the service during this wait: exit 0 so the unit ends
+        # "inactive", not "failed". `& wait` lets the trap run at once.
+        trap 'exit 0' TERM
+        ${lib.optionalString cfg.notifyBeforeUpdate ''
+          ${pkgs.libnotify}/bin/notify-send --app-name "NixOS Update" \
+            --icon system-software-update \
+            "System update in 5 min" "Run nru now to do it yourself." || true
+        ''}
+        ${pkgs.coreutils}/bin/sleep 300 &
+        wait
+      ''}";
       ExecStart    = "${pkgs.bash}/bin/bash -c 'nixos-auto-update; OUTCOME=$?; if [ $OUTCOME -eq 0 ]; then sudo systemctl start notify-vault@success.service; elif [ $OUTCOME -eq 1 ]; then sudo systemctl start notify-vault@failure.service; fi'";
       Restart      = "no";
       TimeoutStartSec = "1h";

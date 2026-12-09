@@ -95,9 +95,9 @@
   # ==============================================================
   networking.hostName = "Radxa-X4";
 
-  # Weekly auto-update start time (systemd OnCalendar format); the default is
+  # Weekly auto-update start time (systemd OnCalendar format); the default is Sunday
   # 03:00, hosts are staggered so they don't rebuild at the same time.
-  services.nixos-auto-update.schedule = "*-*-* 04:00";
+  services.nixos-auto-update.schedule = "Sun 04:00";
 
   # ==============================================================
   # Network interface configuration

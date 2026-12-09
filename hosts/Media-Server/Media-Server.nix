@@ -98,9 +98,9 @@
   # ==============================================================
   networking.hostName = "Media-Server";
 
-  # Update timer (services.nixos-auto-update.schedule): 02:30 instead of the 03:00 default,
+  # Weekly update timer (services.nixos-auto-update.schedule): Sunday 02:30 instead of 03:00,
   # so the hosts do not all update at the same time.
-  services.nixos-auto-update.schedule = "*-*-* 02:30";
+  services.nixos-auto-update.schedule = "Sun 02:30";
 
   # ==============================================================
   # GPU driver selection

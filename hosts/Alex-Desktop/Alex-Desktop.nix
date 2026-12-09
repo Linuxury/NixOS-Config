@@ -155,9 +155,9 @@
 
   services.nixos-auto-update.primaryUser = "alex";
 
-  # Update timer (services.nixos-auto-update.schedule): 04:30 instead of the 03:00 default,
+  # Weekly update timer (services.nixos-auto-update.schedule): Sunday 04:30 instead of 03:00,
   # so this host does not update at the same time as the others.
-  services.nixos-auto-update.schedule = "*-*-* 04:30";
+  services.nixos-auto-update.schedule = "Sun 04:30";
 
   # ==============================================================
   # GPU driver selection

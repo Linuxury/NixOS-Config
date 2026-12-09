@@ -99,9 +99,9 @@
   # ==============================================================
   networking.hostName = "MinisForum";
 
-  # Update timer (services.nixos-auto-update.schedule): 02:00 instead of the 03:00 default, so the
+  # Weekly update timer (services.nixos-auto-update.schedule): Sunday 02:00 instead of 03:00, so the
   # hosts do not all fetch from GitHub and cache.nixos.org at the same moment.
-  services.nixos-auto-update.schedule = "*-*-* 02:00";
+  services.nixos-auto-update.schedule = "Sun 02:00";
 
   # ==============================================================
   # GPU driver selection
