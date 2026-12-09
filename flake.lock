@@ -801,11 +801,11 @@
     "zsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1796786298,
-        "narHash": "sha256-KA5SbI6Efh8d4++t8S2xgM3T+y9EeUtxocrCyUjiU4g=",
+        "lastModified": 1796787200,
+        "narHash": "sha256-I6OTTGMKXPqAL05BQZ7NMmq2+skW97OYm5Na6xaT648=",
         "owner": "Linuxury",
         "repo": "ZSH",
-        "rev": "32ef9853d97d54638a35681dd735e3a6d70b8424",
+        "rev": "3e71efa9f6d12a04b7e17a88f88a3c563d0b25d7",
         "type": "github"
       },
       "original": {
