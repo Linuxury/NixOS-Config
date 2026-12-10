@@ -9,7 +9,7 @@
 # to turn it off.
 # ===========================================================================
 
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   services.desktopManager.cosmic.enable = true;
@@ -85,7 +85,23 @@
     tela-icon-theme
     papirus-icon-theme
     breezex-cursors
-  ];
+  ]
+  # Default wallpaper: COSMIC's own points at /usr/share/..., which NixOS does
+  # not have. hiPrio so these win over the files cosmic-bg ships.
+  ++ map
+    (id: lib.hiPrio (pkgs.writeTextDir "share/cosmic/com.system76.CosmicBackground${id}/v1/all" ''
+      (
+          output: "all",
+          source: Path("/run/current-system/sw/share/backgrounds/cosmic/webb-inspired-wallpaper-system76.jpg"),
+          filter_by_theme: false,
+          rotation_frequency: 3600,
+          transition_duration: 500,
+          filter_method: Lanczos,
+          scaling_mode: Zoom,
+          sampling_method: Alphanumeric,
+      )
+    ''))
+    [ "" ".Dark" ".Light" ];
 
   # =========================================================================
   # PackageKit — D-Bus package management abstraction
