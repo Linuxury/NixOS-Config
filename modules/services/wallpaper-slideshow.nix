@@ -215,13 +215,17 @@ in
               "$COSMIC/com.system76.CosmicTheme.$MODE.Builder/v2" "$MODE" \
               "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1; then
             for attempt in 1 2 3; do
+              # Import also switches COSMIC to the theme's mode, so stop if the
+              # mode or theme was changed meanwhile.
+              now=Dark
+              [ "$(cat "$COSMIC/com.system76.CosmicTheme.Mode/v1/is_dark" 2>/dev/null)" = false ] && now=Light
+              [ "$now" = "$MODE" ] || break
+              [ "$(cat "$COSMIC/com.system76.CosmicTheme.$MODE/v2/name" 2>/dev/null)" = "$THEME" ] || break
               cosmic-settings appearance import "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
                 || { log "WARN COSMIC theme import failed"; break; }
               imported=$(built)
               sleep 8
               [ "$(built)" = "$imported" ] && break
-              # Stop if another theme was picked meanwhile.
-              [ "$(cat "$COSMIC/com.system76.CosmicTheme.$MODE/v2/name" 2>/dev/null)" = "$THEME" ] || break
               log "COSMIC theme was overwritten (attempt $attempt)"
             done
           else
