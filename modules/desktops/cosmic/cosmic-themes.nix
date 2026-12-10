@@ -20,7 +20,7 @@
   #
   # Settings creates one saved "Custom" theme per mode. The two names must
   # differ, or Settings renames one to "Matugen 2". Re-assert their name,
-  # icons, cursor and wallpaper slideshow (~/Pictures/Wallpapers, every 30 min)
+  # Tela icons (any colour variant), cursor and wallpaper slideshow (~/Pictures/Wallpapers, every 30 min)
   # on every activation; colours are not touched. The live theme and wallpaper
   # are changed only when the theme is one of these two.
   # =========================================================================
@@ -28,7 +28,11 @@
     cosmic="$HOME/.config/cosmic"
     put() { if [ -d "''${1%/*}" ]; then printf '%s' "$2" > "$1"; fi; }
     dress() {
-      put "$1/icon_theme" '"Tela"'
+      # The colour sync picks a Tela variant to match the accent; keep it.
+      case "$(cat "$1/icon_theme" 2>/dev/null)" in
+        '"Tela'*) ;;
+        *) put "$1/icon_theme" '"Tela"' ;;
+      esac
       put "$1/cursor_theme" 'Some("BreezeX-Light")'
     }
     slideshow() {
