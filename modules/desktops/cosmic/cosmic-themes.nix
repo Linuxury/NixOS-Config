@@ -3,7 +3,7 @@
 #
 # Theme, icons, fonts and cursor are left at COSMIC's defaults so Settings and
 # theme bundles own them. This module only adds:
-#   - "Matugen": name, Tela icons and BreezeX cursor on the two Custom themes
+#   - "Matugen Dark/Light": name, Tela icons and BreezeX cursor on the two Custom themes
 #   - Blueman desktop entry: hides from app launcher (COSMIC has built-in BT)
 #   - COSMIC Files sidebar favorites (network shares via RON format)
 #
@@ -15,9 +15,10 @@
 
 {
   # =========================================================================
-  # "Matugen" themes
+  # "Matugen Dark" / "Matugen Light" themes
   #
-  # Settings creates one saved "Custom" theme per mode. Re-assert their name,
+  # Settings creates one saved "Custom" theme per mode. The two names must
+  # differ, or Settings renames one to "Matugen 2". Re-assert their name,
   # icons and cursor on every activation; colours and wallpaper are not
   # touched. The live theme is changed only when it is one of these two.
   # =========================================================================
@@ -31,14 +32,14 @@
     for mode in Dark Light; do
       saved="$cosmic/com.system76.CosmicThemeBundle.custom-''${mode,,}"
       [ -f "$saved.Theme/v2/name" ] || continue
-      put "$saved.Theme/v2/name" '"Matugen"'
+      put "$saved.Theme/v2/name" "\"Matugen $mode\""
       dress "$saved.Theme/v2"
       dress "$saved.Builder/v2"
 
       live="$cosmic/com.system76.CosmicTheme.$mode"
       case "$(cat "$live/v2/name" 2>/dev/null)" in
-        "\"Custom $mode\""|'"Matugen"')
-          put "$live/v2/name" '"Matugen"'
+        "\"Custom $mode\""|"\"Matugen $mode\""|'"Matugen"'|'"Matugen 2"')
+          put "$live/v2/name" "\"Matugen $mode\""
           dress "$live/v2"
           dress "$live.Builder/v2"
           ;;
