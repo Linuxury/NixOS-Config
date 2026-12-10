@@ -208,11 +208,25 @@ in
         done
 
         if [ "$THEME" = "\"Matugen $MODE\"" ] && [ -f "$HOME/.cache/matugen/cosmic.ron" ]; then
-          python3 ${./matugen-cosmic-merge.py} "$HOME/.cache/matugen/cosmic.ron" \
-            "$COSMIC/com.system76.CosmicTheme.$MODE.Builder/v2" "$MODE" \
-            "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
-            && cosmic-settings appearance import "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
-            || log "WARN COSMIC theme import failed"
+          # Settings, if open, can write its old copy back over the built theme
+          # a few seconds after a mode switch, so check and import again.
+          built() { (cd "$COSMIC/com.system76.CosmicTheme.$MODE/v2" && cat accent background) | md5sum; }
+          if python3 ${./matugen-cosmic-merge.py} "$HOME/.cache/matugen/cosmic.ron" \
+              "$COSMIC/com.system76.CosmicTheme.$MODE.Builder/v2" "$MODE" \
+              "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1; then
+            for attempt in 1 2 3; do
+              cosmic-settings appearance import "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
+                || { log "WARN COSMIC theme import failed"; break; }
+              imported=$(built)
+              sleep 8
+              [ "$(built)" = "$imported" ] && break
+              # Stop if another theme was picked meanwhile.
+              [ "$(cat "$COSMIC/com.system76.CosmicTheme.$MODE/v2/name" 2>/dev/null)" = "$THEME" ] || break
+              log "COSMIC theme was overwritten (attempt $attempt)"
+            done
+          else
+            log "WARN COSMIC theme merge failed"
+          fi
         fi
 
         # Key order in the source JSON is load-bearing: pywalfox reads colours
