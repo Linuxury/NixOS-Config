@@ -67,6 +67,12 @@ in
       mkdir -p "$(dirname "$COLORS_FILE")"
       touch "$COLORS_FILE"
     fi
+
+    # kitty.conf is a copy-once file, so an older copy may not load the colours.
+    CONF="$HOME/.config/kitty/kitty.conf"
+    if [ -f "$CONF" ] && [ ! -L "$CONF" ] && ! grep -qE '^(glob)?include +colors\.conf' "$CONF"; then
+      printf '\nglobinclude colors.conf\n' >> "$CONF"
+    fi
   '';
 
   # =========================================================================
