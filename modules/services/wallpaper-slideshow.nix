@@ -1,16 +1,12 @@
 # ===========================================================================
 # modules/services/wallpaper-slideshow.nix — matugen color sync
 #
-# COSMIC handles wallpaper rotation via its built-in slideshow.
-# Set it up in COSMIC Settings > Desktop > Wallpaper.
-#
-# This module only handles the matugen side:
-#   - Watches COSMIC's background config for any change
-#   - Runs matugen to regenerate all color themes from the current wallpaper
-#   - Each app's post-hook reloads with the new colors automatically
-#
-# Also runs matugen once on login via a timer so colors match the wallpaper
-# that was active when you last closed the session.
+# COSMIC handles wallpaper rotation; this module themes from whatever image
+# cosmic-bg is showing right now (its state file), in the current dark/light
+# mode:
+#   - app themes (kitty, helix, VS Code, btop, ...) follow it always
+#   - the COSMIC theme follows it only while "Matugen Dark"/"Matugen Light" is
+#     the active theme; other themes are never touched
 #
 # Home Manager module: cosmic.nix adds it to home-manager.sharedModules, so
 # every user on a COSMIC host gets it. Remove it from that list to turn it off.
@@ -43,6 +39,7 @@ in
     findutils     # find command for wallpaper discovery
     coreutils     # shuf for random selection
     git           # needed by matugenTemplates activation below
+    python3       # matugen-cosmic-merge.py and the template post-processing
     jq            # merges the pywalfox template output with the wallpaper path below
   ];
 
@@ -101,6 +98,12 @@ in
       input_path  = "~/.config/matugen/templates/templates/gtk-colors.css"
       output_path = "~/.config/gtk-4.0/colors.css"
 
+      # Rendered only; the service below merges and imports it.
+      [templates.cosmic]
+      input_path  = "~/.config/matugen/templates/templates/cosmic_theme.ron"
+      output_path = "~/.cache/matugen/cosmic.ron"
+      post_hook   = "python3 ~/.config/matugen/templates/templates/cosmic_postprocess.py ~/.cache/matugen/cosmic.ron"
+
       [templates.kitty]
       input_path  = "~/.config/matugen/templates/templates/kitty-colors.conf"
       output_path = "~/.config/kitty/colors.conf"
@@ -145,13 +148,12 @@ in
   # =========================================================================
   # Wallpaper color sync service
   #
-  # Reads the current wallpaper from COSMIC's config and runs matugen.
-  # Triggered by the path unit below (COSMIC config changed) and by the
-  # timer below (on login / periodic catch-up for slideshow rotations).
+  # Triggered by the path unit below (wallpaper rotated or picked, mode or
+  # theme switched) and by the timer (login / catch-up).
   # =========================================================================
   systemd.user.services.wallpaper-color-sync = {
     Unit = {
-      Description = "Sync matugen colors with current COSMIC wallpaper";
+      Description = "Sync matugen colors with the wallpaper on screen";
       After       = [ "graphical-session.target" ];
       StartLimitIntervalSec = 0;
     };
@@ -163,113 +165,72 @@ in
         "PATH=/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin:/usr/bin:/bin"
       ];
       ExecStart = "${pkgs.writeShellScript "wallpaper-color-sync" ''
-        #!/usr/bin/env bash
         set -euo pipefail
 
-        COSMIC_BG_DIR="$HOME/.config/cosmic/com.system76.CosmicBackground/v1"
+        COSMIC="$HOME/.config/cosmic"
+        STATE="$HOME/.local/state/cosmic/com.system76.CosmicBackground/v1/wallpapers"
         LOG="$HOME/.local/share/wallpaper-slideshow.log"
+        STAMP="$HOME/.local/share/last-matugen-wallpaper"
 
         log() {
           echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" >> "$LOG"
         }
 
-        # ---------------------------------------------------------------
-        # Read current wallpaper from COSMIC config.
-        # Checks per-output files (DP-3, HDMI-A-1, etc.) first,
-        # then falls back to the "all" file.
-        # ---------------------------------------------------------------
-        COSMIC_BG_CONF=$(find "$COSMIC_BG_DIR" -maxdepth 1 -type f \
-          ! -name "same-on-all" ! -name "all" ! -name "backgrounds" | head -1)
-        if [ -z "$COSMIC_BG_CONF" ]; then
-          COSMIC_BG_CONF="$COSMIC_BG_DIR/all"
-        fi
+        # cosmic-bg records the image it is showing, slideshow included.
+        WALLPAPER=$(grep -oP 'Path\("\K[^"]+' "$STATE" 2>/dev/null | head -1 || true)
+        [ -f "$WALLPAPER" ] || exit 0
 
-        WALLPAPER=$(grep -oP '(?:File|Path)\("\K[^"]+' "$COSMIC_BG_CONF" | head -1)
+        MODE=Dark
+        [ "$(cat "$COSMIC/com.system76.CosmicTheme.Mode/v1/is_dark" 2>/dev/null)" = false ] && MODE=Light
+        THEME=$(cat "$COSMIC/com.system76.CosmicTheme.$MODE/v2/name" 2>/dev/null || true)
 
-        if [ -z "$WALLPAPER" ]; then
-          log "ERROR: Could not parse wallpaper from $COSMIC_BG_CONF"
-          exit 1
-        fi
+        # Run once per (image, mode, theme). Importing the theme rewrites the
+        # watched files, so this also stops the loop.
+        KEY="$WALLPAPER|$MODE|$THEME"
+        [ "$KEY" = "$(cat "$STAMP" 2>/dev/null || true)" ] && exit 0
 
-        # If source is a directory, pick a random image from it
-        if [ -d "$WALLPAPER" ]; then
-          WALLPAPER=$(find -L "$WALLPAPER" -type f \
-            \( -iname "*.jpg" -o -iname "*.jpeg" \
-               -o -iname "*.png" -o -iname "*.webp" \) \
-            | shuf -n 1)
-        fi
-
-        if [ -z "$WALLPAPER" ] || [ ! -f "$WALLPAPER" ]; then
-          log "ERROR: Could not find a usable wallpaper file"
-          exit 1
-        fi
-
-        # Skip if wallpaper hasn't changed since last matugen run.
-        # Prevents a feedback loop: matugen → COSMIC theme update →
-        # cosmic-bg config rewrite (filter_by_theme) → path watcher fires → repeat.
-        LAST_FILE="$HOME/.local/share/last-matugen-wallpaper"
-        LAST=$(cat "$LAST_FILE" 2>/dev/null || echo "")
-        if [ "$WALLPAPER" = "$LAST" ]; then
-          exit 0
-        fi
-        echo "$WALLPAPER" > "$LAST_FILE"
-
-        if ! command -v matugen &>/dev/null; then
-          log "WARNING: matugen not found, skipping"
-          exit 0
-        fi
-
-        log "Color sync — wallpaper: $WALLPAPER"
         DOMINANT_HEX=$(convert "$WALLPAPER" -resize 1x1\! -format "%[hex:u]" info: 2>/dev/null)
+        [ -n "$DOMINANT_HEX" ] || { log "WARNING: ImageMagick failed on $WALLPAPER"; exit 0; }
 
-        if [ -z "$DOMINANT_HEX" ]; then
-          log "WARNING: ImageMagick failed, skipping"
-          exit 0
+        log "Color sync: $MODE, $WALLPAPER, #$DOMINANT_HEX"
+        # matugen 4.x can crash after a few templates (HashMap order), so run
+        # it three times.
+        rm -f "$HOME/.cache/matugen/cosmic.ron"
+        for _ in 1 2 3; do
+          matugen color hex "#''${DOMINANT_HEX:0:6}" -m "''${MODE,,}" >> "$LOG" 2>&1 || true
+        done
+
+        if [ "$THEME" = "\"Matugen $MODE\"" ] && [ -f "$HOME/.cache/matugen/cosmic.ron" ]; then
+          python3 ${./matugen-cosmic-merge.py} "$HOME/.cache/matugen/cosmic.ron" \
+            "$COSMIC/com.system76.CosmicTheme.$MODE.Builder/v2" "$MODE" \
+            "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
+            && cosmic-settings appearance import "$HOME/.cache/matugen/cosmic-merged.ron" >> "$LOG" 2>&1 \
+            || log "WARN COSMIC theme import failed"
         fi
 
-        log "Dominant color: #$DOMINANT_HEX — running matugen"
-        # matugen 4.0.0 has a HashMap iteration bug: it crashes after
-        # processing only 2-3 of N templates per run (see the Hyprland
-        # pipeline's own note on this). Run 3x under || true so one
-        # crashed attempt doesn't abort the rest of this script (set -e
-        # above) before every template gets a chance to render.
-        matugen color hex "#$DOMINANT_HEX" >> "$LOG" 2>&1 || true
-        matugen color hex "#$DOMINANT_HEX" >> "$LOG" 2>&1 || true
-        matugen color hex "#$DOMINANT_HEX" >> "$LOG" 2>&1 || true
-        log "matugen complete"
-
-        # Merge the pywalfox color template with the wallpaper path into
-        # the file pywalfox actually reads. Key order in the source JSON
-        # is load-bearing — pywalfox indexes colors positionally
-        # (color0..color15), not by key name — never pipe this through
-        # anything that sorts keys (e.g. jq -S).
+        # Key order in the source JSON is load-bearing: pywalfox reads colours
+        # by position, so never pipe this through jq -S.
         mkdir -p "$HOME/.cache/wal"
         if [ -f "$HOME/.cache/matugen/pywal-colors-raw.json" ]; then
           jq --arg wallpaper "$WALLPAPER" '{wallpaper: $wallpaper, colors: .}' \
             "$HOME/.cache/matugen/pywal-colors-raw.json" > "$HOME/.cache/wal/colors.json" \
-            && log "pywal colors synced" || log "WARN pywal colors sync failed"
+            || log "WARN pywal colors sync failed"
         fi
+
+        echo "$KEY" > "$STAMP"
       ''}";
     };
   };
 
-  # =========================================================================
-  # Path watcher — fires color sync when COSMIC changes the wallpaper
-  # (covers both manual changes in COSMIC settings and slideshow rotations
-  #  that write a new File(...) to the config)
-  # =========================================================================
   systemd.user.paths.wallpaper-color-sync = {
-    Unit = {
-      Description = "Watch COSMIC wallpaper config for changes";
-    };
-
-    Path = {
-      PathChanged = "%h/.config/cosmic/com.system76.CosmicBackground/v1";
-    };
-
-    Install = {
-      WantedBy = [ "graphical-session.target" ];
-    };
+    Unit.Description = "Watch the shown wallpaper, mode and theme";
+    Path.PathChanged = [
+      "%h/.local/state/cosmic/com.system76.CosmicBackground/v1/wallpapers"
+      "%h/.config/cosmic/com.system76.CosmicTheme.Mode/v1/is_dark"
+      "%h/.config/cosmic/com.system76.CosmicTheme.Dark/v2/name"
+      "%h/.config/cosmic/com.system76.CosmicTheme.Light/v2/name"
+    ];
+    Install.WantedBy = [ "graphical-session.target" ];
   };
 
   # =========================================================================
