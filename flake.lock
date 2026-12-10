@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796932737,
-        "narHash": "sha256-qgs/RVu8GMIr3/u/ImJl4+fe9nEOe6VxpDqCuutKVoA=",
+        "lastModified": 1796944323,
+        "narHash": "sha256-cm33mCazmh89+GLK8JnuJM9AV4Hiu34Bvs0OJXvUFj4=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "bd7958fb298fbef62e3810e09b40800268edbfde",
+        "rev": "31e4a1377910aad082ea04a4a638c79195bba67a",
         "type": "github"
       },
       "original": {
@@ -544,11 +544,11 @@
     "noctalia-community-templates": {
       "flake": false,
       "locked": {
-        "lastModified": 1796436794,
-        "narHash": "sha256-paqopGLiYESmgYTRBVwrUYI25Hl6f4kNOuB8nHpAL4E=",
+        "lastModified": 1796942975,
+        "narHash": "sha256-a4Ps7s9E9Hxivmfxvmbm1aQFJBp8dpjDC3AjZgrdRSY=",
         "owner": "noctalia-dev",
         "repo": "community-templates",
-        "rev": "db1ae4b1fcab96dbe4d54949ea3948a365c75dd5",
+        "rev": "2dde53336cd57b315ddc883d8b3e9a64ba55ac3f",
         "type": "github"
       },
       "original": {
@@ -692,11 +692,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796906855,
-        "narHash": "sha256-2XaC9wH8Yk3D/4z/5F1xEhOqIQQzUsnnbKYB6y8oiaU=",
+        "lastModified": 1796938439,
+        "narHash": "sha256-NRlD2XRKWqxAejJTEKgE1a3WY221eXVYUHmycsduWgw=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "0cf6ea516410b588370dc9c2b85d4378483d7248",
+        "rev": "ba663ad9b4a967a1abc56ae9bcbba30f8e1e96d1",
         "type": "github"
       },
       "original": {
