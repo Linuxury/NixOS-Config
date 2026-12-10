@@ -215,6 +215,8 @@ in
           jq --arg wallpaper "$WALLPAPER" '{wallpaper: $wallpaper, colors: .}' \
             "$HOME/.cache/matugen/pywal-colors-raw.json" > "$HOME/.cache/wal/colors.json" \
             || log "WARN pywal colors sync failed"
+          # Firefox only rereads the file when told to; no-op if it is closed.
+          pywalfox update >> "$LOG" 2>&1 || true
         fi
 
         echo "$KEY" > "$STAMP"
