@@ -126,10 +126,11 @@ in
 
       # Named noctalia.toml on purpose: the shared Helix config (dotfiles
       # helix/config.toml) sets theme = "noctalia", which Noctalia writes on
-      # Hyprland/Umbriel hosts; here matugen fills the same slot. USR1 makes
+      # Hyprland/Umbriel hosts; here matugen fills the same slot from the same
+      # Noctalia template, so Helix looks alike on every host. USR1 makes
       # running hx instances reload their config.
       [templates.helix]
-      input_path  = "~/.config/matugen/templates/templates/helix.toml"
+      input_path  = "${inputs.noctalia}/assets/templates/helix/helix.toml"
       output_path = "~/.config/helix/themes/noctalia.toml"
       post_hook   = "pkill -USR1 -x hx || true"
 
