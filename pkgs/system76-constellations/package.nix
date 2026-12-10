@@ -15,9 +15,11 @@ stdenvNoCC.mkDerivation {
     hash     = "sha256-IBsv2RAC3Fr5yAqk/rHhbGBr5ottg5GMHWdc47mdh4Q=";
   };
 
-  # Upstream names the Red themes like the Blue ones, and Settings hides a
-  # system bundle whose name is already taken.
+  # Settings identifies themes by name. Upstream names the Red themes like the
+  # Blue ones, and Underwater like COSMIC's own default, so they collide.
   postPatch = ''
+    grep -rlF '"COSMIC Dark"' */underwater-dark/config \
+      | xargs sed -i 's/"COSMIC Dark"/"Underwater Dark"/g'
     for mode in Dark Light; do
       grep -rlF "\"Mirror Grove $mode\"" */mirror-grove-red-''${mode,,}/config \
         | xargs sed -i "s/\"Mirror Grove $mode\"/\"Mirror Grove Red $mode\"/g"
