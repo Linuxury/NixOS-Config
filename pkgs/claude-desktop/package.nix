@@ -45,11 +45,11 @@
 # patched inside app.asar + the kvm group. Add if Cowork is wanted.
 stdenv.mkDerivation rec {
   pname = "claude-desktop";
-  version = "18.57950.1";
+  version = "18.57950.2";
 
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_${version}_amd64.deb";
-    hash = "sha256-g5GQqp/9aHSUqtYFGntQrs9tRxjKrlCIScIqRcY3gIg=";
+    hash = "sha256-3kJgefRGIEh9FZs2jTEp69a9iNl1bvnc60EEiW27uPQ=";
   };
 
   nativeBuildInputs = [ dpkg autoPatchelfHook makeWrapper ];
