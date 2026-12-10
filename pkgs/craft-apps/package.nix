@@ -32,7 +32,7 @@
 # Drop an app from here once it lands in nixpkgs.
 let
   apps = {
-    photocraft  = { version = "0.24.4"; hash = "sha256-/MrB2ksEp+hRsgWo2rPAt+X/htvqLZqU82H+7biMWXM="; description = "Image editor"; };
+    photocraft  = { version = "0.24.5"; hash = "sha256-t2l/nto/1A6vg08y7qDiSaDQFh4OUHro177ka9fceBU="; description = "Image editor"; };
     pdfcraft    = { version = "0.23.2"; hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="; description = "PDF workbench"; };
     lightcraft  = { version = "0.22.0"; hash = "sha256-EDsxeAR752jSn4hhYwhgSjR0wwVXW9QvkiEDk58VJGw="; description = "Photo library and raw developer"; };
     vectorcraft = { version = "0.25.3"; hash = "sha256-58MxsmYnN5KEMUS7vaWJrZXNvLecIQ/zPV4Q/zU5lfE="; description = "Vector illustration"; };
@@ -45,7 +45,7 @@ let
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.21.0"; hash = "sha256-tjan5+WkF/PzQlFnATuEipgpuWHyE3JgNlSlUjUk3/Q="; description = "CAD and drafting"; };
     figcraft    = { version = "0.20.0"; hash = "sha256-+UrJTUQV7VPYgHIH2cxFBhYv7H3VeAnEoZkERX8q+CY="; description = "Interface design and prototyping"; };
-    texturecraft = { version = "0.7.2"; hash = "sha256-nOLv7FRq3fOcwIn+5VY96WJpaQrmMhf9Gz+IMjXcfjQ="; description = "Procedural texture designer"; };
+    texturecraft = { version = "0.7.3"; hash = "sha256-9g4K/theipqOrF2PiA8eB2LATqNnM8wr1l/yvqweLU4="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
