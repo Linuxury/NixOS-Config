@@ -105,6 +105,12 @@ in
                 output_path = "$XDG_CACHE_HOME/noctalia/led-color";
                 post_hook   = "${ledSync}/bin/led-sync";
               };
+            } // lib.optionalAttrs (pkgs ? mailcraft-accent) {
+              mailcraft = {
+                input_path  = "${pkgs.writeText "mailcraft-accent" "{{colors.primary.default.hex}}"}";
+                output_path = "$XDG_CACHE_HOME/noctalia/mailcraft-accent";
+                post_hook   = "${lib.getExe pkgs.mailcraft-accent} \"\${XDG_CACHE_HOME:-$HOME/.cache}/noctalia/mailcraft-accent\"";
+              };
             };
           };
 

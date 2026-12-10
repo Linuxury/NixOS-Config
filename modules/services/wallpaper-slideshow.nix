@@ -149,6 +149,12 @@ in
       input_path  = "${inputs.dotfiles}/hypr/pywalfox-colors.json.template"
       output_path = "~/.cache/matugen/pywal-colors-raw.json"
 
+      ${lib.optionalString (pkgs ? mailcraft-accent) ''
+        [templates.mailcraft]
+        input_path  = "${pkgs.writeText "mailcraft-accent" "{{colors.primary.default.hex}}"}"
+        output_path = "~/.cache/matugen/mailcraft-accent"
+        post_hook   = "${lib.getExe pkgs.mailcraft-accent} ~/.cache/matugen/mailcraft-accent"
+      ''}
     '';
   };
 

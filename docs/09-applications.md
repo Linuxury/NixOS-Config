@@ -99,6 +99,8 @@ On hosts that also import `claude-desktop.nix`, each installed app's `<app>-cli 
 
 `mailcraft.nix` installs MailCraft, a mail, calendar, contacts and tasks client that supports Microsoft accounts. `pkgs/mailcraft` builds it from the upstream release. The version and hash are in `mailcraft.json`, bumped by `scripts/mailcraft-bump`. Imported by ThinkPad and Ryzen5900x.
 
+Its accent follows the wallpaper on both hosts (`mailcraft-accent`, driven by Noctalia on Ryzen5900x and matugen on ThinkPad). A running window is recoloured over an agents-only control port (127.0.0.1:7991); a closed one picks the colour up at next start.
+
 ## Thunderbird
 
 `thunderbird.nix` installs Thunderbird and makes it the default handler for mail, calendar, contacts, feeds and news. It is imported by ThinkPad and Ryzen5900x, and the defaults exist only where it is installed.

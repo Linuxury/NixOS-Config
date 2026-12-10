@@ -9,8 +9,15 @@
 # Its version and hash live in mailcraft.json and are bumped by
 # scripts/mailcraft-bump (run from nru).
 #
-#   nixpkgs.overlays             adds pkgs.mailcraft; kept in this file so only
-#                                hosts that import it build the package
+# The accent follows the wallpaper: Noctalia (shell-noctalia.nix) and matugen
+# (wallpaper-slideshow.nix) add a template that calls mailcraft-accent when
+# this file is imported. The control port it uses is agents-only, so a program
+# holding the key still can't send or delete mail without an on-screen yes.
+#
+#   nixpkgs.overlays             adds pkgs.mailcraft and pkgs.mailcraft-accent;
+#                                kept in this file so only hosts that import it
+#                                build them
+#   environment.sessionVariables turns on MailCraft's local control port
 #   environment.systemPackages   puts mailcraft on PATH with its .desktop entry
 #   home-manager.sharedModules   MIME defaults, so they exist only on hosts
 #                                that install the package
@@ -22,10 +29,17 @@
   nixpkgs.overlays = [
     (final: prev: {
       mailcraft = prev.callPackage ../../../pkgs/mailcraft/package.nix {};
+      mailcraft-accent = prev.writers.writePython3Bin "mailcraft-accent"
+        { flakeIgnore = [ "E501" ]; } (builtins.readFile ./mailcraft-accent.py);
     })
   ];
 
-  environment.systemPackages = [ pkgs.mailcraft ];
+  environment.systemPackages = [ pkgs.mailcraft pkgs.mailcraft-accent ];
+
+  environment.sessionVariables = {
+    MAILCRAFT_CONTROL_PORT        = "7991";
+    MAILCRAFT_CONTROL_AGENTS_ONLY = "1";
+  };
 
   home-manager.sharedModules = [{
     xdg.mimeApps.defaultApplications =
