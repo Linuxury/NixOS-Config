@@ -208,6 +208,19 @@
   };
 
   # =========================================================================
+  # SECRETS (agenix)
+  #
+  # age 1.4 prints a quantum-computer warning for every secret it decrypts,
+  # because SSH host keys are not post-quantum; agenix runs it once per
+  # secret on every activation. The secrets stay encrypted to classic keys,
+  # so the warning cannot be fixed here, only silenced.
+  # =========================================================================
+  age.ageBin = "${pkgs.writeShellScript "age-quiet" ''
+    export AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE
+    exec ${pkgs.age}/bin/age "$@"
+  ''}";
+
+  # =========================================================================
   # NIX SETTINGS
   #
   # Configuration for the Nix package manager itself.
