@@ -34,13 +34,14 @@ Servers have no desktop.
 
 ## Umbriel and Noctalia (Ryzen5900x)
 
-Three parts, all imported by the host:
+All of it comes from nixpkgs (cached binaries). The host imports `modules/noctalia-dev/noctalia-dev.nix` and sets `noctalia-dev.enable = true`, which turns on four parts. Each part is its own module with its own switch, so a host can import one file and enable only that part, or switch one off (`noctalia-dev.luciole.enable = false;`):
 
-| Part | File | What it is |
-|---|---|---|
-| Compositor | `modules/compositors/umbriel/umbriel.nix` | Umbriel, a wlroots compositor with scrolling, dwindle and master layouts. Enabled with `programs.umbriel.enable`. The flake module adds the session, the systemd service and the portal |
-| Shell | `modules/shells/noctalia/shell-noctalia.nix` | Noctalia, a C++ Wayland shell: bar, launcher, lock screen, idle handling, wallpaper and theming. It runs as a systemd user service |
-| Greeter | `modules/greeters/greeter-noctalia.nix` | A greetd greeter with its own wlroots compositor. The shell module imports it. Default session is Umbriel |
+| Part | Switch | File | What it is |
+|---|---|---|---|
+| Compositor | `noctalia-dev.umbriel.enable` | `modules/compositors/umbriel/umbriel.nix` | Umbriel, a wlroots compositor with scrolling, dwindle and master layouts. Enables nixpkgs' `programs.umbriel`, which adds the session, the systemd service and the portal |
+| Shell | `noctalia-dev.shell.enable` | `modules/shells/noctalia/shell-noctalia.nix` | Noctalia, a C++ Wayland shell: bar, launcher, lock screen, idle handling, wallpaper and theming. It runs as a systemd user service |
+| Greeter | `noctalia-dev.greeter.enable` | `modules/greeters/greeter-noctalia.nix` | A greetd greeter with its own wlroots compositor. Default session is Umbriel |
+| File manager | `noctalia-dev.luciole.enable` | `modules/system/graphical/luciole.nix` | Luciole, the default file manager and file picker on this host |
 
 Details:
 

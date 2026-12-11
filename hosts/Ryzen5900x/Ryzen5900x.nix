@@ -61,7 +61,6 @@
     ../../modules/services/kdeconnect.nix
     ../../modules/system/graphical/firefox.nix
     #../../modules/system/graphical/helium.nix
-    ../../modules/system/graphical/luciole.nix
 
     # ==============================================================
     # Desktop Environment — enable ONE (includes shell + greeter)
@@ -75,18 +74,18 @@
     # ==============================================================
     #../../modules/compositors/hyprland/hyprland.nix
     #../../modules/compositors/niri.nix
-    ../../modules/compositors/umbriel/umbriel.nix
+    #../../modules/compositors/umbriel/umbriel.nix  (part of noctalia-dev below)
 
     # ==============================================================
     # Shell — enable ONE for the active compositor
     #   wayle    — needs greeters/sddm (imported below)
-    #   noctalia — bundles its own greeter (noctalia-greeter/greetd)
+    #   noctalia — part of noctalia-dev below (shell, Umbriel, greeter, Luciole)
     # ==============================================================
     #../../modules/shells/wayle.nix
-    ../../modules/shells/noctalia/shell-noctalia.nix
+    ../../modules/noctalia-dev/noctalia-dev.nix
 
     # ==============================================================
-    # Greeter — only needed for wayle; noctalia brings its own
+    # Greeter — only needed for wayle; noctalia-dev brings its own
     # ==============================================================
     #../../modules/greeters/sddm.nix
 
@@ -171,10 +170,14 @@
   # ==============================================================
   networking.hostName = "Ryzen5900x";
 
+  # noctalia-dev: Noctalia shell + Umbriel + Noctalia greeter + Luciole, all from nixpkgs.
+  # Switch one part off with noctalia-dev.<shell|umbriel|greeter|luciole>.enable = false;
+  noctalia-dev.enable = true;
+
   # Luciole (modules/system/graphical/luciole.nix) is the default file manager: it opens folders and
   # handles Open/Save dialogs. Umbriel's packaged umbriel-portals.conf already routes FileChooser to
   # "luciole" (GTK as fallback); the backend only needs registering here.
-  xdg.portal.extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+  xdg.portal.extraPortals = pkgs.lib.optional config.noctalia-dev.luciole.enable pkgs.luciole;
   # Home Manager (every user on this host): folders open in Luciole. mkForce overrides the
   # mkDefault Nautilus entry set in graphical.nix.
   home-manager.sharedModules = [{

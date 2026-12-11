@@ -26,14 +26,6 @@
 | `zen-browser` | Zen browser (Firefox-based). Not in nixpkgs. A host turns it on by importing `modules/system/graphical/zen-browser.nix` (follows nixpkgs) |
 | `bedrock-on-linux` | Minecraft Bedrock launcher. Follows nixpkgs so its Mesa matches the system GPU driver. Pinned to a release tag because `main` can ask for a downloader that is not published |
 
-### Desktop
-
-| Input | What it is for |
-|---|---|
-| `noctalia` | Noctalia Shell, tracked directly instead of through nixpkgs release tags. Pinned to a revision because a newer upstream commit does not compile against nixpkgs' `sdbus-c++` (follows nixpkgs) |
-| `noctalia-greeter` | greetd-based login greeter for Noctalia. Tracks the default branch (follows nixpkgs) |
-| `umbriel` | Wayland compositor from the Noctalia authors. Tracks the default branch. The flake's own `nixosModules` and `homeModules` are used because nixpkgs has no `programs.umbriel` (follows nixpkgs) |
-
 ### Plain files (not flakes)
 
 These have `flake = false`. They are fetched as source trees and read at build time.

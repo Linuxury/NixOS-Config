@@ -130,7 +130,7 @@ in
       # Noctalia template, so Helix looks alike on every host. USR1 makes
       # running hx instances reload their config.
       [templates.helix]
-      input_path  = "${inputs.noctalia}/assets/templates/helix/helix.toml"
+      input_path  = "${pkgs.noctalia}/share/noctalia/assets/templates/helix/helix.toml"
       output_path = "~/.config/helix/themes/noctalia.toml"
       post_hook   = "pkill -USR1 -x hx || true"
 

@@ -4,17 +4,17 @@
 # First-party login greeter for Noctalia v5. Runs under greetd with its own
 # bundled wlroots compositor — no SDDM/Qt6 involved.
 #
-# Bundled automatically by shells/noctalia/shell-noctalia.nix — importing that
-# shell module pulls this in too, no separate host import needed. Only
-# import this directly if you want the greeter without the Noctalia shell.
+# Turned on by noctalia-dev.greeter.enable, or by noctalia-dev.enable
+# (modules/noctalia-dev) together with the other Noctalia parts. Works
+# without the Noctalia shell.
 #
 # What this module owns:
-#   - services.greetd + services.displayManager.noctalia-greeter (enabled via the upstream
-#     NixOS module — see inputs.noctalia-greeter.nixosModules.default)
+#   - services.greetd + services.displayManager.noctalia-greeter (enabled via nixpkgs'
+#     services/display-managers/noctalia-greeter.nix)
 #   - Default session — "Umbriel" (Name= from Umbriel's own session .desktop
 #     entry, registered automatically by modules/compositors/umbriel).
 #     session.default matches by picker label, not id. The default is shared
-#     by every host that imports shells/noctalia (Ryzen5900x), so a host with
+#     by every host that enables this greeter (Ryzen5900x), so a host with
 #     a different compositor would need a per-host default instead.
 #   - Cursor theme (BreezeX-Light, matches the Hyprland/Noctalia session —
 #     see modules/themes/gtk.nix). Not in nixpkgs; provided by the
@@ -32,43 +32,44 @@
 #
 # Options (services.displayManager.noctalia-greeter.*):
 #   enable                   run the greeter under greetd
-#   package                  greeter build (here from the flake input)
-#   passwordless-sync-users  users allowed the appearance-only sync without
+#   package                  greeter build (default: pkgs.noctalia-greeter)
+#   passwordlessSyncUsers    users allowed the appearance-only sync without
 #                            a password prompt (Polkit rule)
 #   settings                 greeter config: session.default, appearance
 #                            (scheme, theme_mode), cursor (theme, size, path)
-#   Not set here: greeter-args (extra noctalia-greeter-session args),
-#   cursorTheme.package (deprecated, use settings.cursor.path).
+#   Not set here: extraArgs (extra noctalia-greeter-session args),
+#   cursorTheme (name/package; settings.cursor is set directly instead).
 # ===========================================================================
 
-{ config, inputs, lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
-  imports = [ inputs.noctalia-greeter.nixosModules.default ];
+  options.noctalia-dev.greeter.enable = lib.mkEnableOption "the Noctalia login greeter (greetd)";
 
-  services.displayManager.noctalia-greeter = {
-    enable = true;
-    package = inputs.noctalia-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  config = lib.mkIf config.noctalia-dev.greeter.enable {
+    services.displayManager.noctalia-greeter = {
+      enable = true;
 
-    # Polkit rule: appearance-only sync from the shell skips the password prompt
-    # for every normal user on the host (whoever is logged in can sync).
-    passwordless-sync-users = lib.attrNames (lib.filterAttrs (_: u: u.isNormalUser) config.users.users);
+      # Polkit rule: appearance-only sync from the shell skips the password prompt
+      # for every normal user on the host (whoever is logged in can sync).
+      passwordlessSyncUsers = lib.attrNames (lib.filterAttrs (_: u: u.isNormalUser) config.users.users);
 
-    settings = {
-      session.default = "Umbriel";
+      settings = {
+        session.default = "Umbriel";
 
-      appearance = {
-        scheme = "Synced";
-        theme_mode = "dark";
-      };
+        appearance = {
+          scheme = "Synced";
+          theme_mode = "dark";
+        };
 
-      cursor = {
-        theme = "BreezeX-Light";
-        size = 24;
-        path = "/run/current-system/sw/share/icons";
+        cursor = {
+          theme = "BreezeX-Light";
+          size = 24;
+          path = "/run/current-system/sw/share/icons";
+        };
       };
     };
-  };
 
-  environment.systemPackages = [ pkgs.breezex-cursors ];
+    environment.systemPackages = [ pkgs.breezex-cursors ];
+  };
 }

@@ -44,6 +44,7 @@ This repository is a multi-host NixOS flake. `flake.nix` defines one `nixosConfi
 | `gaming/` | Gaming stack, controller support, dmemcg-booster |
 | `greeters/` | Login screens (Noctalia greeter, SDDM) |
 | `hardware/` | GPU drivers, OpenRGB, peripherals |
+| `noctalia-dev/` | The full Noctalia package: one switch for shell, Umbriel, greeter and Luciole |
 | `services/` | Auto-update, Samba, Syncthing, Snapper, ntfy, KDE Connect, VPN for qBittorrent, wallpaper slideshow, ZenNotes |
 | `shells/` | Desktop shells: Noctalia, wayle |
 | `system/` | Core settings, remote builder, build capacity, server shell, and `graphical/` (apps and settings for graphical hosts) |
