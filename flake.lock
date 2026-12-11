@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797026871,
-        "narHash": "sha256-oUsOMvgc8P62hbovVZ57hHoegdQ8Qv+TM4d5Fpm/GAE=",
+        "lastModified": 1797028787,
+        "narHash": "sha256-2xELL6ed4kf7KR8Tlc6aJWhaE0O5TqYagL+ml3CD8rE=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "511159feab396dc6e902002e0f8d5b2ae6b80db7",
+        "rev": "ec8f579bcba27de7c031298c649a60ce4af17a10",
         "type": "github"
       },
       "original": {
@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796949590,
-        "narHash": "sha256-ZjJ7OFr/nFoy3tokRJpalBKn+4KvRCJAnuzQXLCTU2g=",
+        "lastModified": 1797028345,
+        "narHash": "sha256-AFIxCmtWchrwCkuSGzeNTOm3NYpjohZ42RtoFehIyaU=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
+        "rev": "8693e5f8046858886ab24a99ab1051b2ef0797ae",
         "type": "github"
       },
       "original": {
