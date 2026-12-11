@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1796944323,
-        "narHash": "sha256-cm33mCazmh89+GLK8JnuJM9AV4Hiu34Bvs0OJXvUFj4=",
+        "lastModified": 1796949590,
+        "narHash": "sha256-ZjJ7OFr/nFoy3tokRJpalBKn+4KvRCJAnuzQXLCTU2g=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "31e4a1377910aad082ea04a4a638c79195bba67a",
+        "rev": "bc91dceb9443dfa14e8c2f4b1e50cfeb30a8d382",
         "type": "github"
       },
       "original": {
@@ -676,11 +676,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796929616,
-        "narHash": "sha256-d4VIivVLazlvGeDl6EdH6lpM0u5bfW67xCUyDxoqfjI=",
+        "lastModified": 1796952515,
+        "narHash": "sha256-/EX48awyUN3QVcAaxzQWLiFzZl19/HVN1nv1ReRYb4U=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "e7455184b6ea4bc13fa10360d49672580de75218",
+        "rev": "1262ebe59a657b63ae3a16f69d59d45d068b0451",
         "type": "github"
       },
       "original": {
@@ -692,11 +692,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1796938439,
-        "narHash": "sha256-NRlD2XRKWqxAejJTEKgE1a3WY221eXVYUHmycsduWgw=",
+        "lastModified": 1796961203,
+        "narHash": "sha256-oVGerWZYuuER+MKD6IXKMdi9Y/f1epr/c35M1BIC1LA=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "ba663ad9b4a967a1abc56ae9bcbba30f8e1e96d1",
+        "rev": "ab4d0bbd05270d012cfd88f977ff371a7dc2520a",
         "type": "github"
       },
       "original": {
