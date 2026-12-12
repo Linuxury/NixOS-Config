@@ -129,7 +129,7 @@ let
   };
 
   # Git safety: ask before commit and push, block force
-  # push and hard reset, no attribution lines. Set on every switch because a
+  # push and hard reset. Set on every switch because a
   # stale synced settings.json can drop them. deny beats ask, ask beats allow.
   gitRules = {
     ask = [
@@ -154,7 +154,6 @@ let
       "Bash(git reset * --hard*)"
       "Bash(git -C * reset *--hard*)"
     ];
-    attribution = { commit = ""; pr = ""; };
   };
 in
 
@@ -169,6 +168,14 @@ in
       exec env SHELL=${pkgs.bash}/bin/bash ${pkgs.claude-code}/bin/claude "$@"
     '')
   ];
+
+  # =========================================================================
+  # No co-author or attribution lines — managed settings apply to every user
+  # on the host and beat their own settings.json.
+  # =========================================================================
+  environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+    attribution = { commit = ""; pr = ""; };
+  };
 
   # =========================================================================
   # Home Manager — applied to every HM user on this host
@@ -313,7 +320,6 @@ in
               --argjson g ${lib.escapeShellArg (builtins.toJSON gitRules)} '
                 .permissions.ask = ((.permissions.ask // []) | . + ($g.ask - .))
               | .permissions.deny = ((.permissions.deny // []) | . + ($g.deny - .))
-              | .attribution = $g.attribution
               | .hooks.SessionStart =
                 [ {hooks: [{type: "command", command: "\($s) rules", statusMessage: "Loading AGENTS.md rules..."}]},
                   {hooks: [{type: "command", command: "\($s) state", statusMessage: "Loading NOW / PENDING / intake..."}]} ]
