@@ -449,6 +449,35 @@
   };
 
   # ==============================================================
+  # Keyring unlock after a fingerprint login
+  #
+  # A fingerprint gives PAM no password, so the login keyring stays locked and
+  # the first app that needs it (VS Code) asks. This service unlocks it just
+  # before the desktop starts, with the password from the Samba credentials.
+  # That only works while the Samba and login passwords are the same; if they
+  # differ, the keyring stays locked and the app asks as before.
+  # ==============================================================
+  age.secrets.keyring-password-linuxury = {
+    file = ../../secrets/network/smb-credentials.age; # user-readable copy; the mounts use the root-only one
+    mode = "0400";
+    owner = "linuxury";
+  };
+
+  systemd.user.services.unlock-keyring = {
+    description = "Unlock the GNOME login keyring";
+    wantedBy = [ "graphical-session-pre.target" ];
+    before = [ "graphical-session-pre.target" ];
+    unitConfig.ConditionUser = "linuxury"; # the greeter has a user session too
+    serviceConfig.Type = "forking";
+    # --replace is required: --unlock alone leaves a running daemon locked.
+    # tr drops the newline, which would make the password wrong.
+    script = ''
+      sed -n 's/^password=//p' ${config.age.secrets.keyring-password-linuxury.path} | tr -d '\r\n' |
+        ${pkgs.gnome-keyring}/bin/gnome-keyring-daemon --replace --daemonize --unlock
+    '';
+  };
+
+  # ==============================================================
   # Firmware — required for WiFi (Qualcomm QCNFA765 / ath12k)
   #
   # Without linux-firmware, the ath12k driver loads but finds no firmware

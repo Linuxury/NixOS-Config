@@ -34,7 +34,7 @@ secrets/
 | `users/babylinux/authorized-key.age` | `babylinux-authorized-key`, placed at `/etc/ssh/authorized_keys.d/babylinux` | `babylinux-ssh.nix` | babylinux hosts, babylinux's personal key |
 | `users/<user>/description.age` | `description-<user>` | `<user>-description.nix` | linuxury: ThinkPad, Ryzen5900x; babylinux: babylinux hosts; alex: Alex hosts |
 | `users/<user>/git-email.age` | `git-email-<user>` | `linuxury-description.nix`, `babylinux-description.nix` | linuxury: ThinkPad, Ryzen5900x; babylinux: babylinux hosts. alex has none |
-| `network/smb-credentials.age` | `smb-credentials` | CIFS mounts on every host, Samba clients | every host |
+| `network/smb-credentials.age` | `smb-credentials`; also `keyring-password-linuxury` on ThinkPad | CIFS mounts on every host, Samba clients; `unlock-keyring` in `ThinkPad.nix` | every host |
 | `network/mullvad-wireguard.age` | `wireguard-vpnunlimited`, placed at `/etc/wireguard/vpnunlimited.conf` | `vpn-qbittorrent` on Radxa-X4 | Radxa-X4 |
 | `network/tailscale-auth-radxa.age` | `tailscale-auth-radxa` | Tailscale login on Radxa-X4 | Radxa-X4 |
 | `notifications/smtp-app-password.age` | `smtp-app-password` | msmtp in `auto-update.nix` | every host |
