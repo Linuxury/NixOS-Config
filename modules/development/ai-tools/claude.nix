@@ -26,7 +26,12 @@
 #                           (let block) are merged in via activation, so all
 #                           users have them without wiping their existing settings.
 #                           Where ~/.agents/Claude/hooks/session-start.sh exists,
-#                           hooks.SessionStart is set to its 12 entries too.
+#                           hooks.SessionStart is set to its 12 entries too, and
+#                           where the token-saving-mods pack exists, the mods in
+#                           tokenSavingMods are enabled.
+#
+#   ~/.local/share/claude-marketplaces/ — fixed-path links to the marketplaces
+#                           that come from flake inputs.
 #
 # The VSCodium extension setting claudeCode.claudeProcessWrapper (written by
 # editors/vscodium/vscodium-hm.nix) points at the bash wrapper so the extension
@@ -61,7 +66,10 @@ let
   #   marketplaces    name -> source: { source = "github"; repo = ...; } or
   #                   { source = "directory"; path = ...; }
   # The official marketplace (lua-lsp, typescript-lsp) is built in.
-  claudePlugins = {
+  # Directory paths go through marketplaceDir, never straight to the store:
+  # settings.json is synced between hosts, and store paths differ per host.
+  marketplaceDir = ".local/share/claude-marketplaces";
+  claudePlugins = home: {
     enabledPlugins = {
       "ponytail@DietrichGebert" = true;
       "ribbon@robonuggets" = false;
@@ -83,13 +91,31 @@ let
       # Essentials bundle is enabled above. Pinned through the flake input.
       agentic-awesome-skills.source = {
         source = "directory";
-        path = "${inputs.upstream-skills}";
+        path = "${home}/${marketplaceDir}/agentic-awesome-skills";
       };
       # In a subfolder of its repo, so it is a directory marketplace.
       claude-code-playground-mods.source = {
         source = "directory";
-        path = "${inputs.claude-code-playground}/claude-code/mods";
+        path = "${home}/${marketplaceDir}/claude-code-playground-mods";
       };
+    };
+  };
+
+  # Mods from the local token-saving-mods pack. Enabled only for users who have
+  # the pack (linuxury's synced ~/.agents).
+  #   effort-optimizer  sets the effort level per prompt
+  #   model-router      picks the model for each subagent
+  #   handoff           offers a fresh session when a chat gets long
+  tokenSavingPack = ".agents/Claude/mods/token-saving-mods";
+  tokenSavingMods = home: {
+    enabledPlugins = {
+      "effort-optimizer@token-saving-mods" = true;
+      "model-router@token-saving-mods" = true;
+      "handoff@token-saving-mods" = true;
+    };
+    marketplaces.token-saving-mods.source = {
+      source = "directory";
+      path = "${home}/${tokenSavingPack}";
     };
   };
 in
@@ -143,6 +169,13 @@ in
       home.file.".agents/skills-catalog.md".source = "${inputs.upstream-skills}/CATALOG.md";
 
       # =====================================================================
+      # ~/.local/share/claude-marketplaces — links to the flake-input marketplaces
+      # =====================================================================
+      home.file."${marketplaceDir}/agentic-awesome-skills".source = inputs.upstream-skills;
+      home.file."${marketplaceDir}/claude-code-playground-mods".source =
+        "${inputs.claude-code-playground}/claude-code/mods";
+
+      # =====================================================================
       # ~/.claude/skills — Claude Code specific skills
       #
       # Installed via activation rather than home.file to avoid conflicts
@@ -178,9 +211,14 @@ in
           if [ ! -f "$_cfg" ]; then
             printf '{}' > "$_cfg"
           fi
-          _tmp=$(${lib.getExe pkgs.jq} --argjson c ${lib.escapeShellArg (builtins.toJSON claudePlugins)} '
-              .enabledPlugins = ((.enabledPlugins // {}) + $c.enabledPlugins)
-            | .extraKnownMarketplaces = ((.extraKnownMarketplaces // {}) + $c.marketplaces)
+          _mods='{}'
+          if [ -d "$HOME/${tokenSavingPack}" ]; then
+            _mods=${lib.escapeShellArg (builtins.toJSON (tokenSavingMods config.home.homeDirectory))}
+          fi
+          _tmp=$(${lib.getExe pkgs.jq} --argjson m "$_mods" \
+            --argjson c ${lib.escapeShellArg (builtins.toJSON (claudePlugins config.home.homeDirectory))} '
+              .enabledPlugins = ((.enabledPlugins // {}) + $c.enabledPlugins + ($m.enabledPlugins // {}))
+            | .extraKnownMarketplaces = ((.extraKnownMarketplaces // {}) + $c.marketplaces + ($m.marketplaces // {}))
             ' "$_cfg")
           # SessionStart: one hook entry per part of session-start.sh (rules,
           # state, 10 memory chunks), since a hook's output is capped at 10k
@@ -195,8 +233,12 @@ in
                 + [range(0; 10) as $n | {hooks: [{type: "command", command: "\($s) mem \($n)"}]}]
               ')
           fi
-          printf '%s\n' "$_tmp" > "$_cfg"
-          unset _cfg _tmp _ss
+          # Unchanged content is not rewritten, so a rebuild alone gives
+          # Syncthing nothing to sync.
+          if [ "$_tmp" != "$(cat "$_cfg")" ]; then
+            printf '%s\n' "$_tmp" > "$_cfg"
+          fi
+          unset _cfg _tmp _ss _mods
         '';
 
     })
