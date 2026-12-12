@@ -9,8 +9,8 @@
 #   hypridleProfile  ThinkPad → "laptop" | Ryzen5900x → "desktop"
 #
 # Contents: session PATH/env vars, default browser, XDG dirs, dotfile links and
-# seeds (kitty, starship, hypr, fastfetch, MangoHud, topgrade, nano, wayle), AI
-# config symlinks into ~/.agents, Assets pictures, SSH client config, zsh, git,
+# seeds (kitty, starship, hypr, fastfetch, MangoHud, topgrade, nano, wayle),
+# Assets pictures, SSH client config, zsh, git,
 # zoxide, fzf, direnv, ssh-agent, Hytale, hypridle profile. Applied through the
 # Home Manager user list in flake.nix.
 # ===========================================================================
@@ -186,22 +186,7 @@
     # Zed editor — dotfile managed by modules/development/editors/zed.nix
     # OpenCode dotfiles — managed by modules/development/ai-tools/opencode.nix
 
-    # -----------------------------------------------------------------------
-    # AI config symlinks — source files live in ~/.agents/{Claude,OpenCode,Shared}/
-    # synced via Syncthing. home-manager only creates the outbound symlinks:
-    # a rebuild creates them, Syncthing populates ~/.agents.
-    #
-    # ~/.claude is a full directory symlink to ~/.agents/Claude/ so all of
-    # Claude Code's runtime data (history, sessions, projects, credentials)
-    # lands in ~/.agents/Claude/ and syncs across hosts via Syncthing.
-    # -----------------------------------------------------------------------
-    "AGENTS.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/Shared/AGENTS.md";
-    "CLAUDE.md".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/Claude/CLAUDE.md";
-    ".claude".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/Claude";
-    # opencode.json — managed by modules/development/ai-tools/opencode.nix
+    # Claude links — modules/development/ai-tools/claude.nix
 
     # Pi (pi-acp, used via Zed's agent_servers) reads its global instructions
     # from ~/.pi/agent/AGENTS.md at startup — same shared rules file as the
@@ -344,43 +329,18 @@
     fi
   '';
 
-  # Direct link ~/.claude.json → ~/.agents/Claude/state.json. A home.file link
-  # goes through the read-only Nix store, and Claude Code writes its temp file
-  # next to the first link target, so saves would fail with EROFS.
-  home.activation.claudeJsonLink = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    ln -sfn "$HOME/.agents/Claude/state.json" "$HOME/.claude.json"
-  '';
-
-  # Clears plain files/symlinks at the AI link targets (AGENTS.md, CLAUDE.md,
-  # opencode.json, Pi AGENTS.md) so home.file can create them; moves a real
-  # ~/.claude directory's data into ~/.agents/Claude before removing it (once,
-  # skipped when ~/.claude is already a symlink); deletes flat-layout files in
-  # ~/.agents that are not symlinks. Directories are never removed except ~/.claude.
+  # Clears plain files/symlinks at the opencode.json and Pi AGENTS.md link
+  # targets so home.file can create them; deletes flat-layout files in
+  # ~/.agents that are not symlinks. Directories are never removed.
   home.activation.migrateAiSymlinks = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
     # Clean up top-level symlinks/files so HM can recreate them
     for f in \
-      "$HOME/AGENTS.md" \
-      "$HOME/CLAUDE.md" \
       "$HOME/.config/opencode/opencode.json" \
       "$HOME/.pi/agent/AGENTS.md"; do
       if [ -L "$f" ] || [ -f "$f" ]; then
         rm -f "$f"
       fi
     done
-
-    # Migrate ~/.claude real directory → ~/.agents/Claude/ then remove it
-    # so HM can create ~/.claude as a directory symlink to ~/.agents/Claude/.
-    # Only runs once — skipped if ~/.claude is already a symlink.
-    if [ -d "$HOME/.claude" ] && [ ! -L "$HOME/.claude" ]; then
-      for item in projects history.jsonl todos sessions backups .credentials.json; do
-        src="$HOME/.claude/$item"
-        dst="$HOME/.agents/Claude/$item"
-        if [ -e "$src" ] && [ ! -L "$src" ] && [ ! -e "$dst" ]; then
-          mv "$src" "$dst"
-        fi
-      done
-      rm -rf "$HOME/.claude"
-    fi
 
     # Remove old flat-layout stale files if Syncthing left them behind
     for f in \

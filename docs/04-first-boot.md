@@ -59,6 +59,8 @@ Media-Server adds `--advertise-tags=tag:ssh` automatically through `services.tai
 
 Syncthing is declared in `modules/services/syncthing.nix` (all hosts except babylinux's) and `modules/services/syncthing-babylinux.nix` (Ryzen5800x, Asus-A15). Folders and known devices are in the config, so a host that is already listed needs no pairing.
 
+The `ai-config` folder (`~/.agents`) is shared by linuxury's hosts and babylinux's Ryzen5800x, so both users get the same Claude rules and mods. What stays per user is listed in `modules/services/agents-stignore.nix`, plus her extra entries in `syncthing-babylinux.nix`. On a new machine the rules and mods switch on at the first rebuild after the folder has synced.
+
 For a brand-new host, find its device ID, add it to the module, then rebuild the other machines:
 
 ```bash

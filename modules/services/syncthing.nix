@@ -16,7 +16,7 @@
 #                 Per-host runtime (Claude history, projects, credentials,
 #                 plugins, caches), conflict files and mcp-servers/ code are
 #                 excluded by ~/.agents/.stignore, written on every host by
-#                 the tmpfiles rule below (agentsStignore).
+#                 the tmpfiles rule below (list in agents-stignore.nix).
 # Phone (Pixel Pro 8) ID comes from the Syncthing-Fork app.
 #
 # Options used (services.syncthing.*):
@@ -32,40 +32,7 @@
 { lib, ... }:
 
 let
-  # Ignore patterns for ~/.agents (one per line, no spaces: tmpfiles argument).
-  # Ignoring never deletes anything on a peer; it only stops future syncing.
-  agentsStignore = lib.concatStringsSep "\\n" [
-    "Claude/projects"
-    "Claude/plugins"
-    "Claude/plans"
-    "Claude/file-history"
-    "Claude/session-env"
-    "Claude/sessions"
-    "Claude/shell-snapshots"
-    "Claude/cache"
-    "Claude/paste-cache"
-    "Claude/ide"
-    "Claude/state"
-    "Claude/state.json*"
-    "Claude/.claude.json"
-    "Claude/history*.jsonl"
-    "Claude/.credentials*"
-    "Claude/mcp-needs-auth-cache*"
-    "Claude/pricing-cache.json"
-    "Claude/.last-cleanup"
-    "Claude/.ponytail-active"
-    "Claude/mods-logs"
-    "Claude/backups"
-    "Claude/settings.json.bak*"
-    "Claude/settings.json.*.bak"
-    "Claude/skills/synced"
-    "Shared/mcp-servers"
-    "skills.bak"
-    "**/*sync-conflict-*"
-    "**/.venv"
-    "**/__pycache__"
-    "**/*.egg-info"
-  ];
+  agentsStignore = lib.concatStringsSep "\\n" (import ./agents-stignore.nix);
 in
 {
   # Same ignore file on every host (the file is per-device, never synced itself).
@@ -146,7 +113,7 @@ in
 
       # ── Folders ────────────────────────────────────────────────────────
       # Jarvis — the notes vault, shared with every device above.
-      # ai-config — ~/.agents, shared between linuxury's hosts only.
+      # ai-config — ~/.agents, shared by linuxury's hosts and babylinux's Ryzen5800x.
       folders = {
         "Jarvis" = {
           id    = "jarvis";
@@ -177,6 +144,7 @@ in
             "Media-Server"
             "MinisForum"
             "Radxa-X4"
+            "Ryzen5800x"
           ];
           fsWatcherEnabled = true;
           fsWatcherDelayS  = 10;

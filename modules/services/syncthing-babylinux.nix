@@ -19,7 +19,27 @@
 
 { lib, ... }:
 
+let
+  # On top of the shared list: babylinux keeps her own settings (linuxury's
+  # hold /home/linuxury paths), Home Manager skill links and usage data.
+  agentsStignore = lib.concatStringsSep "\\n" (import ./agents-stignore.nix ++ [
+    "Claude/settings.json"
+    "Claude/settings.local.json"
+    "/skills"
+    "/skills-catalog.md"
+    "Claude/usage-cache*"
+    "Claude/telemetry"
+    "Claude/uploads"
+    "Claude/spares"
+  ]);
+in
 {
+  # Must exist before the first sync; Syncthing never syncs the file itself.
+  systemd.tmpfiles.rules = [
+    "d /home/babylinux/.agents 0755 babylinux users -"
+    "f+ /home/babylinux/.agents/.stignore 0644 babylinux users - ${agentsStignore}"
+  ];
+
   # See modules/services/syncthing.nix for why: upstream's
   # syncthing-init unit races Requisite=syncthing.service against the
   # service's own startup during a rebuild. Requires instead waits for it.
@@ -96,10 +116,13 @@
         };
 
         "ai-config" = {
-          id               = "ai-config-babylinux";
+          id               = "ai-config";
           label            = "AI Config";
           path             = "/home/babylinux/.agents";
-          devices          = [ "Ryzen5800x" ]; # Asus-A15 added once ID is known
+          devices          = [
+            # "Asus-A15"  # add back once ID is filled in above
+            "Ryzen5900x" "ThinkPad" "Media-Server" "MinisForum" "Radxa-X4"
+          ];
           fsWatcherEnabled = true;
           fsWatcherDelayS  = 10;
           rescanIntervalS  = 60;

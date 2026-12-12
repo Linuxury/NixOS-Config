@@ -18,6 +18,11 @@
 #                           every skill, so Claude can find the ones it does
 #                           not load up front.
 #
+#   ~/.claude, ~/.claude.json, ~/AGENTS.md, ~/CLAUDE.md
+#                           links into the synced ~/.agents, for the users in
+#                           agentsUsers. A real ~/.claude is moved to
+#                           ~/.local/state/claude-backup/ and copied across.
+#
 #   ~/.claude/skills/     — Claude Code skill pony-trail, installed via
 #                           activation (a home.file link would conflict where
 #                           ~/.claude is itself a symlink).
@@ -62,6 +67,9 @@ let
     link ${pkgs.ponytrail}/share/ponytrail/skills/pony-trail
   '';
 
+  # Users whose ~/.agents is synced by Syncthing.
+  agentsUsers = [ "linuxury" "babylinux" ];
+
   # Plugins to enable for every user, and the marketplaces they come from.
   #   enabledPlugins  "<plugin>@<marketplace>" = true/false (false = known but off)
   #   marketplaces    name -> source: { source = "github"; repo = ...; } or
@@ -103,7 +111,7 @@ let
   };
 
   # Mods from the local token-saving-mods pack. Enabled only for users who have
-  # the pack (linuxury's synced ~/.agents).
+  # the pack (from the synced ~/.agents).
   #   effort-optimizer  sets the effort level per prompt
   #   model-router      picks the model for each subagent
   #   handoff           offers a fresh session when a chat gets long
@@ -120,7 +128,7 @@ let
     };
   };
 
-  # Git safety for linuxury's Claude: ask before commit and push, block force
+  # Git safety: ask before commit and push, block force
   # push and hard reset, no attribution lines. Set on every switch because a
   # stale synced settings.json can drop them. deny beats ask, ask beats allow.
   gitRules = {
@@ -206,6 +214,50 @@ in
         "${inputs.claude-code-playground}/claude-code/mods";
 
       # =====================================================================
+      # Links into ~/.agents (synced by Syncthing), for agentsUsers
+      # =====================================================================
+      home.file."AGENTS.md" = lib.mkIf (lib.elem config.home.username agentsUsers) {
+        source = config.lib.file.mkOutOfStoreSymlink
+          "${config.home.homeDirectory}/.agents/Shared/AGENTS.md";
+      };
+      home.file."CLAUDE.md" = lib.mkIf (lib.elem config.home.username agentsUsers) {
+        source = config.lib.file.mkOutOfStoreSymlink
+          "${config.home.homeDirectory}/.agents/Claude/CLAUDE.md";
+      };
+      home.file.".claude" = lib.mkIf (lib.elem config.home.username agentsUsers) {
+        source = config.lib.file.mkOutOfStoreSymlink
+          "${config.home.homeDirectory}/.agents/Claude";
+      };
+
+      # A real ~/.claude or ~/.claude.json holds a login and history: move it
+      # to a backup, then copy into ~/.agents/Claude without overwriting.
+      home.activation.migrateClaudeDir =
+        lib.mkIf (lib.elem config.home.username agentsUsers)
+          (lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+            _bak="$HOME/.local/state/claude-backup/$(date +%Y%m%d-%H%M%S)"
+            mkdir -p "$HOME/.agents/Claude"
+            if [ -d "$HOME/.claude" ] && [ ! -L "$HOME/.claude" ]; then
+              mkdir -p -m 700 "$_bak"
+              mv "$HOME/.claude" "$_bak/claude"
+              cp -a --update=none "$_bak/claude/." "$HOME/.agents/Claude/"
+            fi
+            if [ -f "$HOME/.claude.json" ] && [ ! -L "$HOME/.claude.json" ]; then
+              mkdir -p -m 700 "$_bak"
+              mv "$HOME/.claude.json" "$_bak/claude.json"
+              cp -a --update=none "$_bak/claude.json" "$HOME/.agents/Claude/state.json"
+            fi
+            unset _bak
+          '');
+
+      # Direct link: a home.file link would resolve through ~/.local/state,
+      # which Claude Code's atomic writes cannot cross.
+      home.activation.claudeJsonLink =
+        lib.mkIf (lib.elem config.home.username agentsUsers)
+          (lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+            ln -sfn "$HOME/.agents/Claude/state.json" "$HOME/.claude.json"
+          '');
+
+      # =====================================================================
       # ~/.claude/skills — Claude Code specific skills
       #
       # Installed via activation rather than home.file to avoid conflicts
@@ -213,7 +265,7 @@ in
       # existing pony-trail folder is left alone.
       # =====================================================================
       home.activation.installClaudeSkills =
-        lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        lib.hm.dag.entryAfter [ "linkGeneration" ] ''
           _base="$HOME/.claude/skills"
           mkdir -p "$_base"
 
@@ -252,7 +304,7 @@ in
             ' "$_cfg")
           # SessionStart: one hook entry per part of session-start.sh (rules,
           # state, 10 memory chunks), since a hook's output is capped at 10k
-          # chars. Only for users who have the script (linuxury's synced
+          # chars. Only for users who have the script (from the synced
           # ~/.agents); reasserted every switch in case a sync reverts it.
           # gitRules: missing rules are added, rules added by hand are kept.
           _ss="$HOME/.agents/Claude/hooks/session-start.sh"
