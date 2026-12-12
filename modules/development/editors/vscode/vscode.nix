@@ -2,8 +2,8 @@
 # modules/development/editors/vscode/vscode.nix — VS Code (Microsoft build)
 #
 # Package + settings. Extensions stay mutable (installed from the app / Noctalia
-# writes its theme into ~/.vscode/extensions). The Claude Code extension is
-# installed for any user who lacks it.
+# writes its theme into ~/.vscode/extensions). The Claude Code and Markdown
+# auto-preview extensions are installed for any user who lacks them.
 #
 # Settings: same base as VSCodium (dotfiles/vscodium/settings.json) with the
 # flow-icons license key from agenix injected, written as a real file so
@@ -67,13 +67,15 @@ in
 
     # Best effort: offline (or at early boot) it warns and the next switch
     # retries. Updates are left to VS Code.
-    home.activation.vscodeClaudeExtension =
+    home.activation.vscodeExtensions =
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        if ! ls -d "$HOME"/.vscode/extensions/anthropic.claude-code-* >/dev/null 2>&1; then
-          ${pkgs.coreutils}/bin/timeout 120 ${pkgs.vscode}/bin/code \
-            --install-extension anthropic.claude-code \
-            || echo "vscode: WARNING, Claude Code extension not installed" >&2
-        fi
+        for _ext in anthropic.claude-code knworks.auto-markdown-preview-lock; do
+          if ! ls -d "$HOME/.vscode/extensions/$_ext"-* >/dev/null 2>&1; then
+            ${pkgs.coreutils}/bin/timeout 120 ${pkgs.vscode}/bin/code \
+              --install-extension "$_ext" \
+              || echo "vscode: WARNING, $_ext not installed" >&2
+          fi
+        done
       '';
   }) ];
 }
