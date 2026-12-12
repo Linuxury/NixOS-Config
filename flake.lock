@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797096947,
+        "lastModified": 1797107887,
         "narHash": "sha256-ZRMrDXQ+zu3yB9HtL3R1w9yL9065RsaRelwRUA48yu0=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "eac81727f59211abb73f223f8085b122d70724c9",
+        "rev": "e9821a1d021fc55830a88d1790b7d81ba06452d8",
         "type": "github"
       },
       "original": {
@@ -607,11 +607,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797081759,
-        "narHash": "sha256-+QgwYKRLPnVJHhYqHsqmiStQvUAB3nbYSWs4Qz0wRqE=",
+        "lastModified": 1797113799,
+        "narHash": "sha256-yntZK8LqZuHH63sNZkWGpn49AKYCtq2PCFGn9gYpQU0=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "7de30a6ffb7852ad7c4fc51a8c75cb918cef42cc",
+        "rev": "0cdd0e0088a7ae9f4b89db951f136d3911026f65",
         "type": "github"
       },
       "original": {
