@@ -28,7 +28,8 @@
 #                           Where ~/.agents/Claude/hooks/session-start.sh exists,
 #                           hooks.SessionStart is set to its 12 entries too, and
 #                           where the token-saving-mods pack exists, the mods in
-#                           tokenSavingMods are enabled.
+#                           tokenSavingMods are enabled. The git rules in
+#                           gitRules go to the same users as the hooks.
 #
 #   ~/.local/share/claude-marketplaces/ — fixed-path links to the marketplaces
 #                           that come from flake inputs.
@@ -117,6 +118,35 @@ let
       source = "directory";
       path = "${home}/${tokenSavingPack}";
     };
+  };
+
+  # Git safety for linuxury's Claude: ask before commit and push, block force
+  # push and hard reset, no attribution lines. Set on every switch because a
+  # stale synced settings.json can drop them. deny beats ask, ask beats allow.
+  gitRules = {
+    ask = [
+      "Bash(git commit *)"
+      "Bash(git push *)"
+      "Bash(git -C * commit *)"
+      "Bash(git -C * push *)"
+    ];
+    deny = [
+      "Bash(git push --force*)"
+      "Bash(git push -f *)"
+      "Bash(git push * --force*)"
+      "Bash(git push * -f)"
+      "Bash(git push * -f *)"
+      "Bash(git push * +*)"
+      "Bash(git -C * push *--force*)"
+      "Bash(git -C * push * -f)"
+      "Bash(git -C * push * -f *)"
+      "Bash(git -C * push -f *)"
+      "Bash(git -C * push * +*)"
+      "Bash(git reset --hard*)"
+      "Bash(git reset * --hard*)"
+      "Bash(git -C * reset *--hard*)"
+    ];
+    attribution = { commit = ""; pr = ""; };
   };
 in
 
@@ -224,10 +254,15 @@ in
           # state, 10 memory chunks), since a hook's output is capped at 10k
           # chars. Only for users who have the script (linuxury's synced
           # ~/.agents); reasserted every switch in case a sync reverts it.
+          # gitRules: missing rules are added, rules added by hand are kept.
           _ss="$HOME/.agents/Claude/hooks/session-start.sh"
           if [ -x "$_ss" ]; then
-            _tmp=$(printf '%s' "$_tmp" | ${lib.getExe pkgs.jq} --arg s '~/.agents/Claude/hooks/session-start.sh' '
-              .hooks.SessionStart =
+            _tmp=$(printf '%s' "$_tmp" | ${lib.getExe pkgs.jq} --arg s '~/.agents/Claude/hooks/session-start.sh' \
+              --argjson g ${lib.escapeShellArg (builtins.toJSON gitRules)} '
+                .permissions.ask = ((.permissions.ask // []) | . + ($g.ask - .))
+              | .permissions.deny = ((.permissions.deny // []) | . + ($g.deny - .))
+              | .attribution = $g.attribution
+              | .hooks.SessionStart =
                 [ {hooks: [{type: "command", command: "\($s) rules", statusMessage: "Loading AGENTS.md rules..."}]},
                   {hooks: [{type: "command", command: "\($s) state", statusMessage: "Loading NOW / PENDING / intake..."}]} ]
                 + [range(0; 10) as $n | {hooks: [{type: "command", command: "\($s) mem \($n)"}]}]
