@@ -20,7 +20,7 @@
   #
   # Settings creates one saved "Custom" theme per mode. The two names must
   # differ, or Settings renames one to "Matugen 2". Re-assert their name,
-  # Tela icons (any colour variant), cursor and wallpaper slideshow (~/Pictures/Wallpapers, every 30 min)
+  # Tela icons (any colour variant), cursor and wallpaper slideshow (~/Pictures/Wallpapers, every 15 min)
   # on every activation; colours are not touched. The live theme and wallpaper
   # are changed only when the theme is one of these two.
   # =========================================================================
@@ -41,7 +41,7 @@
         output: \"all\",
         source: Path(\"$HOME/Pictures/Wallpapers\"),
         filter_by_theme: false,
-        rotation_frequency: 1800,
+        rotation_frequency: 900,
         transition_duration: 500,
         filter_method: Lanczos,
         scaling_mode: Zoom,
