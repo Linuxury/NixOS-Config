@@ -66,6 +66,22 @@
   };
 
   # =========================================================================
+  # Cursor theme
+  #
+  # cosmic-comp takes the cursor only from XCURSOR_THEME, not from the theme
+  # chosen in Settings. start-cosmic runs a login shell, so export the choice
+  # here. A change applies at the next login.
+  # =========================================================================
+  environment.extraInit = ''
+    _cosmic="$HOME/.config/cosmic/com.system76.CosmicTheme"
+    _mode=Light
+    [ "$(cat "$_cosmic.Mode/v1/is_dark" 2>/dev/null)" = true ] && _mode=Dark
+    _cursor=$(sed -n 's/^Some("\(.*\)")$/\1/p' "$_cosmic.$_mode/v2/cursor_theme" 2>/dev/null) || true
+    if [ -n "$_cursor" ]; then export XCURSOR_THEME="$_cursor"; fi
+    unset _cosmic _mode _cursor
+  '';
+
+  # =========================================================================
   # COSMIC-specific packages
   #
   # COSMIC apps (files, text-editor, store, terminal, etc.) are bundled
