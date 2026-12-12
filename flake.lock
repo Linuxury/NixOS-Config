@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797030260,
-        "narHash": "sha256-45GI84W9CCaV4Pt53L4UbNsoYL44VTFwCpe5KP03ddI=",
+        "lastModified": 1797096947,
+        "narHash": "sha256-ZRMrDXQ+zu3yB9HtL3R1w9yL9065RsaRelwRUA48yu0=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "5844413216d458e64ecf49d7eed4d4a4743c7981",
+        "rev": "eac81727f59211abb73f223f8085b122d70724c9",
         "type": "github"
       },
       "original": {
