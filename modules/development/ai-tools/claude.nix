@@ -80,7 +80,7 @@ let
   marketplaceDir = ".local/share/claude-marketplaces";
   claudePlugins = home: {
     enabledPlugins = {
-      "ponytail@DietrichGebert" = true;
+      "ponytail@ponytail" = true;
       "ribbon@robonuggets" = false;
       "savvy-progress@claude-kit" = true;
       "cache-tax@claude-code-mods" = true;
@@ -92,7 +92,7 @@ let
       "agentic-bundle-essentials@agentic-awesome-skills" = true;
     };
     marketplaces = {
-      DietrichGebert.source = { source = "github"; repo = "DietrichGebert/ponytail"; };
+      ponytail.source = { source = "github"; repo = "DietrichGebert/ponytail"; };
       robonuggets.source = { source = "github"; repo = "robonuggets/ribbon"; };
       claude-kit.source = { source = "github"; repo = "JohnnyVizz/claude-kit"; };
       claude-code-mods.source = { source = "github"; repo = "karanb192/claude-code-mods"; };
