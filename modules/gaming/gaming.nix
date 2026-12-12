@@ -140,15 +140,15 @@ in
     (final: prev:
     let
       protonCachyosTag = "cachyos-11.0-20261015-slr"; # proton-cachyos-nru
-      protonGeTag = "GE-Proton11-17"; # proton-ge-nru
-      protonWinelandTag = "wineland-11.0-20261211"; # proton-wineland-nru
+      protonGeTag = "GE-Proton11-18"; # proton-ge-nru
+      protonWinelandTag = "wineland-11.0-20261211-hf1"; # proton-wineland-nru
     in
     {
       proton-ge-custom = prev.callPackage ../../pkgs/proton-ge-custom/package.nix {
         tag = protonGeTag;
         proton-ge-src = pkgs.fetchzip {
           url  = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${protonGeTag}/${protonGeTag}-x86_64.tar.gz"; # proton-ge-url
-          hash = "sha256-dZQ1aV2tC5OD0Z/6HrctckTeWTXYP1h3fPy2Hhj1IzE="; # proton-ge-hash
+          hash = "sha256-7j7oukmHaVddBGG3QxrXXf2mP935C8WPZjWXkD8qtG4="; # proton-ge-hash
         };
       };
 
@@ -158,7 +158,7 @@ in
         tag = protonWinelandTag;
         proton-wineland-src = pkgs.fetchzip {
           url  = "https://github.com/nanomatters/proton-salkim/releases/download/${protonWinelandTag}/proton-${protonWinelandTag}-x86_64.tar.xz"; # proton-wineland-url
-          hash = "sha256-nUO14rrlfzegXPYiZKiy1mLH8mSCI31Fk9TslHVKex8="; # proton-wineland-hash
+          hash = "sha256-l7YCHLLmiym+VlLHQoY0+QA2vNnaZHUFg/E6BqPIzx8="; # proton-wineland-hash
         };
       };
 
