@@ -332,6 +332,11 @@ in
             printf '%s\n' "$_tmp" > "$_cfg"
           fi
           unset _cfg _tmp _ss _mods
+
+          # Hide ponytail's bar above the prompt (the plugin stays active).
+          if [ "$(cat "$HOME/.claude/.ponytail-band" 2>/dev/null)" != off ]; then
+            printf off > "$HOME/.claude/.ponytail-band"
+          fi
         '';
 
     })
