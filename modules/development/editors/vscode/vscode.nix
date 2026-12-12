@@ -2,7 +2,8 @@
 # modules/development/editors/vscode/vscode.nix — VS Code (Microsoft build)
 #
 # Package + settings. Extensions stay mutable (installed from the app / Noctalia
-# writes its theme into ~/.vscode/extensions).
+# writes its theme into ~/.vscode/extensions). The Claude Code extension is
+# installed for any user who lacks it.
 #
 # Settings: same base as VSCodium (dotfiles/vscodium/settings.json) with the
 # flow-icons license key from agenix injected, written as a real file so
@@ -62,6 +63,17 @@ in
       json.dump(s, f, indent=2)
       f.write('\n')
   "
+      '';
+
+    # Best effort: offline (or at early boot) it warns and the next switch
+    # retries. Updates are left to VS Code.
+    home.activation.vscodeClaudeExtension =
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if ! ls -d "$HOME"/.vscode/extensions/anthropic.claude-code-* >/dev/null 2>&1; then
+          ${pkgs.coreutils}/bin/timeout 120 ${pkgs.vscode}/bin/code \
+            --install-extension anthropic.claude-code \
+            || echo "vscode: WARNING, Claude Code extension not installed" >&2
+        fi
       '';
   }) ];
 }
