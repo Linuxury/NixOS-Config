@@ -92,6 +92,7 @@
     #   ssh — authorized keys for this host
     # ==============================================================
     ../../modules/users/linuxury/linuxury-ssh.nix
+    ../../modules/users/babylinux/babylinux-ssh.nix
   ];
 
   # ==============================================================

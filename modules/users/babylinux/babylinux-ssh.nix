@@ -9,7 +9,7 @@
 # The encrypted secret lives at: secrets/users/babylinux/authorized-key.age
 # At activation it decrypts to:  /etc/ssh/authorized_keys.d/babylinux
 #
-# Imported by: Ryzen5800x, Asus-A15
+# Imported by: Ryzen5800x, Asus-A15, MinisForum
 # ===========================================================================
 
 { ... }:

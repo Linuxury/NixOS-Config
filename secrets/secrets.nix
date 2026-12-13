@@ -112,10 +112,10 @@ in
   # babylinux's SSH authorized key
   #
   # Primary SSH key for babylinux — deployed to her machines so she can
-  # manage them directly. linuxury-admins included so secrets can be re-keyed.
+  # manage them directly, and to MinisForum (game server). linuxury-admins included so secrets can be re-keyed.
   # --------------------------------------------------------------------------
   "users/babylinux/authorized-key.age".publicKeys = uniq (
-    linuxury-admins ++ [ ryzen5800x-personal ] ++ babylinux-machines
+    linuxury-admins ++ [ ryzen5800x-personal ] ++ babylinux-machines ++ [ MinisForum ]
   );
 
   # --------------------------------------------------------------------------
