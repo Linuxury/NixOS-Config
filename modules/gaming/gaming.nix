@@ -139,7 +139,7 @@ in
   nixpkgs.overlays = [
     (final: prev:
     let
-      protonCachyosTag = "cachyos-11.0-20261015-slr"; # proton-cachyos-nru
+      protonCachyosTag = "cachyos-11.0-20261203-slr"; # proton-cachyos-nru
       protonGeTag = "GE-Proton11-18"; # proton-ge-nru
       protonWinelandTag = "wineland-11.0-20261211-hf1"; # proton-wineland-nru
     in
@@ -166,7 +166,7 @@ in
         tag = protonCachyosTag;
         proton-cachyos-src = pkgs.fetchzip {
           url  = "https://github.com/CachyOS/proton-cachyos/releases/download/${protonCachyosTag}/proton-${protonCachyosTag}-x86_64.tar.xz"; # proton-cachyos-nru
-          hash = "sha256-Vb1AvDQLIpgxr3ABPMstM3DFRN1tfUD+6OnhQirMnAQ="; # proton-cachyos-hash
+          hash = "sha256-e+Kp7hejh741imop5Sc4I45NuVIye4tKWZnrMzfeXSQ="; # proton-cachyos-hash
         };
       };
     })

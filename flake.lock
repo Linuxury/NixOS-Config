@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797133906,
-        "narHash": "sha256-oACVKOsbnNSisNWLoLJufcKw2duvjUVY0pkGigRZJck=",
+        "lastModified": 1797198426,
+        "narHash": "sha256-xGMkTktV843ne1fwE3mof7Wz2WC+52ETzX4DV4HpRZs=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+        "rev": "57946452b554c706c170542591fb959182e3a0d4",
         "type": "github"
       },
       "original": {
@@ -607,11 +607,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797168077,
-        "narHash": "sha256-Q724A5oqjp0FT7ti+29lRTnVEazsmsxJJEa0XVSBYBg=",
+        "lastModified": 1797195997,
+        "narHash": "sha256-HwDI1Bmeh4w9NNILqAXiMy2XyW75YYEGEsjTJzaNUnc=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "0299aab0c164517bad3d4e0ff205c98406385791",
+        "rev": "040a0c14951eac16c4394b0185b58f2875f58440",
         "type": "github"
       },
       "original": {
