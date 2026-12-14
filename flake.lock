@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797211009,
-        "narHash": "sha256-I5I8oU1yox7kHycGDgtY6mHnhAjfI+9Iw61BgORLGsk=",
+        "lastModified": 1797290995,
+        "narHash": "sha256-lMl0QtJoHcQNcila4C7rejmD44hURjtW3gQK8kay0YE=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4",
+        "rev": "470682bc467bb60050dd31cf0014c7daa3090886",
         "type": "github"
       },
       "original": {
@@ -607,11 +607,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797195997,
-        "narHash": "sha256-HwDI1Bmeh4w9NNILqAXiMy2XyW75YYEGEsjTJzaNUnc=",
+        "lastModified": 1797288802,
+        "narHash": "sha256-B3CMkgIMxKG3s5lZGhUM9eOMtd4sKdJyxGEZxoWemew=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "040a0c14951eac16c4394b0185b58f2875f58440",
+        "rev": "e25a9922c0830bde9287ce2da3f19562012918ba",
         "type": "github"
       },
       "original": {
@@ -679,11 +679,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797212259,
-        "narHash": "sha256-owhEoFWrLI15Dt1xsWtZ+iDBd4CzAY5841ZTpQO76M8=",
+        "lastModified": 1797252028,
+        "narHash": "sha256-/tFphnjHXdKjb6XLd2rfeewMJLj57N2/gJnGTYvIqwc=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "ccce4d72ded1ed2fd1d471dc1f80eab6a89ee059",
+        "rev": "f9329a75d21aa2437f3d5364342e0c6130981aa0",
         "type": "github"
       },
       "original": {
