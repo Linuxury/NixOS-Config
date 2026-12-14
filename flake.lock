@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797198426,
-        "narHash": "sha256-xGMkTktV843ne1fwE3mof7Wz2WC+52ETzX4DV4HpRZs=",
+        "lastModified": 1797211009,
+        "narHash": "sha256-I5I8oU1yox7kHycGDgtY6mHnhAjfI+9Iw61BgORLGsk=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "57946452b554c706c170542591fb959182e3a0d4",
+        "rev": "e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4",
         "type": "github"
       },
       "original": {
@@ -504,11 +504,11 @@
     "noctalia-community-templates": {
       "flake": false,
       "locked": {
-        "lastModified": 1797083482,
-        "narHash": "sha256-lhn5YRdqHx0OaXBi7boo/9cvQAWF4eLDyDz/cENnxTE=",
+        "lastModified": 1797202437,
+        "narHash": "sha256-TxQf0S7kwVWGSdIBwBD6DTvcrQXK+W5DrSVDHb3VBRM=",
         "owner": "noctalia-dev",
         "repo": "community-templates",
-        "rev": "e56851fce188ae8421442e682607829249bcb564",
+        "rev": "14349fc22bac47dcce24c1c0eba0511e8cbfbbd6",
         "type": "github"
       },
       "original": {
@@ -679,11 +679,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797154187,
-        "narHash": "sha256-BVqW90mJ2M/7y20ESBygzsmrlbCDmlXAe2D9tbREAAI=",
+        "lastModified": 1797212259,
+        "narHash": "sha256-owhEoFWrLI15Dt1xsWtZ+iDBd4CzAY5841ZTpQO76M8=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "93f08282261c237741f0e05127123e88e8c09443",
+        "rev": "ccce4d72ded1ed2fd1d471dc1f80eab6a89ee059",
         "type": "github"
       },
       "original": {
