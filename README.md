@@ -16,7 +16,7 @@ A multi-host NixOS flake for a home network: desktops, laptops and headless serv
 | MinisForum | Headless: game servers | none | linuxury (SSH) |
 | Radxa-X4 | Headless: torrents behind a WireGuard VPN | none | linuxury (SSH) |
 
-Hyprland, Niri and GNOME modules exist but no host imports them (available, not used by any host).
+Hyprland and GNOME modules exist but no host imports them (available, not used by any host).
 
 ## Get started
 

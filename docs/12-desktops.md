@@ -57,7 +57,6 @@ These modules exist and their imports are commented out in every host file:
 | Module | What it is |
 |---|---|
 | `modules/compositors/hyprland/` | Hyprland with its own theme and matugen modules |
-| `modules/compositors/niri.nix` | Niri |
 | `modules/desktops/gnome/` | GNOME and its theme module |
 | `modules/shells/wayle.nix` | The wayle shell |
 | waybar, wofi, swaync | Bar, launcher and notification modules under `modules/components/` |

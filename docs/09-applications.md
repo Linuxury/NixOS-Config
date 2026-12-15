@@ -107,7 +107,7 @@ Its accent follows the wallpaper on both hosts (`mailcraft-accent`, driven by No
 
 ## Claude Desktop
 
-`claude-desktop.nix` installs Claude Desktop from Anthropic's `.deb` (`pkgs/claude-desktop`). Sign-in needs a Secret Service provider, and the Hyprland, Niri, Umbriel and COSMIC modules enable `gnome-keyring`. For linuxury, a filesystem MCP server named `vault` is added to Claude Desktop's config, giving chat read access to `~/Jarvis`, `~/.agents/Shared` and `~/.agents/memory`, and not to the rest of `~/.agents`. Imported by ThinkPad and Ryzen5900x.
+`claude-desktop.nix` installs Claude Desktop from Anthropic's `.deb` (`pkgs/claude-desktop`). Sign-in needs a Secret Service provider, and the Hyprland, Umbriel and COSMIC modules enable `gnome-keyring`. For linuxury, a filesystem MCP server named `vault` is added to Claude Desktop's config, giving chat read access to `~/Jarvis`, `~/.agents/Shared` and `~/.agents/memory`, and not to the rest of `~/.agents`. Imported by ThinkPad and Ryzen5900x.
 
 ## ZenNotes client
 

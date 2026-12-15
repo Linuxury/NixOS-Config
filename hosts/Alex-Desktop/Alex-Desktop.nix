@@ -64,7 +64,6 @@
     # Compositor — enable ONE, pair with Shell + Greeter below
     # ==============================================================
     #../../modules/compositors/hyprland/hyprland.nix
-    #../../modules/compositors/niri.nix
 
     # ==============================================================
     # Shell — enable ONE for the active compositor

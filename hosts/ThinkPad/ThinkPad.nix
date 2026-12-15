@@ -11,7 +11,7 @@
 #   - Gaming
 #   - Development (AI tools, editors, Python)
 #
-# Hyprland, Niri, GNOME, KDE, wayle and noctalia are in the imports block, commented out.
+# Hyprland, GNOME, KDE, wayle and noctalia are in the imports block, commented out.
 # Only one desktop and one compositor should be active. To change one, uncomment its line
 # and comment out the current one.
 # ===========================================================================
@@ -78,7 +78,6 @@
     # Compositor — enable ONE, pair with Shell + Greeter below
     # ==============================================================
     #../../modules/compositors/hyprland/hyprland.nix
-    #../../modules/compositors/niri.nix
 
     # ==============================================================
     # Shell — enable ONE for the active compositor

@@ -18,9 +18,6 @@
 #   KDE      — kglobalshortcutsrc (appended via home.activation; must be
 #              writable because KDE modifies it at runtime — no symlinks)
 #   GNOME    — dconf org/gnome/settings-daemon/plugins/media-keys custom keybindings
-#   Niri     — programs.niri.settings.binds in compositors/niri.nix sharedModules
-#              (programs.niri HM option only exists when NixOS niri module is enabled,
-#              so it cannot be set here safely)
 #
 # Files written for inactive DEs are never read, so a host can add or
 # switch DEs without extra keybind config.

@@ -6,7 +6,7 @@
 #
 # The package is built in pkgs/claude-desktop/package.nix from Anthropic's
 # .deb; its version and hash live there. Sign-in needs a Secret Service
-# provider; the Hyprland, Niri, Umbriel and COSMIC modules already enable
+# provider; the Hyprland, Umbriel and COSMIC modules already enable
 # gnome-keyring.
 #
 #   nixpkgs.overlays             adds pkgs.claude-desktop; kept in this file so

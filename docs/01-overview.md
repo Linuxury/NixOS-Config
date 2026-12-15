@@ -18,7 +18,7 @@ This repository is a multi-host NixOS flake. `flake.nix` defines one `nixosConfi
 
 - linuxury is the admin on every host. Child-account and babylinux hosts hide linuxury from the login screen (`hiddenUsers`).
 - Servers have no Home Manager and are administered over SSH by linuxury.
-- Hyprland, Niri and GNOME modules exist but no host imports them (available, not used by any host).
+- Hyprland and GNOME modules exist but no host imports them (available, not used by any host).
 
 ## Repository layout
 
@@ -38,7 +38,7 @@ This repository is a multi-host NixOS flake. `flake.nix` defines one `nixosConfi
 | Directory | What lives there |
 |---|---|
 | `components/` | Desktop parts: bar, launcher, notifications |
-| `compositors/` | Hyprland, Niri and Umbriel |
+| `compositors/` | Hyprland and Umbriel |
 | `desktops/` | COSMIC, GNOME and KDE Plasma |
 | `development/` | AI tools, editors (Neovim, VS Code, VSCodium, Zed), languages (Python, Rust) |
 | `gaming/` | Gaming stack, controller support, dmemcg-booster |

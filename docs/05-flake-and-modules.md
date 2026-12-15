@@ -148,7 +148,7 @@ Some modules also have options. The ones a host sets:
 
 `programs.hytale.enable` is a Home Manager option, set in the user's config rather than the host file (see below).
 
-Some modules exist that no host imports (Hyprland, Niri, GNOME, Zen browser and others). Check a host's imports before assuming a module is active.
+Some modules exist that no host imports (Hyprland, GNOME, Zen browser and others). Check a host's imports before assuming a module is active.
 
 ## Home Manager per user
 

@@ -9,7 +9,7 @@
 # Enabled modules (see imports below): core + graphical system, AMD drivers,
 # browsers and desktop apps, KDE Plasma, gaming, Claude Code + OpenCode, Zed,
 # auto-update, babylinux Syncthing, SSH keys and display name.
-# Disabled alternatives (COSMIC, GNOME, Hyprland, niri, snapper, ...) stay in
+# Disabled alternatives (COSMIC, GNOME, Hyprland, snapper, ...) stay in
 # imports as commented lines: uncomment one to switch.
 #
 # Users: babylinux (main, wheel) and linuxury (remote admin, no home).
@@ -66,7 +66,6 @@
     # Compositor — enable ONE, pair with Shell + Greeter below
     # ==============================================================
     #../../modules/compositors/hyprland/hyprland.nix
-    #../../modules/compositors/niri.nix
 
     # ==============================================================
     # Shell — enable ONE for the active compositor

@@ -8,7 +8,7 @@
 # Enabled here: AMD drivers, the Umbriel compositor with the Noctalia shell and
 # noctalia-greeter, gaming, and development tools (AI tools, editors, languages).
 # The desktop, compositor and shell options that are not enabled stay in the imports
-# block as commented-out lines (Hyprland, Niri, COSMIC, GNOME, KDE, wayle, sddm).
+# block as commented-out lines (Hyprland, COSMIC, GNOME, KDE, wayle, sddm).
 #
 # To turn a module on or off, uncomment or comment out its line in the imports block.
 # ===========================================================================
@@ -73,7 +73,6 @@
     # Compositor — enable ONE, pair with Shell + Greeter below
     # ==============================================================
     #../../modules/compositors/hyprland/hyprland.nix
-    #../../modules/compositors/niri.nix
     #../../modules/compositors/umbriel/umbriel.nix  (part of noctalia-dev below)
 
     # ==============================================================
