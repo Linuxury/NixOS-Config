@@ -1,7 +1,11 @@
 /* DuckDuckGo font and width; Pywalfox handles the colours. */
 @-moz-document domain("duckduckgo.com") {
-  /* Wider results column (DuckDuckGo default is 590-672px). */
+  /* Wider results column; DuckDuckGo fixes it at 590-672px. */
   :root, body, body * { --max-content-width: 1100px !important; }
+  [data-area="mainline"] {
+    flex: 0 1 1100px !important;
+    max-width: 1100px !important;
+  }
 
   body, body *:not([class*="ddgsi"]):not(code):not(pre) {
     font-family: "JetBrainsMono Nerd Font Propo", sans-serif !important;
