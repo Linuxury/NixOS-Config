@@ -100,6 +100,12 @@ in
                   output_path = "$XDG_CACHE_HOME/noctalia/led-color";
                   post_hook   = "${ledSync}/bin/led-sync";
                 };
+              } // {
+                # Loaded by Firefox as userContent.css (system/graphical/firefox.nix).
+                duckduckgo = {
+                  input_path  = "${./color-sync/duckduckgo.css}";
+                  output_path = "$XDG_CACHE_HOME/noctalia/duckduckgo.css";
+                };
               } // lib.optionalAttrs (pkgs ? mailcraft-accent) {
                 mailcraft = {
                   input_path  = "${pkgs.writeText "mailcraft-accent" "{{colors.primary.default.hex}}"}";

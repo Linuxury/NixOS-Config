@@ -16,10 +16,11 @@ Every host with a graphical session also gets the shared cursor, icons and GTK b
 
 `modules/shells/noctalia/shell-noctalia.nix` sets Noctalia to dark mode with colours taken from the wallpaper (`theme.source = "wallpaper"`). Noctalia's built-in templates theme most apps: kitty, GTK, Qt, starship, Umbriel, pywalfox and Papirus icons. Thunderbird follows through pywalfox.
 
-Two templates are added by this repo:
+Templates added by this repo:
 
 | Template | What it does |
 |---|---|
+| `duckduckgo` | Colours and font for duckduckgo.com, linked into Firefox as `userContent.css`. Restart Firefox to see new colours |
 | `led-sync` | Only when `hardware.openrgb.enable` is set on the host. Renders the primary colour as a hex and runs `led-sync` |
 
 ### led-sync

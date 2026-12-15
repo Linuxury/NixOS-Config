@@ -95,6 +95,11 @@ in
                 if [ -n "$_profile" ]; then
                   mkdir -p "$_profile/chrome"
                   ln -sf "$HOME/dotfiles/firefox/userChrome.css" "$_profile/chrome/userChrome.css"
+                  # DuckDuckGo colours from Noctalia; never replaces a real file.
+                  _content="$_profile/chrome/userContent.css"
+                  if [ -L "$_content" ] || [ ! -e "$_content" ]; then
+                    ln -sf "$HOME/.cache/noctalia/duckduckgo.css" "$_content"
+                  fi
                 fi
               '';
             };
