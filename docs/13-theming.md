@@ -20,7 +20,7 @@ Templates added by this repo:
 
 | Template | What it does |
 |---|---|
-| `duckduckgo` | Font for duckduckgo.com, linked into Firefox as `userContent.css`. Colours follow the wallpaper through Pywalfox's DuckDuckGo option, turned on in the add-on |
+| `duckduckgo` | Font and results width for duckduckgo.com, linked into Firefox as `userContent.css`. Colours follow the wallpaper through Pywalfox's DuckDuckGo option, turned on in the add-on |
 | `led-sync` | Only when `hardware.openrgb.enable` is set on the host. Renders the primary colour as a hex and runs `led-sync` |
 
 ### led-sync
