@@ -480,11 +480,19 @@ in
   # =========================================================================
   # pressure-vessel (Valve's container runtime used by umu-launcher / Faugus)
   # probes bubblewrap by exec-ing `true`. On NixOS /bin/true doesn't exist —
-  # this activation script (after "users") creates a symlink to coreutils' true,
-  # which satisfies the probe without touching the global FHS compat layer.
-  system.activationScripts.bwrapBinTrue = lib.stringAfter [ "users" ] ''
-    mkdir -p /bin
-    [ -e /bin/true ] || ln -sf ${pkgs.coreutils}/bin/true /bin/true
+  # this links coreutils' true into /usr/bin, which /bin points to.
+  system.activationScripts.bwrapBinTrue = lib.stringAfter [ "binsh" ] ''
+    ln -sfn ${pkgs.coreutils}/bin/true /usr/bin/true
+  '';
+
+  # A /bin/true left in the old /bin blocks nixpkgs' one-time move to
+  # /bin -> usr/bin. Delete this block once every gaming host has switched.
+  system.activationScripts.binsh.text = lib.mkBefore ''
+    [ -L /bin ] || rm -f /bin/true
+    if [ -d /.bin.tmp ] && [ ! -L /.bin.tmp ]; then
+      rm -f /.bin.tmp/true /.bin.tmp/bin
+      rmdir /.bin.tmp
+    fi
   '';
 
   boot.kernelModules = [ "ntsync" ];
