@@ -135,11 +135,11 @@
     "dotfiles": {
       "flake": false,
       "locked": {
-        "lastModified": 1797296542,
-        "narHash": "sha256-BSLDjcVyKplDyP/uVPv65pjJQhhDU6csVSF149AGYyQ=",
+        "lastModified": 1797297959,
+        "narHash": "sha256-okcxm5nqXOfEyPJXSGqCY91OVr3eun2ie7YGVwg1I5c=",
         "owner": "Linuxury",
         "repo": "Dotfiles",
-        "rev": "2e6b15b16998d036106eb2efa2e97848d8a183dc",
+        "rev": "358d629e70680ad34ef77b0d2252f11a17793469",
         "type": "github"
       },
       "original": {
@@ -679,11 +679,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797252028,
-        "narHash": "sha256-/tFphnjHXdKjb6XLd2rfeewMJLj57N2/gJnGTYvIqwc=",
+        "lastModified": 1797297913,
+        "narHash": "sha256-ZGPSamuinjc4Yjn+0Ai1LQ4h8jsZdImJJ9UvVilYiLo=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "f9329a75d21aa2437f3d5364342e0c6130981aa0",
+        "rev": "e249e8772f90aaa8b0d7ee44e34ac06ff7c16c95",
         "type": "github"
       },
       "original": {
