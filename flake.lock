@@ -504,11 +504,11 @@
     "noctalia-community-templates": {
       "flake": false,
       "locked": {
-        "lastModified": 1797353950,
-        "narHash": "sha256-ZYIcsvOdVKesF0ljltE9/rEaTqiv8DQbimj7AZSbegw=",
+        "lastModified": 1797540955,
+        "narHash": "sha256-Wc5LnxAbM6Mk4tmAsotbnnuJ9JsXchkyF72T8AVvNaY=",
         "owner": "noctalia-dev",
         "repo": "community-templates",
-        "rev": "b5b2a09bc7dc81f68548d95631233b02105f9b28",
+        "rev": "a86865816f37812fd2838dea73a7b859d2b34832",
         "type": "github"
       },
       "original": {
