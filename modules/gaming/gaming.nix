@@ -141,7 +141,7 @@ in
     let
       protonCachyosTag = "cachyos-11.0-20261204-slr"; # proton-cachyos-nru
       protonGeTag = "GE-Proton11-19"; # proton-ge-nru
-      protonWinelandTag = "wineland-11.0-20261211-hf1"; # proton-wineland-nru
+      protonWinelandTag = "wineland-11.0-20261217"; # proton-wineland-nru
     in
     {
       proton-ge-custom = prev.callPackage ../../pkgs/proton-ge-custom/package.nix {
@@ -158,7 +158,7 @@ in
         tag = protonWinelandTag;
         proton-wineland-src = pkgs.fetchzip {
           url  = "https://github.com/nanomatters/proton-salkim/releases/download/${protonWinelandTag}/proton-${protonWinelandTag}-x86_64.tar.xz"; # proton-wineland-url
-          hash = "sha256-l7YCHLLmiym+VlLHQoY0+QA2vNnaZHUFg/E6BqPIzx8="; # proton-wineland-hash
+          hash = "sha256-8j473SC+WwokgUmsw/1DmKHUQGSaAONC+rXXAxIEKzk="; # proton-wineland-hash
         };
       };
 
