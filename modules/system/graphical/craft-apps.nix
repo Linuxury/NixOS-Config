@@ -48,7 +48,7 @@ let
     ai       = [ artcraft craft-anything ];
   };
   installed = lib.concatMap (s: suites.${s}) config.craftApps.suites;
-  # Apps absent from `mcp` (AniCraft, ArtCraft, FontCraft) get no MCP server.
+  # Apps absent from `mcp` (ArtCraft, FontCraft) get no MCP server.
   mcpApps = lib.filter (a: mcp ? ${a.pname}) installed;
 
   # Type folder under ~ + args after `<app>-cli`. "roots" = read <dir>,
@@ -68,6 +68,7 @@ let
     cadcraft    = { dir = "Documents"; args = [ "mcp" ]; };
     effectcraft = { dir = "Videos";    args = [ "mcp" "roots" ]; };
     filmcraft   = { dir = "Videos";    args = [ "mcp" ]; };
+    anicraft    = { dir = "Videos";    args = [ "mcp" "roots" ]; };               # won't start without both roots
     soundcraft  = { dir = "Music";     args = [ "mcp" "roots" ]; };
     # No root flags (unconfined). Default mode asks before running code or acting
     # on the device; --allow-run would skip that, so it's deliberately left off.
