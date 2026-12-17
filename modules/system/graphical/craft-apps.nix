@@ -11,7 +11,7 @@
 #
 #   office   — WordCraft, GridCraft, DeckCraft, PdfCraft  (Word/Excel/PowerPoint/Acrobat)
 #   photo    — PhotoCraft, LightCraft                     (Photoshop/Lightroom)
-#   graphics — VectorCraft, DesignCraft, FigCraft         (Illustrator/InDesign/Figma)
+#   graphics — VectorCraft, DesignCraft, FigCraft, FontCraft  (Illustrator/InDesign/Figma/font manager)
 #   3d       — TextureCraft, MaterialCraft                (Substance Designer/Painter)
 #   video    — FilmCraft, EffectCraft, AniCraft           (Premiere/After Effects/Animate)
 #   audio    — SoundCraft                                 (Audition)
@@ -40,7 +40,7 @@ let
   suites = with pkgs.craft-apps; {
     office   = [ wordcraft gridcraft deckcraft pdfcraft ];
     photo    = [ photocraft lightcraft ];
-    graphics = [ vectorcraft designcraft figcraft ];
+    graphics = [ vectorcraft designcraft figcraft fontcraft ];
     "3d"     = [ texturecraft materialcraft ];
     video    = [ filmcraft effectcraft anicraft ];
     audio    = [ soundcraft ];
@@ -48,7 +48,7 @@ let
     ai       = [ artcraft craft-anything ];
   };
   installed = lib.concatMap (s: suites.${s}) config.craftApps.suites;
-  # Apps absent from `mcp` (AniCraft, ArtCraft) get no MCP server.
+  # Apps absent from `mcp` (AniCraft, ArtCraft, FontCraft) get no MCP server.
   mcpApps = lib.filter (a: mcp ? ${a.pname}) installed;
 
   # Type folder under ~ + args after `<app>-cli`. "roots" = read <dir>,

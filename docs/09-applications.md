@@ -80,7 +80,7 @@ linuxury, babylinux and alex all enable it. Hytale detects Xbox, PlayStation and
 |---|---|
 | `office` | WordCraft, GridCraft, DeckCraft, PdfCraft |
 | `photo` | PhotoCraft, LightCraft |
-| `graphics` | VectorCraft, DesignCraft, FigCraft |
+| `graphics` | VectorCraft, DesignCraft, FigCraft, FontCraft |
 | `3d` | TextureCraft, MaterialCraft |
 | `video` | FilmCraft, EffectCraft, AniCraft |
 | `audio` | SoundCraft |
