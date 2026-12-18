@@ -46,7 +46,7 @@ let
     cadcraft    = { version = "0.22.1"; hash = "sha256-WRofgEHDFCyr0lhJ4ncYI7qUkLb2pIWxjrhZXlw2zSs="; description = "CAD and drafting"; };
     figcraft    = { version = "0.21.0"; hash = "sha256-ie/h7jz90duZr+MZQoBFBBUJod7B5krdzdPgZmLlZ7c="; description = "Interface design and prototyping"; };
     fontcraft   = { version = "0.1.0"; hash = "sha256-Bmqxyujblzn3lJKK1F0rAssDzcJ26jriEjZh0ezOKCw="; description = "Font manager"; };
-    texturecraft = { version = "0.7.3"; hash = "sha256-9g4K/theipqOrF2PiA8eB2LATqNnM8wr1l/yvqweLU4="; description = "Procedural texture designer"; };
+    texturecraft = { version = "0.7.4"; hash = "sha256-enx7/bWs1DK/mO+AWblYcA5apfpoYKImrCkCEn9GwzI="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
