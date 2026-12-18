@@ -49,11 +49,13 @@
     #   kdeconnect   — phone integration
     #   zennotes     — keyboard-first Markdown notes (connects to Media-Server:7879)
     #   nowted       — private offline notes (AppImage, pkgs/nowted)
+    #   winc         — Winc code editor (AppImage, pkgs/winc)
     # ==============================================================
     #../../modules/system/graphical/zen-browser.nix
     #../../modules/system/graphical/thunderbird.nix
     ../../modules/system/graphical/app-zennotes.nix
     ../../modules/system/graphical/app-nowted.nix
+    ../../modules/system/graphical/app-winc.nix
     ../../modules/system/graphical/fluxer.nix
     ../../modules/system/graphical/craft-apps.nix
     ../../modules/system/graphical/claude-desktop.nix
