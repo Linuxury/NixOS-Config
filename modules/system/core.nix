@@ -344,6 +344,7 @@
     unzip        # Archive extraction
     tree         # Directory tree viewer
     jq           # JSON processor — used by Claude Code hooks and shell scripts
+    herdr-core   # remote host side for the herdr phone app (SSH looks for it on PATH)
 
     # Native host for the pywalfox Firefox/Thunderbird extension
     pywalfox-native
