@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1797669654,
-        "narHash": "sha256-aufFYwd54O/VUG3zHnJk5uCR5YuPcij7rtWRdbZQY2c=",
+        "lastModified": 1797744173,
+        "narHash": "sha256-Y6SEk/GlT2cPLqr/1/P/8s51meS6mV4r4jmZVtyMnQs=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "46fe6de8d5e75961bf8c950f2b6126ca9044c7a6",
+        "rev": "ba1ff6f68a9f5ac8b0ef3275214765a0ec41a83f",
         "type": "github"
       },
       "original": {
@@ -679,11 +679,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797694948,
-        "narHash": "sha256-al4wL+1zoTAuaikOXM4fCxU01U4uaFD/6Rdy9Lca+tk=",
+        "lastModified": 1797731597,
+        "narHash": "sha256-Y8I+0CK30+qMQf6cTrmoZf6ibBicKwTOfHiwmMUbx1k=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "f4df68259f265513ade93948c1e44b99947a1b13",
+        "rev": "7f20ff3dfab3ff8ef4099cb401e565aba728c790",
         "type": "github"
       },
       "original": {
