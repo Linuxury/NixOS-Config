@@ -106,6 +106,12 @@ in
                   input_path  = "${./color-sync/duckduckgo.css}";
                   output_path = "$XDG_CACHE_HOME/noctalia/duckduckgo.css";
                 };
+              } // lib.optionalAttrs (config.programs.steam.millennium.enable or false) {
+                # Steam Enhanced palette; Millennium reads quick.css at Steam start.
+                steam-enhanced = {
+                  input_path  = "${./color-sync/steam-quick.css}";
+                  output_path = "$HOME/.config/millennium/quick.css";
+                };
               } // lib.optionalAttrs (pkgs ? mailcraft-accent) {
                 mailcraft = {
                   input_path  = "${pkgs.writeText "mailcraft-accent" "{{colors.primary.default.hex}}"}";
