@@ -81,16 +81,11 @@
 
     # -------------------------------------------------------------------------
     # millennium — Steam client mod that injects themes (Material-Theme reads
-    # noctalia's matugen.css). Flake lives in a subdir. Only fetched on hosts
+    # noctalia's matugen.css). Community flake repackaging the official
+    # prebuilt release (upstream dropped its Nix build). Only fetched on hosts
     # with programs.steam.millennium.enable (modules/gaming/gaming.nix).
-    #
-    # No nixpkgs.follows: it pins its own nixpkgs, and the Bun fixed-output
-    # hash breaks on any other version.
     # -------------------------------------------------------------------------
-    # Pinned to rev 6d5379e: newer revisions fail the LuaJIT architecture
-    # check in the 64-bit build ("Unsupported target architecture"). Drop
-    # ?rev= once upstream builds again.
-    millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix&rev=6d5379ec502896465c74dcc2462b94082c8caca2";
+    millennium.url = "github:nolight132/millennium-nix";
 
 
     # -------------------------------------------------------------------------
