@@ -572,11 +572,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1797792629,
-        "narHash": "sha256-HKfv29Qpv26WUenpO6FyQkUEtdwuUpo775JGoy2qvKU=",
+        "lastModified": 1797793512,
+        "narHash": "sha256-0/ye+X/V2d7+ea7ouLEezn/u5KSAne3j+dKLCjRPoDw=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "6ea7883068ce0e49bcffac48330059ac112f4f0f",
+        "rev": "e2fbe01935b4db7534ec7e51ff0cdd2b0578d9ca",
         "type": "github"
       },
       "original": {
