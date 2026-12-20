@@ -110,7 +110,7 @@ in
                 # Steam Enhanced palette; Millennium reads quick.css at Steam start.
                 steam-enhanced = {
                   input_path  = "${./color-sync/steam-quick.css}";
-                  output_path = "$HOME/.config/millennium/quick.css";
+                  output_path = "~/.config/millennium/quick.css";
                 };
               } // lib.optionalAttrs (pkgs ? mailcraft-accent) {
                 mailcraft = {
