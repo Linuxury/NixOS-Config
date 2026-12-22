@@ -90,6 +90,7 @@ Two more icon packs exist as packages in `pkgs/`: `breeze-chameleon-dark-icons` 
 
 - It copies only files that are not there yet.
 - Files you add are never touched, and files you edit are never overwritten.
+- A repo wallpaper you move into a subfolder (`Spring/`, `Winter/`) stays there and is not copied back to the top level.
 - A repo wallpaper you delete comes back on the next rebuild.
 - New wallpapers pushed to the Assets repo reach each machine after `nix flake update assets` and a rebuild. `nru` does both.
 

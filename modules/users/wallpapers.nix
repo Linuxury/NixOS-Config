@@ -6,6 +6,7 @@
 # by copying the files that are not there yet:
 #   - files the user added are never touched
 #   - files the user replaced or edited are never overwritten
+#   - files the user moved into a subfolder (Spring/, Winter/) stay there
 #   - a repo wallpaper the user deleted comes back at the next rebuild
 # New wallpapers pushed to the Assets repo therefore reach every machine with
 # the next "nix flake update assets" + rebuild (nru does both).
@@ -28,9 +29,16 @@
     _dir="$HOME/Pictures/Wallpapers"
     [ -L "$_dir" ] && rm -f "$_dir"
     mkdir -p "$_dir"
-    # --update=none: never overwrite. --no-preserve=mode: store files are
-    # read-only, the copies must be writable. --reflink=auto: free on btrfs.
-    ${pkgs.coreutils}/bin/cp -r --update=none --no-preserve=mode --reflink=auto \
-      "${inputs.assets}/Wallpapers/${wallpaperDir}/." "$_dir/"
+    # Skip names found anywhere below the folder, so a wallpaper sorted into a
+    # subfolder is not copied to the top level again. --no-preserve=mode: store
+    # files are read-only, the copies must be writable. --reflink=auto: free on btrfs.
+    declare -A _have=()
+    while IFS= read -r -d "" _name; do
+      _have["$_name"]=1
+    done < <(${pkgs.findutils}/bin/find "$_dir" ! -type d -printf '%f\0')
+    while IFS= read -r -d "" _name; do
+      [ -n "''${_have["$_name"]:-}" ] || ${pkgs.coreutils}/bin/cp --update=none --no-preserve=mode --reflink=auto \
+        "${inputs.assets}/Wallpapers/${wallpaperDir}/$_name" "$_dir/"
+    done < <(${pkgs.findutils}/bin/find "${inputs.assets}/Wallpapers/${wallpaperDir}/" -maxdepth 1 -type f -printf '%f\0')
   '';
 }
