@@ -35,7 +35,7 @@ let
     photocraft  = { version = "0.24.6"; hash = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk="; description = "Image editor"; };
     pdfcraft    = { version = "0.23.2"; hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="; description = "PDF workbench"; };
     lightcraft  = { version = "0.23.0"; hash = "sha256-Io4UjZj478Of92K1Jm1ErqZaMCd4AY+HG2F8XOAX8Ws="; description = "Photo library and raw developer"; };
-    vectorcraft = { version = "0.26.0"; hash = "sha256-Rq8QVCnb95nhFQEj7RnkDFRuz+Knept5Cim3Q4zkhpE="; description = "Vector illustration"; };
+    vectorcraft = { version = "0.27.0"; hash = "sha256-HRvqo2+3AcUDorSXO9nZpALzVXeba2iON1WoSDouGPc="; description = "Vector illustration"; };
     filmcraft   = { version = "0.21.1"; hash = "sha256-iZ6ILgsJ7Lt/OQOzurxh53T7nFFwdOPwxHr7G5G5oXI="; description = "Video editor"; };
     effectcraft = { version = "0.27.0"; hash = "sha256-3JN0pwzBUaSgDO6i2/oOkBgcb6iddNERiQeUpiwMsoU="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.23.0"; hash = "sha256-Vx+6rEd8q6+PTWWpoD4A0U/TVdusy9VBB8nFbe1PXBQ="; description = "Page layout and publishing"; };
