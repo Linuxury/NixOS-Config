@@ -39,13 +39,13 @@ let
     filmcraft   = { version = "0.21.1"; hash = "sha256-iZ6ILgsJ7Lt/OQOzurxh53T7nFFwdOPwxHr7G5G5oXI="; description = "Video editor"; };
     effectcraft = { version = "0.27.0"; hash = "sha256-3JN0pwzBUaSgDO6i2/oOkBgcb6iddNERiQeUpiwMsoU="; description = "Motion graphics and VFX"; };
     designcraft = { version = "0.23.0"; hash = "sha256-Vx+6rEd8q6+PTWWpoD4A0U/TVdusy9VBB8nFbe1PXBQ="; description = "Page layout and publishing"; };
-    wordcraft   = { version = "0.21.0"; hash = "sha256-wlKKkqGO7Te9GUOTI8+G+2fQUIi1ye+SWlEFwum13ec="; description = "Word processor"; };
+    wordcraft   = { version = "0.22.0"; hash = "sha256-ROYZwQk5rzjclLEKUJLz1CeJmx2vrWEZpbgq6oANYpM="; description = "Word processor"; };
     gridcraft   = { version = "0.20.0"; hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="; description = "Spreadsheet"; };
     deckcraft   = { version = "0.20.0"; hash = "sha256-O6J2y5lLWYqiDfw9MqqjmgJd7qxZrquixVwSCwfZIMg="; description = "Presentations"; };
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.22.1"; hash = "sha256-WRofgEHDFCyr0lhJ4ncYI7qUkLb2pIWxjrhZXlw2zSs="; description = "CAD and drafting"; };
     figcraft    = { version = "0.21.0"; hash = "sha256-ie/h7jz90duZr+MZQoBFBBUJod7B5krdzdPgZmLlZ7c="; description = "Interface design and prototyping"; };
-    fontcraft   = { version = "0.1.0"; hash = "sha256-Bmqxyujblzn3lJKK1F0rAssDzcJ26jriEjZh0ezOKCw="; description = "Font manager"; };
+    fontcraft   = { version = "0.2.0"; hash = "sha256-ggyQK5hxRSsb4XpqBtHi01g6kuj3O9SXaDzTe8fKwvQ="; description = "Font manager"; };
     texturecraft = { version = "0.7.4"; hash = "sha256-enx7/bWs1DK/mO+AWblYcA5apfpoYKImrCkCEn9GwzI="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
     anicraft    = { version = "0.4.0"; hash = "sha256-7g3ljfSsgYi8PE25w7ZSCe7XH5E7DgRIbNLNxwhiWGU="; description = "2D vector animation studio"; };
