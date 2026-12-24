@@ -2,9 +2,9 @@
   "claude-code": {
     "publisher": "anthropic",
     "target": "linux-x64",
-    "version": "2.1.357",
-    "sha256": "0swf73s5z9napqbqhx4n2cz3z9k3bz4rw3n71ymvapplsannabhv",
-    "url": "https://open-vsx.org/api/Anthropic/claude-code/linux-x64/2.1.357/file/Anthropic.claude-code-2.1.357@linux-x64.vsix"
+    "version": "2.1.358",
+    "sha256": "1w43cdq6ms0838y9dblk5ydlciz0fkds1xyqk7pny4rxppxwq90a",
+    "url": "https://open-vsx.org/api/Anthropic/claude-code/linux-x64/2.1.358/file/Anthropic.claude-code-2.1.358@linux-x64.vsix"
   },
   "flow-icons": {
     "publisher": "thang-nm",
