@@ -80,7 +80,7 @@ linuxury, babylinux and alex all enable it. Hytale detects Xbox, PlayStation and
 |---|---|
 | `office` | WordCraft, GridCraft, DeckCraft, PdfCraft |
 | `photo` | PhotoCraft, LightCraft |
-| `graphics` | VectorCraft, DesignCraft, FigCraft, FontCraft |
+| `graphics` | VectorCraft, DesignCraft, FigCraft, FontCraft, StencilCraft |
 | `3d` | TextureCraft, MaterialCraft |
 | `video` | FilmCraft, EffectCraft, AniCraft |
 | `audio` | SoundCraft |
@@ -89,7 +89,7 @@ linuxury, babylinux and alex all enable it. Hytale detects Xbox, PlayStation and
 
 The option is `craftApps.suites`. The default is every suite except `ai`. Alex-Laptop sets `[ "office" ]`, and Asus-A15 sets `[ "office" "photo" "graphics" "3d" ]`.
 
-On hosts that also import `claude-desktop.nix`, each installed app's `<app>-cli mcp` server is added to Claude Desktop's config. Each app reads only its own type folder (`~/Pictures`, `~/Documents`, `~/Videos` or `~/Music`) and writes only to a `Craft/` folder inside it, so originals cannot be overwritten. LightCraft, FilmCraft, GridCraft, CADCraft and Craft Anything take no root flags and are unconfined; their folder only decides where `Craft/` is created.
+On hosts that also import `claude-desktop.nix`, each installed app's `<app>-cli mcp` server is added to Claude Desktop's config. Each app reads only its own type folder (`~/Pictures`, `~/Documents`, `~/Videos` or `~/Music`) and writes only to a `Craft/` folder inside it, so originals cannot be overwritten. LightCraft, FilmCraft, GridCraft, CADCraft, StencilCraft and Craft Anything take no root flags and are unconfined; their folder only decides where `Craft/` is created.
 
 ## Affinity
 

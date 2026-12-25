@@ -11,7 +11,8 @@
 #
 #   office   — WordCraft, GridCraft, DeckCraft, PdfCraft  (Word/Excel/PowerPoint/Acrobat)
 #   photo    — PhotoCraft, LightCraft                     (Photoshop/Lightroom)
-#   graphics — VectorCraft, DesignCraft, FigCraft, FontCraft  (Illustrator/InDesign/Figma/font manager)
+#   graphics — VectorCraft, DesignCraft, FigCraft, FontCraft, StencilCraft
+#              (Illustrator/InDesign/Figma/font manager/vinyl and laser cutting)
 #   3d       — TextureCraft, MaterialCraft                (Substance Designer/Painter)
 #   video    — FilmCraft, EffectCraft, AniCraft           (Premiere/After Effects/Animate)
 #   audio    — SoundCraft                                 (Audition)
@@ -29,8 +30,8 @@
 # folder (~/Pictures, ~/Documents, ~/Videos, ~/Music) and writes only to that
 # folder's Craft/ subfolder: new files land there and originals can't be
 # overwritten. The CLIs take one read and one write root each (repeats are
-# refused). LightCraft/FilmCraft/GridCraft/CADCraft have no root flags
-# (unconfined); their dir only decides which Craft/ folder gets created.
+# refused). LightCraft/FilmCraft/GridCraft/CADCraft/StencilCraft have no
+# root flags (unconfined); their dir only decides which Craft/ folder gets created.
 # TextureCraft/MaterialCraft take the roots but refuse all writes without them.
 # ===========================================================================
 
@@ -40,7 +41,7 @@ let
   suites = with pkgs.craft-apps; {
     office   = [ wordcraft gridcraft deckcraft pdfcraft ];
     photo    = [ photocraft lightcraft ];
-    graphics = [ vectorcraft designcraft figcraft fontcraft ];
+    graphics = [ vectorcraft designcraft figcraft fontcraft stencilcraft ];
     "3d"     = [ texturecraft materialcraft ];
     video    = [ filmcraft effectcraft anicraft ];
     audio    = [ soundcraft ];
@@ -58,6 +59,7 @@ let
     lightcraft  = { dir = "Pictures";  args = [ "mcp" "--compact" ]; };           # 393 tools → 17
     vectorcraft = { dir = "Pictures";  args = [ "mcp" "--headless" "roots" ]; };  # default tries the GUI on :7979 first
     figcraft    = { dir = "Pictures";  args = [ "mcp" "roots" ]; };
+    stencilcraft = { dir = "Pictures"; args = [ "mcp" ]; };                       # cutter tools are dry-run only
     texturecraft = { dir = "Pictures"; args = [ "mcp" "roots" ]; };               # unconfined = no writes at all, so it needs roots
     materialcraft = { dir = "Pictures"; args = [ "mcp" "roots" ]; };              # same --automation-*-root flags as texturecraft
     wordcraft   = { dir = "Documents"; args = [ "mcp" "roots" ]; };
