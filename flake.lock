@@ -277,11 +277,11 @@
     "impeccable": {
       "flake": false,
       "locked": {
-        "lastModified": 1798148380,
-        "narHash": "sha256-MUDteOJWvdve7Si9mp6aPs4BVapZ4a9aTD1ZBB72Au8=",
+        "lastModified": 1798210476,
+        "narHash": "sha256-ObAF7r0X6NLUq4LTaGSG8HQZMeOEvjh8cFMCQVs/3cU=",
         "owner": "pbakaus",
         "repo": "impeccable",
-        "rev": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
+        "rev": "baf94cc174f06237455ae511b7c0fff5ee38390f",
         "type": "github"
       },
       "original": {
@@ -313,11 +313,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1797933450,
-        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+        "lastModified": 1798198005,
+        "narHash": "sha256-t14xMSez8GbHLJc1ZN+X1s1xQcZmaor+Tbjhg5WeeJ0=",
         "owner": "nixos",
         "repo": "nixos-hardware",
-        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+        "rev": "59f3954e7d118fec6b5e002821e36bbf5d246bab",
         "type": "github"
       },
       "original": {
@@ -439,11 +439,11 @@
     },
     "nixpkgs_6": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "lastModified": 1797460341,
+        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -572,11 +572,11 @@
     "upstream-skills": {
       "flake": false,
       "locked": {
-        "lastModified": 1798131281,
-        "narHash": "sha256-Z/pa6pC0A8xmLNfOqEJTLZgqolLUissnscTo+VARCmY=",
+        "lastModified": 1798187069,
+        "narHash": "sha256-XsycwtMMgmz7H6hqDrsOhM798+VNQgEb8ZL5BDD1HuE=",
         "owner": "sickn33",
         "repo": "agentic-awesome-skills",
-        "rev": "48e0c41310732af5a699763d7a98a7379ab304cb",
+        "rev": "45678770bf069ea32d8d3bbed34496e2ce6f1c74",
         "type": "github"
       },
       "original": {
