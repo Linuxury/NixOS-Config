@@ -30,7 +30,11 @@
     # nixpkgs — the main package collection and NixOS modules.
     # The nixos-unstable branch, on every host.
     # -------------------------------------------------------------------------
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # Temporarily pinned: the 2026-12-24 snapshot breaks pywalfox-native,
+    # sc-controller, mission-center, poetry and the Python docs. Back to
+    # "github:nixos/nixpkgs/nixos-unstable" once nixpkgs PRs 607118 and 607232
+    # are in it.
+    nixpkgs.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
 
     # ponytail: goose-cli 1.55.0 on unstable is missing build deps
     # (zstd, aws-lc, oniguruma…), so goose comes from this older nixpkgs rev.
