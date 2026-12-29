@@ -30,11 +30,7 @@
     # nixpkgs — the main package collection and NixOS modules.
     # The nixos-unstable branch, on every host.
     # -------------------------------------------------------------------------
-    # Temporarily pinned: the 2026-12-24 snapshot breaks pywalfox-native,
-    # sc-controller, mission-center, poetry and the Python docs. Back to
-    # "github:nixos/nixpkgs/nixos-unstable" once nixpkgs PRs 607118 and 607232
-    # are in it.
-    nixpkgs.url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     # ponytail: goose-cli 1.55.0 on unstable is missing build deps
     # (zstd, aws-lc, oniguruma…), so goose comes from this older nixpkgs rev.
@@ -253,6 +249,10 @@
             {
               nixpkgs.overlays = [
                 (final: prev: {
+                  # Their Python project names differ from the package names, which fails
+                  # nixpkgs' metadata check. Drop sc-controller once PR 607118 is in unstable.
+                  pywalfox-native = prev.pywalfox-native.overrideAttrs { dontCheckPythonMetadata = true; };
+                  sc-controller   = prev.sc-controller.overrideAttrs { dontCheckPythonMetadata = true; };
                   ponytrail    = prev.callPackage ./pkgs/ponytrail/package.nix {};
                   # proton-ge-custom and goverlay overlays live in modules/gaming/gaming.nix
                   # so they are only fetched on hosts that import the gaming module.
