@@ -26,8 +26,9 @@
 #   │                                                            │
 #   └────────────────────────────────────────────────────────────┘
 #
-#   Web UI:  http://10.200.200.2:8080  (open in any browser on the desktop)
-#   Default login: admin / adminadmin — change this immediately in Settings
+#   Web UI:  http://Radxa-X4:8080  (forwarded to 10.200.200.2:8080 in the namespace)
+#   Login:   admin, with a temporary password printed at every start until you
+#            set your own in Settings: journalctl -u qbittorrent-vpn
 #
 # How the killswitch works:
 #   qBittorrent's default route goes only through wg-qbt (WireGuard).
