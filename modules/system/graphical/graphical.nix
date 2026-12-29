@@ -188,9 +188,15 @@ in
 
   systemd.user.services.flatpak-auto-update = {
     description = "Update installed Flatpak apps (user scope)";
+    # The timers catch up a missed Sunday at boot, before the network is up:
+    # retry every 2 min, at most 5 runs an hour.
+    startLimitIntervalSec = 3600;
+    startLimitBurst       = 5;
     serviceConfig = {
-      Type      = "oneshot";
-      ExecStart = "${flatpakUpdate}/bin/nixos-flatpak-update --user";
+      Type       = "oneshot";
+      ExecStart  = "${flatpakUpdate}/bin/nixos-flatpak-update --user";
+      Restart    = "on-failure";
+      RestartSec = "2min";
     };
   };
 
@@ -207,9 +213,14 @@ in
     description = "Update installed Flatpak apps and runtimes (system scope)";
     after       = [ "network-online.target" ];
     wants       = [ "network-online.target" ];
+    # Same retry as the user service above.
+    startLimitIntervalSec = 3600;
+    startLimitBurst       = 5;
     serviceConfig = {
-      Type      = "oneshot";
-      ExecStart = "${flatpakUpdate}/bin/nixos-flatpak-update --system";
+      Type       = "oneshot";
+      ExecStart  = "${flatpakUpdate}/bin/nixos-flatpak-update --system";
+      Restart    = "on-failure";
+      RestartSec = "2min";
     };
   };
 
