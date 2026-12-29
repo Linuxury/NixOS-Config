@@ -32,7 +32,7 @@
 # Drop an app from here once it lands in nixpkgs.
 let
   apps = {
-    photocraft  = { version = "0.24.6"; hash = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk="; description = "Image editor"; };
+    photocraft  = { version = "0.25.0"; hash = "sha256-P6L9K9YbntdwOyp/q/f+N009vyMYOI/PMGBdB2OSA4w="; description = "Image editor"; };
     pdfcraft    = { version = "0.23.2"; hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4="; description = "PDF workbench"; };
     lightcraft  = { version = "0.24.0"; hash = "sha256-01AVS4DZ8osD8/ffPT0lLEJaWTQAX87iOu1tFglzn4c="; description = "Photo library and raw developer"; };
     vectorcraft = { version = "0.27.0"; hash = "sha256-HRvqo2+3AcUDorSXO9nZpALzVXeba2iON1WoSDouGPc="; description = "Vector illustration"; };
