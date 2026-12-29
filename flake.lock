@@ -660,11 +660,11 @@
     "zsh": {
       "flake": false,
       "locked": {
-        "lastModified": 1797369757,
-        "narHash": "sha256-5jM/r9WGAe+ZfFnCm0MKeBMImZRMAPbDwLYRzVc4Mso=",
+        "lastModified": 1798568735,
+        "narHash": "sha256-r+WOtIbPVooCihux+cGHk80UKmR8GgMlLV+2vQiaOLw=",
         "owner": "Linuxury",
         "repo": "ZSH",
-        "rev": "5fbd23a20864b11477d573b5d66a07d6de1aacde",
+        "rev": "bcaf6c0bec3516078094f491d337cd589cb92600",
         "type": "github"
       },
       "original": {
