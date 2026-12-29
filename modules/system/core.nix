@@ -325,7 +325,9 @@
   # causing fastfetch and terminal apps to render colored emoji boxes
   # instead of the actual icon glyphs.
   # =========================================================================
-  fonts.packages = lib.filter lib.isDerivation (builtins.attrValues pkgs.nerd-fonts);
+  # Aliases off: attrValues would also evaluate renamed families and warn.
+  fonts.packages = lib.filter lib.isDerivation (builtins.attrValues
+    (pkgs.nerd-fonts.override { config = pkgs.config // { allowAliases = false; }; }));
 
   # =========================================================================
   # BASE PACKAGES
