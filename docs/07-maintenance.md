@@ -55,6 +55,7 @@ These files in the config repo are updated by `nru`. A previous-lock restore and
 - `pkgs/claude-desktop/package.nix`
 - `hosts/Media-Server/plex.json`
 - `modules/services/zennotes/zennotes.json`
+- `pkgs/mailcraft/mailcraft.json`
 - `modules/development/editors/vscodium/extensions.json`
 
 The lock writer commits changed pinned files with the message `flake: update inputs (<date>)` and pushes.
@@ -96,22 +97,25 @@ Options (`services.nixos-auto-update.*`):
 
 | Option | Default | Meaning |
 |---|---|---|
-| `enable` | `true` | Run the unattended timer and session-start service. Manual runs are unaffected |
+| `enable` | `true` | Run the weekly timer and the login-time update. Manual runs are unaffected |
 | `primaryUser` | `linuxury` | The user who owns the machine. Notification and vault writes and the mail secrets are scoped to this user. Set to `babylinux` on Ryzen5800x and `alex` on Alex-Desktop |
 | `isPrimary` | `false` | This host owns the nixpkgs update cycle. Set only on Ryzen5900x |
 | `nixosConfigPath` | `/home/linuxury/nixos-config` | Local repo, used only when `isPrimary` is true |
-| `schedule` | `*-*-* 03:00` | `OnCalendar` of the timer |
+| `schedule` | `Sun 03:00` | `OnCalendar` of the weekly timer |
+| `notifyBeforeUpdate` | `true` | Show a notification 5 minutes before a login-time update starts. The 5-minute wait happens either way |
 
-Per-host schedules are staggered so hosts do not all fetch at once: Media-Server 02:30, MinisForum 02:00, Radxa-X4 04:00, ThinkPad 03:30, Alex-Desktop 04:30. Others use the default.
+The timers run on Sundays, staggered so hosts do not all fetch at once: MinisForum 02:00, Media-Server 02:30, ThinkPad 03:30, Radxa-X4 04:00, Alex-Desktop 04:30. Ryzen5800x uses the default.
 
 ### Two tiers
 
 | Tier | Hosts | Behaviour |
 |---|---|---|
 | Primary | Ryzen5900x | No timer. Updates on demand, through `nru` or `nixos-auto-update [--force]`: pull, `nix flake update`, rebuild from the local repo, commit and push `flake.lock`, then notify |
-| Non-primary | all others with auto-update | A timer (`system.autoUpgrade`) rebuilds from `github:linuxury/nixos-config` with a random delay of up to 45 minutes and no reboot. A user service also runs at graphical session start: it compares the GitHub HEAD with the last built revision and skips if they match and the last build is under 30 days old |
+| Non-primary | all others with auto-update | A weekly timer (`system.autoUpgrade`) rebuilds from `github:linuxury/nixos-config` with a random delay of up to 45 minutes and no reboot. Graphical hosts also check 40 minutes after login (see below) |
 
-The timer service skips itself in the first 20 minutes after boot, to avoid racing an interactive `nru`. `nixos-auto-update` writes `/etc/nixos-last-update-time` and `/etc/nixos-last-update-rev`.
+The login-time update compares the GitHub HEAD with the last built revision. It skips quietly if they match and the last build is under 30 days old. Otherwise it shows a notification, waits 5 minutes, then rebuilds. Run `nru` during the wait to do it yourself: `nru` cancels the background update, or follows it if the rebuild has already started.
+
+The weekly timer skips itself in the first 20 minutes after boot, to avoid racing an interactive `nru`. `nixos-auto-update` writes `/etc/nixos-last-update-time` and `/etc/nixos-last-update-rev`.
 
 ### Notifications and logs
 
@@ -173,6 +177,7 @@ Run from the repo root. Each rewrites its own pin file; commit and run `nru` you
 |---|---|
 | `scripts/plex-bump [public]` | Updates the Plex version pinned in `hosts/Media-Server/plex.json`. Default is the Plex Pass beta channel, which needs a Plex token; `public` uses the public channel |
 | `scripts/mailcraft-bump` | Pins the newest MailCraft release in `pkgs/mailcraft/mailcraft.json`, taking the hash from the release's `SHA256SUMS.txt` |
+| `scripts/nowted-bump` | Pins the newest Nowted release in `pkgs/nowted/package.nix`. `nru` does not run this one |
 | `scripts/zennotes-bump` | Pins the newest ZenNotes image tag from Docker Hub in `modules/services/zennotes/zennotes.json` |
 | `scripts/vscodium-ext-bump` | Bumps the Open VSX extensions in `modules/development/editors/vscodium/extensions.json`. Entries with a `hold` reason are skipped |
 | `scripts/host-specs.sh` | Writes `hosts/<this host>/specs.nix` (CPU threads and RAM), which `modules/system/build-capacity.nix` uses to set `max-jobs` and `cores`. Run once per machine, commit the result, and re-run if the hardware changes. A host without `specs.nix` gets the lowest tier (1 job, 2 cores) |

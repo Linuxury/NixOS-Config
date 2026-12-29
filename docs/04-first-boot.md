@@ -137,7 +137,13 @@ sudo smbpasswd -a babylinux
 
 ### Change the qBittorrent login
 
-qBittorrent runs inside the WireGuard namespace (`modules/services/vpn-qbittorrent.nix`). Open `http://10.200.200.2:8080` from a machine that can reach it, log in with the default `admin` / `adminadmin`, and change the password in Settings.
+qBittorrent runs inside the WireGuard namespace (`modules/services/vpn-qbittorrent.nix`). Until you set a password, it makes a new temporary one at every start. Read it from the journal:
+
+```bash
+sudo journalctl -u qbittorrent-vpn | grep -i password
+```
+
+Open `http://Radxa-X4:8080`, log in as `admin` with that password, and set your own in Settings.
 
 ## MinisForum
 

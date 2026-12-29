@@ -22,7 +22,7 @@ Problems that match the current setup, grouped by area. Secrets problems are als
 | `nru` stops after a failure | Pick from its menu: `r` retry, `f` fix hash, `p` previous lock, `l` full log, `g` collect garbage (offered when the disk is full) |
 | The Nix store is full | `ngc` (garbage collect, older than 30 days) or `nru` and `g`. Then `sudo nix-store --optimise` |
 | `checkLinkTargets` fails: a file Home Manager wants already exists | The error names it. Move it aside (`mv <file> <file>.bak`) and rebuild |
-| `checkLinkTargets` fails for `~/.config/gtk-4.0/gtk.css` on a COSMIC host | COSMIC apps rewrite that file on launch. A pre-activation step removes it; if it still fails, `rm -f ~/.config/gtk-4.0/gtk.css` and rebuild |
+| `checkLinkTargets` fails for `~/.config/gtk-4.0/gtk.css` on Ryzen5900x | COSMIC apps rewrite that file on launch. `gtk.nix` removes it before linking; if it still fails, `rm -f ~/.config/gtk-4.0/gtk.css` and rebuild. COSMIC and KDE hosts do not manage this file |
 | A rebuild changed something and you want it back | `nrr` switches to the previous generation. `nrt` tries a change without adding a boot entry |
 
 ## Secrets

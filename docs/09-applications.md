@@ -6,8 +6,8 @@ What is installed, and where it comes from. A host gets an application when its 
 
 | Host | Browsers | Fluxer | Craft apps | Other graphical apps |
 |---|---|---|---|---|
-| ThinkPad | Firefox | yes | all suites except `ai` | Thunderbird, ZenNotes, Claude Desktop, MailCraft, KDE Connect |
-| Ryzen5900x | Firefox | yes | all suites except `ai` | Thunderbird, ZenNotes, Claude Desktop, MailCraft, KDE Connect |
+| ThinkPad | Firefox | yes | all suites except `ai` | ZenNotes, Nowted, Claude Desktop, MailCraft, KDE Connect |
+| Ryzen5900x | Firefox | yes | all suites except `ai` | ZenNotes, Nowted, Winc, Claude Desktop, MailCraft, KDE Connect |
 | Ryzen5800x | Firefox, Helium | yes | all suites except `ai` | ZenNotes, KDE Connect |
 | Asus-A15 | Firefox, Helium | yes | `office`, `photo`, `graphics`, `3d` | KDE Connect |
 | Alex-Desktop | Firefox | yes | none | none |
@@ -17,11 +17,11 @@ Servers import none of these. Hytale is enabled per user, not per host (see belo
 
 | Host | Development modules |
 |---|---|
-| Ryzen5900x | AI tools (Claude Code, OpenCode, Goose), Neovim, VSCodium, VS Code, Zed, Python, Rust |
-| ThinkPad | AI tools (Claude Code, OpenCode), Zed, Python |
-| Ryzen5800x | AI tools (Claude Code, OpenCode), Zed |
+| Ryzen5900x | AI tools (Claude Code, OpenCode, Goose), Helix, VS Code, Python, Rust |
+| ThinkPad | AI tools (Claude Code, OpenCode), Helix, VS Code, Python |
+| Ryzen5800x | AI tools (Claude Code, OpenCode), Helix, VS Code |
 | Media-Server, MinisForum, Radxa-X4 | AI tools base and Claude Code |
-| Asus-A15, Alex-Desktop, Alex-Laptop | none |
+| Asus-A15, Alex-Desktop, Alex-Laptop | Helix, VS Code |
 
 ## Graphical base
 
@@ -29,11 +29,11 @@ Servers import none of these. Hytale is enabled per user, not per host (see belo
 
 - Flatpak, the Flathub remote and the update timers (see Flatpak below).
 - GVfs for browsing network shares, plus `samba` client tools.
-- Packages: Kitty (primary terminal), Showtime (video), Gapless (music), Loupe (images), Papers (documents), Neovim (fallback editor), Mission Center (system monitor), `wl-clipboard`, `xdg-utils`, `eza` and `tuios`.
-- Default applications through Home Manager: Nautilus for folders, Loupe for images, Showtime for video, Gapless for audio, Papers for PDF and e-books, Neovim in Kitty for text files.
+- Packages: Kitty (primary terminal), Showtime (video), Gapless (music), mpv (command-line player), Loupe (images), Papers (documents), Mission Center (system monitor), `wl-clipboard`, `xdg-utils`, `eza` and `tuios`.
+- Default applications through Home Manager: Nautilus for folders, Loupe for images, Showtime for video, Gapless for audio, Papers for PDF and e-books. Text files open in Helix, set by `helix.nix`.
 - Shared keybinds (`keybinds.nix`), login avatars from the `assets` input (`user-avatars.nix`), a fast-fail check for the Torrents CIFS automount (`torrents-precheck.nix`) and the inactive Affinity module (`affinity.nix`, see below).
 
-Not imported by it, so chosen per host: Firefox, Helium, Fluxer, OpenRGB, KDE Connect, Lemokey/Keychron, Zen browser, Zed and LM Studio.
+Not imported by it, so chosen per host: Firefox, Helium, Fluxer, OpenRGB, KDE Connect, Lemokey/Keychron, Zen browser, the editors and LM Studio.
 
 ## Browsers
 
@@ -97,13 +97,9 @@ On hosts that also import `claude-desktop.nix`, each installed app's `<app>-cli 
 
 ## MailCraft
 
-`mailcraft.nix` installs MailCraft, a mail, calendar, contacts and tasks client that supports Microsoft accounts. `pkgs/mailcraft` builds it from the upstream release. The version and hash are in `mailcraft.json`, bumped by `scripts/mailcraft-bump`. Imported by ThinkPad and Ryzen5900x.
+`mailcraft.nix` installs MailCraft, a mail, calendar, contacts and tasks client that supports Microsoft accounts. `pkgs/mailcraft` builds it from the upstream release. The version and hash are in `mailcraft.json`, bumped by `scripts/mailcraft-bump`. It is the default app for mail links, `.eml`, `.mbox`, calendar and contact files. Imported by ThinkPad and Ryzen5900x.
 
 Its accent follows the wallpaper on both hosts (`mailcraft-accent`, driven by Noctalia on Ryzen5900x and matugen on ThinkPad). A running window is recoloured over an agents-only control port (127.0.0.1:7991); a closed one picks the colour up at next start.
-
-## Thunderbird
-
-`thunderbird.nix` installs Thunderbird and makes it the default handler for mail, calendar, contacts, feeds and news. It is imported by ThinkPad and Ryzen5900x, and the defaults exist only where it is installed.
 
 ## Claude Desktop
 
@@ -113,16 +109,22 @@ Its accent follows the wallpaper on both hosts (`mailcraft-accent`, driven by No
 
 `app-zennotes.nix` installs `zennotes-desktop`, a keyboard-first Markdown notes app. Connect it with Settings, Connect to Remote Vault, `http://Media-Server:7879`, and the token from the `zennotes-auth-token` secret. The server is described in [08-servers.md](08-servers.md). Imported by ThinkPad, Ryzen5900x and Ryzen5800x.
 
+## Nowted
+
+`app-nowted.nix` installs the Nowted notes app from the upstream AppImage (`pkgs/nowted`). Update it with `scripts/nowted-bump`; `nru` does not. Imported by ThinkPad and Ryzen5900x.
+
+## Winc
+
+`app-winc.nix` installs Winc, a lightweight code editor, from the upstream AppImage (`pkgs/winc`). Update the version and hash in `package.nix` by hand. Imported by Ryzen5900x.
+
 ## Editors and development tools
 
 All under `modules/development/`, imported per host.
 
 | Module | What it does |
 |---|---|
-| `editors/neovim/neovim.nix` | Neovim for linuxury through Home Manager (`neovim-hm.nix`) |
-| `editors/vscodium/vscodium.nix` | VSCodium for linuxury. Extensions are pinned in `extensions.json` and bumped by `scripts/vscodium-ext-bump` |
-| `editors/vscode/vscode.nix` | VS Code (Microsoft build) with the same base settings. The flow-icons licence key comes from a secret |
-| `editors/zed.nix` | Zed, with the `iteracompute-api-key` secret and `nixd` |
+| `editors/helix.nix` | Language servers for Helix and a "Helix" desktop entry that opens text files in Kitty. The `helix` package and `EDITOR=hx` come from `core.nix`, so every host has them. linuxury's config is linked from `~/dotfiles` |
+| `editors/vscode/vscode.nix` | VS Code (Microsoft build) with settings for every user on the host, and `VISUAL="code --wait"`. The flow-icons licence key comes from a secret. `vscode.colorTheme` sets the theme per host |
 | `languages/python.nix` | Python environment with common development packages |
 | `languages/rust.nix` | `rustup`; run `rustup default stable` after the first rebuild |
 | `ai-tools/ai-tools.nix` | Base for the AI tools: `nix-ld`, `uv`, `ffmpeg`, the `iteracompute-api-key` secret |
@@ -130,9 +132,11 @@ All under `modules/development/`, imported per host.
 | `ai-tools/opencode.nix` | OpenCode, a terminal coding agent |
 | `ai-tools/goose.nix` | Goose, driving Claude Code through an adapter. Built from the pinned `nixpkgs-goose` input |
 
-Kitty is the primary terminal and Neovim the primary editor. Ryzen5900x uses Luciole (`modules/system/graphical/luciole.nix`) as its default file manager and file picker (the only file manager installed there).
+Kitty is the primary terminal and Helix the default terminal editor. Ryzen5900x uses Luciole (`modules/system/graphical/luciole.nix`) as its default file manager and file picker (the only file manager installed there).
 
-Modules that exist but no host imports: `ai-tools/local-llm.nix` (Ollama on demand), `ai-tools/lm-studio.nix`.
+babylinux also has VSCodium as a plain package, set in `babylinux-home.nix`.
+
+Modules that exist but no host imports: `editors/neovim/`, `editors/vscodium/`, `editors/zed.nix`, `ai-tools/local-llm.nix` (Ollama on demand), `ai-tools/lm-studio.nix`, and `thunderbird.nix` in `modules/system/graphical/` (MailCraft replaced it).
 
 ## Flatpak
 

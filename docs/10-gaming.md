@@ -64,11 +64,13 @@ Every user on a gaming host gets the same three links. Faugus and other launcher
 
 ### Pinned versions
 
-| Build | Pinned release | Upstream |
+The current versions are the `*Tag` lines in `modules/gaming/gaming.nix`:
+
+| Build | Line | Upstream |
 |---|---|---|
-| Proton-GE | `GE-Proton11-14` | github.com/GloriousEggroll/proton-ge-custom |
-| Proton-CachyOS | `cachyos-11.0-20261015-slr` | github.com/CachyOS/proton-cachyos |
-| Proton-Wineland | `wineland-11.0-20261119` | github.com/nanomatters/proton-salkim (the only source of prebuilt releases) |
+| Proton-GE | `protonGeTag` | github.com/GloriousEggroll/proton-ge-custom |
+| Proton-CachyOS | `protonCachyosTag` | github.com/CachyOS/proton-cachyos |
+| Proton-Wineland | `protonWinelandTag` | github.com/nanomatters/proton-salkim (the only source of prebuilt releases) |
 
 The tag, URL and hash lines in `gaming.nix` carry `proton-*-nru`, `-url` and `-hash` markers. `nru` rewrites those lines when it bumps a release, so keep the markers ([07-maintenance.md](07-maintenance.md)).
 

@@ -29,7 +29,7 @@ This repository is a multi-host NixOS flake. `flake.nix` defines one `nixosConfi
 | `hosts/` | One folder per host |
 | `modules/` | Shared NixOS and Home Manager modules |
 | `pkgs/` | Local packages and overlays |
-| `scripts/` | Update helpers (`host-specs.sh`, `plex-bump`, `mailcraft-bump`, `zennotes-bump`, `vscodium-ext-bump`) |
+| `scripts/` | Maintenance helpers (`host-specs.sh` and the `*-bump` scripts) and host setup (`add-host`, `install-host`) |
 | `secrets/` | agenix-encrypted secrets and `secrets.nix` |
 | `docs/` | This documentation |
 
@@ -40,7 +40,7 @@ This repository is a multi-host NixOS flake. `flake.nix` defines one `nixosConfi
 | `components/` | Desktop parts: bar, launcher, notifications |
 | `compositors/` | Hyprland and Umbriel |
 | `desktops/` | COSMIC, GNOME and KDE Plasma |
-| `development/` | AI tools, editors (Neovim, VS Code, VSCodium, Zed), languages (Python, Rust) |
+| `development/` | AI tools, editors (Helix and VS Code in use; Neovim, VSCodium and Zed available), languages (Python, Rust) |
 | `gaming/` | Gaming stack, controller support, dmemcg-booster |
 | `greeters/` | Login screens (Noctalia greeter, SDDM) |
 | `hardware/` | GPU drivers, OpenRGB, peripherals |

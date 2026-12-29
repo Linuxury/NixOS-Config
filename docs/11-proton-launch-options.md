@@ -6,14 +6,14 @@ An option missing from a build's list may still be read by that build's Wine, DX
 
 ## Builds and versions
 
-| Build | Version in this repo | Script read for this doc |
+| Build | Version checked | Script read for this doc |
 |---|---|---|
 | Valve Proton | Proton Experimental as installed by Steam. Steam updates it | `steamapps/common/Proton - Experimental/proton` |
-| Proton-GE | `GE-Proton11-14` | `proton`, `utilities.py` in the Nix store copy |
-| Proton-CachyOS | `cachyos-11.0-20261015-slr` | `proton`, `utilities.py` |
-| Proton-Wineland | `wineland-11.0-20261119` | `proton`, `proton_config.py`, `mesa.py`, `vulkan_layers.py`, `utilities.py`, `config.sample.ini` |
+| Proton-GE | `GE-Proton11-20` | `proton`, `utilities.py` in the Nix store copy |
+| Proton-CachyOS | `cachyos-11.0-20261204-slr` | `proton`, `utilities.py` |
+| Proton-Wineland | `wineland-11.0-20261226` | `proton`, `proton_config.py`, `mesa.py`, `vulkan_layers.py`, `utilities.py`, `config.sample.ini` |
 
-The three bundled versions are pinned in `modules/gaming/gaming.nix` and bumped by `nru`. When a version changes, an option can appear or vanish. Check the script of the installed build.
+For the three bundled builds, the option names were checked against these versions. Most descriptions were written from an earlier release of the same build. The installed versions are pinned in `modules/gaming/gaming.nix` and bumped by `nru`, so they can be newer than this table. When a version changes, an option can appear or vanish: check the script of the installed build.
 
 ## How to set options
 
@@ -158,6 +158,7 @@ Reads everything in "Options all four builds read", plus the options below. Each
 | `PROTON_FORCE_HDR=1` | `forcehdr` | `DXVK_HDR=1` and `WAYLANDDRV_FORCE_HDR=1` |
 | `DISABLE_WINE_HDR_COLORSPACE_LAYER=1` | | Turn off the HDR colorspace layer. On the Wayland path it is on by default: Wine passes HDR swapchains through to the driver while the Steam overlay and MangoHud still see the real HDR colorspace, so they draw with correct colours |
 | `PROTON_NO_WM_DECORATION=1` | `nowmdecoration` | No window-manager decoration (`WAYLANDDRV_SSD=0`, `WINE_NO_WM_DECORATION=1`) |
+| `PROTON_WAYLAND_GL_OVERLAY_WINDOW=1` | | For OpenGL games on Wayland: show the Steam overlay in its own window above the game. Steam screenshots do not include it. Not used for umu launches |
 | `WINE_DISABLE_FULLSCREEN_HACK`, `WINE_USE_EGL`, `WINE_NO_WM_DECORATION` | | Set by the Wayland path. The script reads them |
 | (keyword only) | `noopwrx11` | Turns off Vulkan OPWR when not on Wayland |
 | `DXVK_HDR`, `DXVK_NO_HDR` | | Set by the HDR options above |
@@ -196,6 +197,8 @@ The working HDR line is under "Best launch option and why" at the end of this se
 |---|---|---|
 | `PROTON_NO_D8VK=1` | `nod8vk` | d3d8 uses DXVK by default (unless wined3d is on). This turns that off. `PROTON_DXVK_D3D8` / `dxvkd3d8` from the shared table are still read but no longer needed |
 | `PROTON_NO_D7VK=1` | `nod7vk` | 32-bit ddraw (D3D7, 6, 5, 3) uses D7VK by default (unless wined3d is on). This turns that off. `PROTON_USE_D7VK` is no longer needed |
+| `PROTON_USE_CNC_DDRAW=1` | `cncddraw` | Use cnc-ddraw for ddraw instead of D7VK |
+| `PROTON_DOSBOX_WINDOWED=1` | | Keep DOSBox games in a window. The script otherwise starts them with `-fullscreen` |
 
 #### Audio
 
@@ -238,7 +241,7 @@ The shared options `PROTON_LOG`, `WINEDEBUG` and `PROTON_REMOTE_DEBUG_CMD` apply
 
 #### Set automatically for some games
 
-The script sets these for certain app IDs: `PROTON_DEATH_STRANDING_CONTROLLER_EFFECTS`, `PROTON_DEATH_STRANDING_FORCE_ENVIRONMENT_EFFECTS`, `PROTON_ENABLE_MHWILDS_USB_AUDIO`, `PROTON_SONY_DUALSENSE_AS_DUALSHOCK4`, `PROTON_SONY_DUALSHOCK4_V2_AS_V1`, `PROTON_XINPUT_PERSISTENT_PLAYER1`, `PROTON_SONY_AUTO_XINPUT`, `PROTON_SONY_DUALSENSE_EDGE_AS_DUALSENSE` (Diablo IV, so the game recognizes a DualSense Edge), `PROTON_NATIVE_AGS` (Darktide on AMD-only systems), `WINE_IGNORE_STARTUP_SHOW_WINDOW`, `WINE_DISABLE_EXE_ASLR`, `PROTON_PIPEWIRE_ALSA_PLUGIN`. Setting them by hand is not needed.
+The script sets these for certain app IDs: `PROTON_DEATH_STRANDING_CONTROLLER_EFFECTS`, `PROTON_DEATH_STRANDING_FORCE_ENVIRONMENT_EFFECTS`, `PROTON_ENABLE_MHWILDS_USB_AUDIO`, `PROTON_SONY_DUALSENSE_AS_DUALSHOCK4`, `PROTON_SONY_DUALSHOCK4_V2_AS_V1`, `PROTON_XINPUT_PERSISTENT_PLAYER1`, `PROTON_SONY_AUTO_XINPUT`, `PROTON_SONY_DUALSENSE_EDGE_AS_DUALSENSE` (Diablo IV, so the game recognizes a DualSense Edge), `PROTON_NATIVE_AGS` (Darktide on AMD-only systems), `PROTON_STEAM_INPUT_XBOX_PROMPTS` (Rune Factory 5), `PROTON_SONY_WINDOWS_DEVICE_NAMES`, `WINE_IGNORE_STARTUP_SHOW_WINDOW`, `WINE_DISABLE_EXE_ASLR`, `PROTON_PIPEWIRE_ALSA_PLUGIN`. Setting them by hand is not needed.
 
 ### Best launch option and why
 
@@ -249,7 +252,7 @@ PROTON_ADD_CONFIG=fsr4,wow64,hdr,wayland gamemoderun %command%
 ```
 
 - `fsr4` swaps the game's FSR DLL for FSR4. It also sets `FSR4_UPGRADE=1`, so FSR4 runs even on GPUs where it is not on by default.
-- The verified line also had `fsr4rdna3`. No script in GE 11-12 or 11-14 reads that keyword, so GE dropped it without an error. Removing it changes nothing.
+- The verified line also had `fsr4rdna3`. No script in GE 11-12, 11-14 or 11-20 reads that keyword, so GE dropped it without an error. Removing it changes nothing.
 - `wow64` runs the prefix as WoW64, with no separate 32-bit Wine. If an old 32-bit game fails to start, remove it.
 - `hdr` only sets `DXVK_HDR=1`. It does not turn on Wayland, so `wayland` has to be there too, because HDR needs the native Wayland driver.
 - The compositor must advertise HDR as well: set `hdr = "auto"` on the output in Umbriel's `outputs.toml`. With `off`, the game's HDR checkbox stays greyed out whatever the launch options say.
@@ -265,7 +268,7 @@ CachyOS's performance-tuned Proton. Without any launch options it already turns 
 
 ### Launch options
 
-Reads everything in "Options all four builds read", plus the options below. Checked against `cachyos-11.0-20261015-slr`.
+Reads everything in "Options all four builds read", plus the options below. Checked against `cachyos-11.0-20261204-slr`.
 
 How CachyOS reads `PROTON_ADD_CONFIG`:
 
@@ -305,7 +308,6 @@ Defaults the script turns on:
 | `PROTON_USE_OPTISCALER=1` | `optiscaler` | Use OptiScaler. It also enables the `dlss`, `xess`, `fsr4` and `ffx3` upgrades |
 | `PROTON_OPTISCALER_CONFIG=<Section.option=value;...>` | | Write values into `OptiScaler.ini`. Unknown options are logged and skipped |
 | `PROTON_OPTISCALER_NAME=<dll>` | | DLL name OptiScaler loads as (default `dxgi.dll`) |
-| `PROTON_OPTISCALER_STREAMLINE=<1\|version>` | | Also install a newer Streamline with OptiScaler |
 | `PROTON_FRAME_RATE=<fps>` | | Frame-rate cap. Written to `DXVK_CONFIG` as `dxgi.maxFrameRate` and `d3d9.maxFrameRate`. `DXVK_FRAME_RATE` and `VKD3D_FRAME_RATE` do the same and win if set |
 | `PROTON_NATIVE_AGS=1` | `nativeags` | Native AMD AGS DLLs |
 | `ENABLE_VKBASALT=1` | `vkbasalt` | Bundled vkBasalt layer |
@@ -325,6 +327,7 @@ Defaults the script turns on:
 | Option | Keyword | What it does |
 |---|---|---|
 | `PROTON_USE_PIPEWIRE=1` | `pipewire` | PipeWire audio driver. Otherwise `WINE_AUDIO_DRIVER` defaults to `pulse,alsa` |
+| `PROTON_SPATIAL_SOUND=1` | `spatialsound` | Allow spatial sound. Off by default (`WINE_SPATIAL_SOUND=0`) |
 | `PROTON_ENABLE_MEDIACONV=1` | `mediaconv` | Turns on `PROTON_VIDEO_CONVERT`, `PROTON_AUDIO_CONVERT`, `PROTON_AUDIO_CONVERT_BIN` and `PROTON_DEMUX` |
 | `PROTON_NATIVE_STEAM=1` | `nativesteam` | Use the native Steam client (drops the `steam.exe` override, sets `PROTON_DISABLE_LSTEAMCLIENT`) |
 
@@ -373,7 +376,7 @@ A CachyOS-based Proton focused on Wayland. Native Wayland is on by default, and 
 
 ### Launch options
 
-Reads everything in "Options all four builds read", plus the options below. Checked against `wineland-11.0-20261119`.
+Reads everything in "Options all four builds read", plus the options below. Checked against `wineland-11.0-20261226`.
 
 - Native Wayland is on by default: the script runs `setdefault("PROTON_ENABLE_WAYLAND", "1")`. Turn it off with `PROTON_ENABLE_WAYLAND=0`.
 - Every `PROTON_ADD_CONFIG` keyword goes into the compat config, as in CachyOS. Only `wow64` and `optiscaler` also set their variable or take a value.
@@ -494,6 +497,8 @@ PROTON_UPSCALER_UPGRADE=1 PROTON_UPSCALER_INFO=1 gamemoderun %command%
 
 ## What was left out
 
+- `PROTON_DISCORD_BRIDGE` (GE and Wineland): the scripts only write it to the log. The bundled `steam.exe` reads it, and its values are not documented there.
+- `PROTON_VR_RUNTIME`, `PROTON_USE_EXTERNAL_VR`, `PROTON_BUILD_NAME` and `PROTON_MEDIA_FORCE_GST`: VR and internal values that the scripts mostly set themselves.
 - Variables that only pass through to Wine or DXVK without the script acting on them are noted as such where they appear in a table.
 - Per-game workarounds that the script sets for specific Steam app IDs are not listed, except in the GE section.
 - The option lists read `proton` and the top-level `*.py` files. Wineland's `upscalers/` folder was read separately, which is why `PROTON_UPSCALER_UPGRADE` and the `WINE_*_PROVIDER` names appear only in the Wineland section.

@@ -38,6 +38,7 @@ These have `flake = false`. They are fetched as source trees and read at build t
 | `upstream-skills` | Agent skill library (`github:sickn33/agentic-awesome-skills`), wired up in `modules/development/ai-tools/claude.nix` |
 | `impeccable` | Design vocabulary skill (`github:pbakaus/impeccable`) |
 | `claude-code-playground` | Claude Code plugin marketplace (`github:anthropics/claude-code-playground`) |
+| `noctalia-community-templates` | Noctalia's app colour templates. The VS Code one feeds matugen on COSMIC hosts ([13-theming.md](13-theming.md)) |
 
 Update one input with `nix flake update <name>`, all of them with `nix flake update`. `nru` does the update for you, see [07-maintenance.md](07-maintenance.md).
 
@@ -97,7 +98,7 @@ nix build -L .#checks.x86_64-linux.uid-migrate
 
 `mkHost` adds two overlays to every host:
 
-- Local packages built with `callPackage`: `ponytrail`, `ant-dark-kde`, `breeze-chameleon-dark-icons`, `breezex-cursors`.
+- Local packages built with `callPackage`: `ponytrail`, `ant-dark-kde`, `breeze-chameleon-dark-icons`, `system76-constellations`, `breezex-cursors`. The same overlay turns off a failing metadata check in `pywalfox-native` and `sc-controller`.
 - Hash fixes from `pkgs/hash-fixes.nix`. Each entry overrides one stale dependency hash (`pnpmDeps`, `npmDeps`, `cargoDeps`, `goModules`). `nru` adds and removes entries; see [07-maintenance.md](07-maintenance.md). The file is `{ }` when no fix is needed.
 
 Other packages are added by the module that uses them, so a host that does not import the module never builds the package.
@@ -108,9 +109,12 @@ Other packages are added by the module that uses them, so a host that does not i
 | `ant-dark-kde` | Ant-Dark KDE theme (Aurorae, Plasma theme, colour scheme, Kvantum style) | `flake.nix` |
 | `breeze-chameleon-dark-icons` | Icon theme with adaptive folder colours for KDE Plasma | `flake.nix` |
 | `breezex-cursors` | BreezeX cursor theme, a Breeze variant with larger sizes | `flake.nix` |
+| `system76-constellations` | Theme bundles for COSMIC | `flake.nix` |
 | `claude-desktop` | Claude Desktop for Linux, built from Anthropic's `.deb` | `modules/system/graphical/claude-desktop.nix` |
 | `craft-apps` | The Craft application suites, built from upstream release tarballs | `modules/system/graphical/craft-apps.nix` |
 | `mailcraft` | Desktop mail, calendar, contacts and tasks client. Version and hash in `mailcraft.json` | `modules/system/graphical/mailcraft.nix` |
+| `nowted` | Nowted notes app, from the upstream AppImage | `modules/system/graphical/app-nowted.nix` |
+| `winc` | Winc code editor, from the upstream AppImage | `modules/system/graphical/app-winc.nix` |
 | `proton-ge-custom` | GloriousEggroll's Proton build for Steam | `modules/gaming/gaming.nix` |
 | `proton-cachyos` | CachyOS Proton build (nixpkgs has none) | `modules/gaming/gaming.nix` |
 | `proton-wineland` | Proton Wineland, a CachyOS-based Proton with Wayland improvements | `modules/gaming/gaming.nix` |
@@ -139,7 +143,7 @@ Some modules also have options. The ones a host sets:
 |---|---|---|
 | `hardware.gpu` | `modules/hardware/drivers.nix` | `"amd"`, `"intel"` or `"nvidia-hybrid"`. No default: every host must set it, or evaluation fails |
 | `hardware.openrgb.enable`, `hardware.lemokey-keychron.enable` | imported by `mkHost` | Turn on RGB lighting control or Lemokey/Keychron keyboard tools |
-| `services.nixos-auto-update.*` | `modules/services/auto-update/auto-update.nix` | `enable`, `primaryUser`, `isPrimary`, `nixosConfigPath`, `schedule` |
+| `services.nixos-auto-update.*` | `modules/services/auto-update/auto-update.nix` | `enable`, `primaryUser`, `isPrimary`, `nixosConfigPath`, `schedule`, `notifyBeforeUpdate` |
 | `services.vpn-qbittorrent.*` | `modules/services/vpn-qbittorrent.nix` | `enable`, `user`, `failoverServers`, `watchedFolder` and more |
 | `craftApps.suites` | `modules/system/graphical/craft-apps.nix` | Which Craft app suites to install |
 | `programs.affinity.enable` | `modules/system/graphical/affinity.nix` | Affinity v3 through Wine |
@@ -160,7 +164,7 @@ Home Manager modules are imported at the top of the user's home file. For exampl
 programs.hytale.enable = true;
 ```
 
-The home file receives `wallpaperDir` and `hypridleProfile` from `extraSpecialArgs`. Some modules inject Home Manager config for linuxury from the system side, for example `modules/development/editors/neovim/neovim.nix` through `home-manager.users.linuxury.imports`.
+The home file receives `wallpaperDir` and `hypridleProfile` from `extraSpecialArgs`. Some system modules add Home Manager config for every user on the host, for example `modules/development/editors/helix.nix` through `home-manager.sharedModules`.
 
 Other per-user modules sit next to the home file:
 
