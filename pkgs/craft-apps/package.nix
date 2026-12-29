@@ -41,7 +41,7 @@ let
     designcraft = { version = "0.23.0"; hash = "sha256-Vx+6rEd8q6+PTWWpoD4A0U/TVdusy9VBB8nFbe1PXBQ="; description = "Page layout and publishing"; };
     wordcraft   = { version = "0.22.0"; hash = "sha256-ROYZwQk5rzjclLEKUJLz1CeJmx2vrWEZpbgq6oANYpM="; description = "Word processor"; };
     gridcraft   = { version = "0.20.0"; hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU="; description = "Spreadsheet"; };
-    deckcraft   = { version = "0.21.0"; hash = "sha256-3Ihtn65ghZZ7FyLIOygBo7xr0WIs2Dqo4/SF9Ix44m4="; description = "Presentations"; };
+    deckcraft   = { version = "0.21.0"; hash = "sha256-0qFoeJLWFKoi5ye5uQ1FnOVj/CcJx6P0dGLPcOFkpl4="; description = "Presentations"; };
     soundcraft  = { version = "0.21.0"; hash = "sha256-hlwAQwX4cE/FVouUoo229s5cKAmgo840oC9iwH/az5g="; description = "Digital audio workstation"; };
     cadcraft    = { version = "0.22.1"; hash = "sha256-WRofgEHDFCyr0lhJ4ncYI7qUkLb2pIWxjrhZXlw2zSs="; description = "CAD and drafting"; };
     figcraft    = { version = "0.21.0"; hash = "sha256-ie/h7jz90duZr+MZQoBFBBUJod7B5krdzdPgZmLlZ7c="; description = "Interface design and prototyping"; };
@@ -49,7 +49,7 @@ let
     stencilcraft = { version = "0.1.1"; hash = "sha256-SqmU+Ndn8mIbUANdEo+tnUJLAJRbFZHiEyE2RB1gTTY="; libs = [ dbus ]; description = "Cutting prep tool (early development)"; };
     texturecraft = { version = "0.7.4"; hash = "sha256-enx7/bWs1DK/mO+AWblYcA5apfpoYKImrCkCEn9GwzI="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
-    anicraft    = { version = "0.4.0"; hash = "sha256-7g3ljfSsgYi8PE25w7ZSCe7XH5E7DgRIbNLNxwhiWGU="; description = "2D vector animation studio"; };
+    anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
     artcraft    = { version = "0.41.1"; hash = "sha256-FJ+XSOozVTF3wCHhreR6GV+tJbiBEp1BeP5b2SKpTrQ="; tagPrefix = "artcraft-"; tauri = true; description = "AI art and film studio"; };
     craft-anything = { version = "0.7.0"; hash = "sha256-hB6ZZxZt+DQT8DZCw2dxb9Pw8BddWz3IYX1eeVArnfU="; description = "AI clean-room app re-creator (early alpha)"; };
