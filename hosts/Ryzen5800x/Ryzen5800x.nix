@@ -300,12 +300,14 @@
   # programs.affinity.enable = true;  # off: craft-apps (imported above) provides these apps
 
   # ==============================================================
-  # System packages — cifs-utils (SMB mounts), ntfs3g (NTFS tools), remote
+  # System packages — cifs-utils (SMB mounts), ntfs3g (NTFS tools),
+  # smartmontools (drive health), remote
   # support (RustDesk), media (VLC), build output viewer (nom), Zoom.
   # ==============================================================
   environment.systemPackages = with pkgs; [
     cifs-utils
     ntfs3g
+    smartmontools  # Drive health checks (smartctl)
 
     # Remote support
     # ponytail: drop the override once nixpkgs' rustdesk-flutter builds again;
