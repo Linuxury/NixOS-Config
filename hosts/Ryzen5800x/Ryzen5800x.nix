@@ -252,6 +252,21 @@
   ];
 
   # ==============================================================
+  # Games drive ownership — XFS has no uid= mount option, so babylinux must own
+  # the drive root itself. Started by the mount: a missing drive skips it.
+  # ==============================================================
+  systemd.services.games-drive-ownership = {
+    description = "Set babylinux ownership on the Games drive root";
+    after = [ "mnt-Games.mount" ];
+    requires = [ "mnt-Games.mount" ];
+    wantedBy = [ "mnt-Games.mount" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.coreutils}/bin/chown babylinux:users /mnt/Games";
+    };
+  };
+
+  # ==============================================================
   # Agenix secrets — SMB credentials, readable by root only (mount.cifs)
   # ==============================================================
   age.secrets.smb-credentials = {

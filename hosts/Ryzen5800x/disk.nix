@@ -80,9 +80,8 @@
     # Local NTFS HDD used as storage (label "Warehouse").
     # Uses the ntfs3 in-kernel driver (faster than FUSE ntfs-3g).
     #   uid/gid/umask    owner babylinux, group users (100), mode rwx for owner+group
-    #   nofail noauto    boot continues without it; not mounted at boot
-    #   x-systemd.automount  mount on first access; idle-timeout=60 unmounts after
-    #                    60 s idle; mount-timeout=10s gives up after 10 s
+    #   nofail           mounted at boot; boot continues without it
+    #   x-systemd.mount-timeout=10s  give up after 10 s
     #   force            mount even if Windows left the dirty/hibernation flag set
     # -----------------------------------------------------------------------
     "/mnt/Warehouse" = {
@@ -91,11 +90,18 @@
       options = [
         "uid=${toString config.users.users.babylinux.uid}" "gid=100"
         "umask=007"
-        "nofail" "noauto"
-        "x-systemd.automount" "x-systemd.idle-timeout=60"
+        "nofail"
         "x-systemd.mount-timeout=10s"
         "force"
       ];
+    };
+    # Local NVMe SSD for games (XFS, label "Games").
+    #   nofail       boot continues without it
+    #   x-gvfs-show  show the drive in file managers
+    "/mnt/Games" = {
+      device = "/dev/disk/by-label/Games";
+      fsType = "xfs";
+      options = [ "defaults" "nofail" "x-gvfs-show" ];
     };
   };
 
