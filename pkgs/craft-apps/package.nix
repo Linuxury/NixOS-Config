@@ -49,10 +49,10 @@ let
     stencilcraft = { version = "0.1.1"; hash = "sha256-SqmU+Ndn8mIbUANdEo+tnUJLAJRbFZHiEyE2RB1gTTY="; libs = [ dbus ]; description = "Cutting prep tool (early development)"; };
     texturecraft = { version = "0.7.4"; hash = "sha256-enx7/bWs1DK/mO+AWblYcA5apfpoYKImrCkCEn9GwzI="; description = "Procedural texture designer"; };
     materialcraft = { version = "0.5.0"; hash = "sha256-96Ptx0n7ZQ4FBNclYBnZ9U+59ia0IPKclLj4Il/wPzk="; description = "Material and shader authoring"; };
-    anicraft    = { version = "0.3.0"; hash = "sha256-yDt4wSk783kgrv6L3KREPPHVP+xFBJmHL8f+UkPrEU0="; description = "2D vector animation studio"; };
+    anicraft    = { version = "0.4.0"; hash = "sha256-alLc6mxCToM1jl0RbR96ir+qjgoQNV3TbkePl/xITyk="; description = "2D vector animation studio"; };
     # Tags are artcraft-v<ver> (the repo also carries artcraft-windows-v* tags).
     artcraft    = { version = "0.41.1"; hash = "sha256-FJ+XSOozVTF3wCHhreR6GV+tJbiBEp1BeP5b2SKpTrQ="; tagPrefix = "artcraft-"; tauri = true; description = "AI art and film studio"; };
-    craft-anything = { version = "0.7.0"; hash = "sha256-hB6ZZxZt+DQT8DZCw2dxb9Pw8BddWz3IYX1eeVArnfU="; description = "AI clean-room app re-creator (early alpha)"; };
+    craft-anything = { version = "0.8.0"; hash = "sha256-2WHb/M/Xp4SRwr5UrIviTPGtaDtU+Ck676V6zJWKzBg="; description = "AI clean-room app re-creator (early alpha)"; };
   };
 
   mk = pname: app: stdenv.mkDerivation {
