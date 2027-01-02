@@ -30,7 +30,7 @@ Templates added by this repo:
 `modules/shells/noctalia/color-sync/led-sync.sh` pushes the primary colour to RGB hardware:
 
 - Every device the local OpenRGB server knows (port 6742).
-- A wired Lemokey P1 HE keyboard over VIA raw HID.
+- A wired P1 HE keyboard (Lemokey or Keychron DayZ board) over VIA raw HID.
 - Material primaries are pale and look white on LEDs, so saturation is raised to at least `LED_MIN_SAT` (default 200 of 255) and brightness is set to maximum.
 - Each step ignores errors, so a missing server or keyboard is skipped.
 

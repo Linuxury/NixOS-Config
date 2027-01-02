@@ -7,7 +7,7 @@
 #   LED_MIN_SAT   minimum saturation, 0-255 (default 200)
 #
 # Targets: every device the local OpenRGB server knows (port 6742), and a
-# wired Lemokey P1 HE keyboard over VIA raw HID. Each step ignores errors, so
+# wired Lemokey/Keychron P1 HE keyboard over VIA raw HID. Each step ignores errors, so
 # a missing server or keyboard is skipped.
 #
 # `led-sync off` skips the palette: OpenRGB devices go black and the keyboard
@@ -61,11 +61,12 @@ openrgb --nodetect -d "$board" -z 1 -sz 120 -d "$board" -z 2 -sz 120 >/dev/null 
 # OpenRGB: RAM, motherboard (+ ARGB headers), monitor — everything the server knows.
 openrgb --nodetect --mode static --color "$led_hex" >/dev/null 2>&1 || true
 
-# Lemokey P1 HE (wired): VIA raw-HID interface = usage page 0xFF60.
+# P1 HE (wired): VIA raw-HID interface = usage page 0xFF60. Matches both the
+# Lemokey (362d:0610) and the Keychron DayZ board (3434:0402).
 # 07 03 02 01 = rgb_matrix effect -> solid color; 07 03 04 HH SS = hue, sat.
 # No VIA save (0x09): would write EEPROM on every palette change.
 for uevent in /sys/class/hidraw/*/device/uevent; do
-  grep -q 'HID_ID=0003:0000362D:00000610' "$uevent" || continue
+  grep -qE 'HID_ID=0003:(0000362D:00000610|00003434:00000402)' "$uevent" || continue
   dir=${uevent%/uevent}
   [ "$(od -An -tx1 -N3 "$dir/report_descriptor" | tr -d ' \n')" = 0660ff ] || continue
   dev=/dev/$(basename "${dir%/device}")
